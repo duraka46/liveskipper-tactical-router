@@ -95,7 +95,7 @@ export async function route({start,targets,departure,step,wind,land,maxTime,boat
  for(let p of front){
  let w=wind(p.lat,p.lon,p.time);if(!w)continue;
  let aim=targetPosition(p,goal),direct=bearing(p,aim),d=distance(p,aim);
- if(!isGate&&d<.001){arrivals.push(p);continue}
+ if(!isGate&&d<1e-8){arrivals.push({...p,leg,gateCrossed:!!goal.buoy,buoy:!!goal.buoy});continue}
  let opt;if(adaptive){let key=Math.round(w.tws*10);opt=vmgCache.get(key);if(!opt){opt=bestVMG(key/10,boat);vmgCache.set(key,opt)}}else opt=bestVMG(w.tws,boat);let gateHeads=isGate?Array.from({length:precision?11:5},(_,i)=>bearing(p,gatePoint(goal,i/(precision?10:4)))):[];
  let candidates=[...(race?[norm(direct-3),norm(direct+3),norm(direct-6),norm(direct+6)]:[]),...(smart&&Number.isFinite(p.hdg)?[p.hdg]:[]),direct,...gateHeads,...headings,norm(w.twd+opt.up.a),norm(w.twd-opt.up.a),norm(w.twd+opt.down.a),norm(w.twd-opt.down.a)];
  let seen=new Set();
@@ -115,7 +115,7 @@ export async function route({start,targets,departure,step,wind,land,maxTime,boat
  let turn=Number.isFinite(p.hdg)?diff(h,p.hdg):0, changed=turn>0.0001;
   let held=(p.time-(p.lastTurn??p.time))/60000;
   let penalty=(p.penalty??0)+(smart&&changed?(.015+turn*.0015+(held<30?.12*(30-held)/30:0)+(turn<5?.04:0)):0);
-  let node={lastTurn:changed||!Number.isFinite(p.hdg)?p.time:p.lastTurn,penalty,...q,time,total:p.total+nm,parent:p,hdg:h,twa:z.twa,tws:z.tws,twd:z.twd,bsp:z.bsp,vmg:z.bsp*Math.cos(diff(h,direct)*R),leg,gateCrossed:finish&&isGate};
+  let node={lastTurn:changed||!Number.isFinite(p.hdg)?p.time:p.lastTurn,penalty,...q,time,total:p.total+nm,parent:p,hdg:h,twa:z.twa,tws:z.tws,twd:z.twd,bsp:z.bsp,vmg:z.bsp*Math.cos(diff(h,direct)*R),leg,gateCrossed:finish&&(isGate||!!goal.buoy),buoy:finish&&!!goal.buoy};
  if(finish){arrivals.push(node);continue}
  let remain=distance(q,targetPosition(q,goal)),cell=Math.max(.025,dt/60*cfg.cell),x=Math.round(lonNorm(q.lon-center.lon)*60*Math.cos(center.lat*R)/cell),y=Math.round((q.lat-center.lat)*60/cell),k=x+','+y+(smart?','+Math.floor(h/30):'');
  node.remain=remain;node.score=remain+(smart?penalty:0);
