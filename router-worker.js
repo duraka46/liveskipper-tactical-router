@@ -1,0 +1,9 @@
+import {makeLand,weather,route,routeAcrossGates,routeRisk} from './core.js';
+let coast=null,context=null;
+self.onmessage=async({data:m})=>{
+ if(m.type==='setup'){context=m.context;try{if(m.avoid&&!coast){let r=await fetch('./land10.json');if(!r.ok)throw Error('Maska kopna '+r.status);coast=makeLand(await r.json())}self.postMessage({type:'ready'})}catch(e){self.postMessage({type:'error',message:e.message})}return}
+ if(m.type!=='run'||!context)return;
+ const {id,config}=m,{manifest,frames,options}=context,wind=(lat,lon,t)=>weather(manifest,frames,lat,lon,t);
+ try{let run=config.global?routeAcrossGates:route,last=0;let result=await run({...options,...config,wind,land:options.avoid?coast:null,onProgress:p=>{if(Date.now()-last<400)return;last=Date.now();self.postMessage({type:'progress',id,progress:{...p,iso:p.iso.slice(-30).map(g=>g.filter((_,i)=>i%Math.max(1,Math.ceil(g.length/150))===0))}})}});result.risk=routeRisk(result.path,wind,options.boat);self.postMessage({type:'result',id,result})}
+ catch(e){self.postMessage({type:'error',id,message:e.message})}
+}
