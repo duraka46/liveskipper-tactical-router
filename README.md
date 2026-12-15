@@ -1,13 +1,30 @@
-# LiveSkipper Tactical Router 7.0 beta
+# LiveSkipper Tactical Router 7.1 — UI Update
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html; the new race-70.html and -70.js modules
-avoid stale cached 6.3 code. Existing race tabs, settings and waypoint inputs
-are restored from browser storage. Old calculated routes must be recalculated
-because the signed TWA convention and integration changed.
+Overwrite index.html and race.html and add race-71.html, dashboard-71.css and app-71.js. Retain all other files and .nojekyll. The new filenames avoid stale cached UI. Existing 7.0 race tabs, waypoints, settings and saved routes are compatible; model version remains 70. The tests/ folder is optional for GitHub Pages.
 
-## What changed
+## 7.1 layout only
+
+- Desktop: scrollable plan at left, full-height map and forecast timeline in
+  the center, summarized route and tactical results at right. The calculate
+  button stays available at the bottom of the desktop plan panel.
+- Map layer menu and a collapsible route profile/maneuver panel. The existing
+  map full-screen function is retained, and the header's "Šira karta" switch
+  hides the two desktop sidebars without changing the route or zoom.
+- Compact race tabs, readable typography, adaptable layout for narrower
+  screens. All existing form inputs and initial defaults have been preserved.
+- First-segment best sail estimate shown in the right column; the existing
+  hover tooltip still shows recommended sail along the route.
+- The calculation, weather, coast, polar and other original 7.0 JS modules
+  are unchanged byte for byte. app-71.js differs from app-70.js only in view
+  updates (displaying the first-sail estimate, chart resize, layer menu and
+  wider map toggle). New UI uses the same storage and physics version.
+- Verified existing HTML input IDs/defaults and module references, JS syntax,
+  and reran the 7.0 synthetic physics and gate tests. A full live visual
+  browser test and live GFS test were not available in this environment.
+
+## 7.0 physics and routing (unchanged in 7.1)
 
 - Real signed TWA convention: wind direction minus heading, rounded to the
   nearest degree for a held TWA command. Auto Sail remains mutually exclusive
