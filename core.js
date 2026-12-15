@@ -70,9 +70,9 @@ export function integrateLeg(p,h,minutes,w,wind,boat,limit=Infinity){
  let nm=Math.min(limit,bsp*hours),time=p.time+nm/bsp*3600000;
  return {nm,time,twa,bsp,tws:wm.tws,twd:wm.twd}
 }
-export async function route({start,targets,departure,step,wind,land,maxTime,boat=boats.class40,quality="standard",variant=0,refine=false,collect=1,smart=false,onProgress=()=>{},cancel=()=>false}){
+export async function route({start,targets,departure,step,wind,land,maxTime,boat=boats.class40,quality="standard",variant=0,refine=false,collect=1,smart=false,race=false,onProgress=()=>{},cancel=()=>false}){
  let origin={...start,time:departure,total:0,parent:null},iso=[],collected=[];
- const cfg=routingConfigs[quality]||routingConfigs.standard, adaptive=quality==='adaptive',precision=adaptive||quality==='max'||quality==='fine',vmgCache=new Map();
+ const baseCfg=routingConfigs[quality]||routingConfigs.standard,cfg=race?{...baseCfg,beam:Math.ceil(baseCfg.beam*1.6),sector:Math.ceil(baseCfg.sector*1.5)}:baseCfg, adaptive=quality==='adaptive',precision=adaptive||quality==='max'||quality==='fine',vmgCache=new Map();
  let angle=quality==="max"&&!refine?2:cfg.angle,started=Date.now();
  for(let leg=0;leg<targets.length;leg++){
  const goal=targets[leg],isGate=goal.type==='gate',center=isGate?gatePoint(goal,.5):goal,legOrigin=origin,legBearing=bearing(origin,center),legDistance=Math.max(1,distance(origin,center));
@@ -96,7 +96,7 @@ export async function route({start,targets,departure,step,wind,land,maxTime,boat
  let aim=targetPosition(p,goal),direct=bearing(p,aim),d=distance(p,aim);
  if(!isGate&&d<.001){arrivals.push(p);continue}
  let opt;if(adaptive){let key=Math.round(w.tws*10);opt=vmgCache.get(key);if(!opt){opt=bestVMG(key/10,boat);vmgCache.set(key,opt)}}else opt=bestVMG(w.tws,boat);let gateHeads=isGate?Array.from({length:precision?11:5},(_,i)=>bearing(p,gatePoint(goal,i/(precision?10:4)))):[];
- let candidates=[...(smart&&Number.isFinite(p.hdg)?[p.hdg]:[]),direct,...gateHeads,...headings,norm(w.twd+opt.up.a),norm(w.twd-opt.up.a),norm(w.twd+opt.down.a),norm(w.twd-opt.down.a)];
+ let candidates=[...(race?[norm(direct-3),norm(direct+3),norm(direct-6),norm(direct+6)]:[]),...(smart&&Number.isFinite(p.hdg)?[p.hdg]:[]),direct,...gateHeads,...headings,norm(w.twd+opt.up.a),norm(w.twd-opt.up.a),norm(w.twd+opt.down.a),norm(w.twd-opt.down.a)];
  let seen=new Set();
  for(let h of candidates){
  h=norm(h);let headingKey=Math.round(h*10000);if(seen.has(headingKey))continue;seen.add(headingKey);
@@ -117,7 +117,11 @@ export async function route({start,targets,departure,step,wind,land,maxTime,boat
   let node={lastTurn:changed||!Number.isFinite(p.hdg)?p.time:p.lastTurn,penalty,...q,time,total:p.total+nm,parent:p,hdg:h,twa:z.twa,tws:z.tws,twd:z.twd,bsp:z.bsp,vmg:z.bsp*Math.cos(diff(h,direct)*R),leg,gateCrossed:finish&&isGate};
  if(finish){arrivals.push(node);continue}
  let remain=distance(q,targetPosition(q,goal)),cell=Math.max(.025,dt/60*cfg.cell),x=Math.round(lonNorm(q.lon-center.lon)*60*Math.cos(center.lat*R)/cell),y=Math.round((q.lat-center.lat)*60/cell),k=x+','+y+(smart?','+Math.floor(h/30):'');
- node.remain=remain;node.score=remain+(smart?penalty:0);if(variant){let traveled=distance(legOrigin,q),crossTrack=traveled*Math.sin(lonNorm(bearing(legOrigin,q)-legBearing)*R),wanted=Math.min(legDistance*.18,Math.max(1,traveled*.4));node.score+=.65*Math.abs(crossTrack-variant*wanted)}
+ node.remain=remain;node.score=remain+(smart?penalty:0);
+ if(race){ // Estimate future progress using forecast at a projected point, not just distance.
+   const aim2=targetPosition(q,goal),hd=bearing(q,aim2),hours=Math.min(3,remain/Math.max(boat.max,1)),future=move(q,hd,Math.min(remain,boat.max*hours*.45)),fw=wind(future.lat,future.lon,time+hours*3600000);
+   if(fw&&hours>.05){let v=0;for(let off=-80;off<=80;off+=20)v=Math.max(v,speed(fw.tws,diff(hd+off,fw.twd),boat)*Math.cos(off*R));node.score+=Math.min(remain,boat.max*hours)*.35*(1-clamp(v/Math.max(boat.max,1),0,1));}
+ }if(variant){let traveled=distance(legOrigin,q),crossTrack=traveled*Math.sin(lonNorm(bearing(legOrigin,q)-legBearing)*R),wanted=Math.min(legDistance*.18,Math.max(1,traveled*.4));node.score+=.65*Math.abs(crossTrack-variant*wanted)}
  let old=next.get(k);if(!old||node.score<old.score)next.set(k,node);
  }
  // Yield during large layers, so cancellation and map interaction still work.

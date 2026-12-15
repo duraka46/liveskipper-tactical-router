@@ -1,9 +1,5 @@
-# LiveSkipper Tactical Router
+# LiveSkipper Tactical Router 3.0
 
-Smart Routing 2.0 — static web application for virtual sailing.
+Race Optimizer adds an optional wider search, future-wind scoring and multi-gate branching. ETA remains based on simulated travel, not the heuristic. Existing Smart and classical searches remain available. GFS endpoint is external. For virtual sailing only.
 
-Publish via Settings → Pages → Deploy from a branch → main → / (root).
-
-GFS data is supplied by the existing external storage endpoint. Its availability, CORS and update service must be verified after deployment. Coastline is approximate; not for real navigation.
-
-Smart routing prefers sustained headings; classic routing remains available for ETA comparison.
+Deploy all files at repository root using GitHub Pages.
