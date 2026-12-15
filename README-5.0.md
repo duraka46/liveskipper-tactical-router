@@ -1,0 +1,1 @@
+5.0: single final route, no automatic fit, Class40 individual sail tables from screenshots. HDG routing with fixed sail or global Auto Sail. TWA only in tactical/night simulations with fixed sail; full TWA route search not implemented. Linear interpolation and game tick physics unverified. No physical maneuver penalty. Existing coastline unchanged.

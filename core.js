@@ -118,7 +118,7 @@ export async function route({start,targets,departure,step,wind,land,maxTime,boat
   let node={lastTurn:changed||!Number.isFinite(p.hdg)?p.time:p.lastTurn,penalty,...q,time,total:p.total+nm,parent:p,hdg:h,twa:z.twa,tws:z.tws,twd:z.twd,bsp:z.bsp,vmg:z.bsp*Math.cos(diff(h,direct)*R),leg,gateCrossed:finish&&(isGate||!!goal.buoy),buoy:finish&&!!goal.buoy};
  if(finish){arrivals.push(node);continue}
  let remain=distance(q,targetPosition(q,goal)),cell=Math.max(.025,dt/60*cfg.cell),x=Math.round(lonNorm(q.lon-center.lon)*60*Math.cos(center.lat*R)/cell),y=Math.round((q.lat-center.lat)*60/cell),k=x+','+y+(smart?','+Math.floor(h/30):'');
- node.remain=remain;node.score=remain+(smart?penalty:0);
+ node.remain=remain;node.score=remain;
  if(race){ // Estimate future progress using forecast at a projected point, not just distance.
    const aim2=targetPosition(q,goal),hd=bearing(q,aim2),hours=Math.min(3,remain/Math.max(boat.max,1)),future=move(q,hd,Math.min(remain,boat.max*hours*.45)),fw=wind(future.lat,future.lon,time+hours*3600000);
    if(fw&&hours>.05){let v=0;for(let off=-80;off<=80;off+=20)v=Math.max(v,speed(fw.tws,diff(hd+off,fw.twd),boat)*Math.cos(off*R));node.score+=Math.min(remain,boat.max*hours)*.35*(1-clamp(v/Math.max(boat.max,1),0,1));}

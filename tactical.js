@@ -6,7 +6,7 @@ export function tacticalPerformance(path,wind,boat,target,land,minutes=60){
  if(!w0||end<=start.time)return null;
  const heading=path[1].hdg,signed=lonNorm(heading-w0.twd),goal=target||path.at(-1),initial=distance(start,goal);
  const results=[];
- for(const mode of ['HDG','TWA','PLAN']){
+ for(const mode of (boat.sail==='auto'?['HDG','PLAN']:['HDG','TWA','PLAN'])){
   let p={...start},nm=0,reason=null,i=1;
   while(p.time<end-1){
    while(i<path.length-1&&path[i].time<=p.time+1)i++;
