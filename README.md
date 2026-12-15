@@ -1,8 +1,40 @@
-# LiveSkipper Tactical Router 7.1 — UI Update
+# LiveSkipper Tactical Router 7.2 — Stable Course
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html and add race-71.html, dashboard-71.css and app-71.js. Retain all other files and .nojekyll. The new filenames avoid stale cached UI. Existing 7.0 race tabs, waypoints, settings and saved routes are compatible; model version remains 70. The tests/ folder is optional for GitHub Pages.
+Overwrite index.html and race.html; add race-72.html, app-72.js,
+router-worker-72.js and stability-72.js. The versioned URLs prevent stale cache.
+Existing race tabs, waypoint coordinates, and settings are retained. The old
+calculated route is invalidated so the user must calculate a fresh 7.2 route.
+The tests/ folder is optional for GitHub Pages.
+
+## 7.2 course stabilization
+
+- Both existing searches still run internally. For each completed route, test
+  a direct passage or one tactical turn on each leg, plus longer safe heading
+  holds that replace unnecessary short corrections. All candidate paths are
+  sailed with the original numerical integrator, forecast, polars and land
+  mask; gate crossings are checked on actual simulated segments.
+- Keep the original search result as a fallback. Of the finished routes within
+  0.3% modeled ETA (maximum 90 seconds) of the fastest found route, choose the
+  one requiring the fewest control commands. No artificial speed penalty.
+  A partial route is never substituted for a completed route. A genuinely
+  faster complex route outside the margin can still be selected.
+- Only a single selected route is displayed. Hovering now shows which command
+  to hold and until what time. Actual heading can change during a locked TWA
+  command; this is not necessarily a course command change.
+- 7.0 model, polars, wind, and 7.1 layout unchanged. The optimization is
+  conditional on the supplied forecast and estimated boat speed, not a proof
+  of globally fastest real-game route.
+
+## 7.2 synthetic verification (16 December 2026)
+
+Command counts (including departure; classic / smart -> final):
+beam reach 1 / 1 -> 1; downwind 10 / 9 -> 2; gently shifting wind 27 / 8 -> 2;
+upwind 13 / 7 -> 2; changing wind and fixed sail 16 / 11 -> 4;
+gate then point 5 / 3 -> 3; coastal detour 7 / 8 -> 3.
+All selected ETAs in these fixtures matched the fastest tested candidate
+(within rounding); these are synthetic cases, not actual race results.
 
 ## 7.1 layout only
 
@@ -33,7 +65,7 @@ Overwrite index.html and race.html and add race-71.html, dashboard-71.css and ap
   Intersect each sailed segment with the gate and coastline; truncate before
   checking land beyond a gate crossing. Plot and hover the simulated substeps.
 - Ranking considers command changes without an artificial physical maneuver
-  penalty. The displayed route is the fastest found among internal searches.
+  penalty. In 7.0/7.1 the displayed route was the fastest found among internal searches.
   The maneuvers table defaults to command changes only.
 - Shape-preserving interpolation of the existing approximate Class40 samples
   in strong wind/near the dead zone. Other classes are unchanged.
