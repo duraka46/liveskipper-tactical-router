@@ -1,12 +1,64 @@
-# LiveSkipper Tactical Router 7.2 — Stable Course
+# LiveSkipper Tactical Router 7.4 — Held Course
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html; add race-72.html, app-72.js,
-router-worker-72.js and stability-72.js. The versioned URLs prevent stale cache.
-Existing race tabs, waypoint coordinates, and settings are retained. The old
-calculated route is invalidated so the user must calculate a fresh 7.2 route.
+Overwrite index.html and race.html. Versioned new modules and race-74.html
+avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
+retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.4 — fewer instructions, clear TWA vs HDG
+
+- Re-simulate candidate course blocks up to 12 hours instead of 6, including
+  a two-command alternative when a long chord is not viable and the original
+  holds four or more different commands. Each accepted route still reaches
+  every required mark and gate; no display-only straightening.
+- In manual-sail modes, test a fixed signed Auto TWA hold with optional final
+  HDG interception, as well as fixed-heading holds. Auto Sail remains exclusive
+  of TWA mode. Same command count ties favor fewer completed holds under 30 min.
+- The tooltip/table now separates steering commands from predicted heading.
+  Changes-only mode includes actual steering changes plus mark passages; a
+  forecast HDG shift inside one locked TWA is not counted as a command or
+  tack/gybe. The angle profile displays the locked TWA and actual predicted HDG.
+- Keep the 7.2 ETA allowance (0.3%, max 90 seconds), original search candidates,
+  forecast, coast and 7.3 polar calibration unchanged. A faster complex route
+  remains possible if the ETA difference is substantial.
+- Synthetic tests: 24h oscillating HDG route 48 -> 4 commands; 4h locked TWA
+  with rotating wind remains one command/zero manual changes. Fixed HDG stays
+  constant and fixed TWA in steady wind stays constant. Manual-sail shifting
+  wind regression 4 -> 3 selected commands versus 7.3. These are local model
+  tests, not confirmation of live-game route performance or a guaranteed win.
+
+## 7.3 global polar calibration
+
+- Adjusted the independent global/Auto Sail speed estimate for Class40,
+  Imoca 2018 and Foil MAX using 42 sparse performance observations shown on
+  user-supplied screenshots. Corrections interpolate between measured wind
+  and angle points; they taper to zero at 20 and 40 kn. Measured peak speeds
+  and VMG constrain overshoots at observed wind slices.
+- No changes to individual sail tables or the other four classes. Fixed-sail
+  routing (including Auto TWA) remains an approximate model. No original
+  game module or asset is bundled with this release.
+- The 7.2 route stabilization, gate/land checks, forecast decoder, controls,
+  UI and race storage are retained. The worker, fallback, tactical/night
+  simulations and speed/polar chart all reference the new core.
+- 54 regression samples/class, global MAE (kn), 7.2 -> 7.3:
+  Class40 0.384 -> 0.111; IMOCA 0.381 -> 0.329; Foil MAX 0.767 -> 0.659.
+  For wind >=25 kn: Class40 0.831 -> 0.189.
+- 32 additional diagnostic samples/class, global MAE (kn):
+  Class40 0.883 -> 0.240; IMOCA 0.815 -> 0.484; Foil MAX 0.974 -> 0.673.
+  These wind-heavy samples were not used as calibration anchors. Results
+  compare against the previously supplied local reference module, not the
+  live server; residual error remains, especially between measured wind slices
+  and in the low-angle conditions outside the calibration range.
+- User-supplied peak/VMG at calibrated conditions: Class40 35 kn top 21.3 kn at
+  155°, downwind VMG angle 161°; IMOCA 37 kn top 25.7 kn at 125°, downwind
+  VMG angle approximately 143°; Foil MAX 35 kn top 38.9 kn at 145°, downwind
+  VMG angle 160°. Those are fitted observations, not independent test data.
+- Passed synthetic strong-wind routing, measured anchors, cloned auto boat,
+  unchanged manual sails and uncalibrated conditions, the actual worker
+  message handler with a mock forecast, and existing physics/gate/stability
+  tests. Live browser/game and real-race ETA remain unverified.
 
 ## 7.2 course stabilization
 

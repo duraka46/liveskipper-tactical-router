@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveSkipper Tactical Router 7.4</title>
+<link rel="stylesheet" href="dashboard-71.css">
+</head>
+<body>
+<header class="app-header"><div class="brand">
+<div class="logo">◈</div>
+<div>
+<h1>LiveSkipper <span>Router</span>
+</h1>
+<small>V7.4 · GFS 0,5°</small>
+</div>
+</div>
+<div class="header-right">
+<div class="weather-info">
+<div id="weatherStatus" class="status">Učitavanje prognoze…</div>
+<small id="refreshInfo">Prva provjera prognoze…</small>
+</div>
+<button id="wideMap" class="secondary wide-map-toggle" type="button" aria-pressed="false" title="Sakrij bočne panele za veći prikaz karte">Šira karta</button>
+<button id="refresh" class="secondary">↻ Osvježi GFS</button>
+</div></header>
+<main class="dashboard"><aside class="plan-sidebar"><section class="plan-card"><div class="section-title panel-header">
+<h2>Plan regate</h2>
+<span class="tag" id="boatTag">Class40</span>
+</div>
+<div class="plan-scroll">
+<div class="form-group">
+<h3 class="group-title">Brod</h3>
+<label for="boat">Klasa broda</label><select id="boat"><option value="class40">Class40</option>
+<option value="mod70">MOD70</option>
+<option value="imoca2018">Imoca 2018</option>
+<option value="lskmono">LSK Mono</option>
+<option value="vor65">VOR65</option>
+<option value="naish">Naish Windsurf</option>
+<option value="foilmax">Foil MAX</option></select><label for="sailChoice">Jedro (ručno = HDG / Auto TWA)</label><select id="sailChoice"><option value="auto">Auto Sail · globalna polara</option>
+<option>Genoa</option>
+<option>Jib</option>
+<option>Code 0</option>
+<option>Reacher</option>
+<option>Runner</option></select><label for="simulationSpeed">Brzina simulacije regate (×)</label><input id="simulationSpeed" type="number" min="0.1" max="100" step="any" value="1"><div class="hint">1 = normalna regata. Ubrzanu regatu podesi prema faktoru iz igre; ne mijenja prognozu.</div>
+</div>
+<div class="form-group">
+<h3 class="group-title">Pozicija</h3>
+<label>Latituda / longituda</label><div class="coords">
+<input id="sLat" type="number" step="any" min="-89" max="89" placeholder="Latituda" aria-label="Start latituda"><input id="sLon" type="number" step="any" min="-180" max="180" placeholder="Longituda" aria-label="Start longituda">
+</div>
+<button class="secondary full" data-mode="start">⌖ Postavi brod na karti</button>
+</div>
+<div class="form-group">
+<h3 class="group-title">Oznake regate</h3>
+<label>Redoslijed oznaka</label><div class="gate-actions">
+<button id="addStartGate" class="secondary">＋ Start gate</button><button id="addGate" class="secondary">＋ Gate</button><button id="add" class="secondary">＋ Waypoint</button>
+</div>
+<div class="hint">Gate ima dva kraja (A i B). Ruta mora presjeći liniju. Zadnja oznaka je cilj.</div>
+<div id="points"></div>
+<button id="goalType" class="secondary full">Postavi cilj kao gate</button>
+</div>
+<div class="form-group">
+<h3 class="group-title">Vrijeme i horizont</h3>
+<label for="departure">Polazak (lokalno vrijeme)</label><input id="departure" type="datetime-local" step="1"><div class="inline">
+<button id="now" class="secondary">Sada</button><span id="forecastRange" class="hint"></span>
+</div>
+<label for="horizon">Horizont rutiranja</label><select id="horizon"><option value="24">24 sata</option>
+<option value="48">48 sati</option>
+<option value="72" selected>72 sata (3 dana)</option>
+<option value="0">Cijela dostupna prognoza (do 7 dana)</option></select><div class="hint">Ako cilj nije dosegnut, prikazuje se ruta do granice prognoze ili odabranog horizonta.</div>
+<label for="quality">Preciznost izračuna</label><select id="quality"><option value="fast">Brzi · 15°</option>
+<option value="adaptive" selected>Turbo · adaptivni</option>
+<option value="standard">Standardni · 10°</option>
+<option value="fine">Detaljni · 3°</option>
+<option value="max">Maksimalni · 1°</option></select><div class="hint" id="qualityHint">Turbo automatski prilagođava vremenski korak i kut.</div>
+<label class="check"><input type="checkbox" id="avoid" checked> Izbjegavaj kopno</label>
+</div>
+<details class="group-details"><summary>Napredne postavke izračuna</summary><label for="step">Korak rutiranja</label><select id="step"><option value="2">2 min</option>
+<option value="5">5 min</option>
+<option value="10">10 min</option>
+<option value="15" selected>15 min</option>
+<option value="30">30 min</option></select><input type="checkbox" id="alternatives" hidden><label class="check"><input type="checkbox" id="raceOptimizer" checked> Race Optimizer · šira pretraga</label><div class="hint">Širi izbor putanja, budući vjetar i više prolaza kroz gateove. Može produljiti izračun.</div>
+<label class="check"><input type="checkbox" id="autoRoute"> Preračunaj nakon novog GFS-a</label><div class="hint">Koristi zadnju ručno unesenu poziciju.</div></details><div class="form-group tools-group">
+<h3 class="group-title">Napredni alati</h3>
+<details class="group-details tool-details"><summary>Race Lab / kalibracija</summary><p>Neutralne vrijednosti 1 / 0 / 1. Unesi korekcije samo prema mjerenjima u igri.</p>
+<label>Faktor vjetra <input id="windFactor" type="number" min="0.5" max="1.5" step="0.01"></label><label>Smjer vjetra ±° <input id="windOffset" type="number" min="-45" max="45" step="1"></label><label>Faktor brzine broda <input id="speedFactor" type="number" min="0.5" max="1.5" step="0.01"></label><button id="applyCalibration" class="secondary">Primijeni</button><p id="calStatus"></p></details><details class="group-details tool-details"><summary>Opponent Tracker</summary><input id="oppName" placeholder="Ime"><input id="oppLat" type="number" step="any" placeholder="Lat"><input id="oppLon" type="number" step="any" placeholder="Lon"><button id="saveOpponent" class="secondary">Spremi trenutnu poziciju</button><button id="clearOpponents" class="secondary">Obriši protivnike</button><p id="opponentStatus"></p></details><details class="group-details tool-details"><summary>Night Mode · fiksni kurs</summary><label>Trajanje od polaska (h)<input id="nightHours" type="number" min="1" max="12" value="8"></label><button id="nightRun" class="secondary">Usporedi HDG / TWA</button><p id="nightStatus"></p>
+<small>Lokalni napredak prema sljedećoj oznaci; ne planira prolazak gateova tijekom noći.</small></details>
+</div>
+</div>
+<div class="plan-actions">
+<button id="calculate" class="primary full">Izračunaj rutu</button><button id="cancel" class="secondary full" hidden>Zaustavi izračun</button><div id="progress" role="status" class="hint"></div>
+</div></section>
+</aside>
+<div class="workspace">
+<section class="map-panel" id="mapPanel"><div class="map-toolbar">
+<div>
+<h2>Taktička karta <span id="mapBadge" class="map-badge">GFS</span>
+</h2>
+<small id="cursor">Pomakni kartu ili zumiraj kotačićem</small>
+</div>
+<div class="toolbar-buttons">
+<button id="fit" class="secondary">Prikaži rutu</button><button id="ruler" class="secondary" title="Mjeri udaljenost">Mjerenje</button><button id="vmgProbe" class="secondary" title="VMG na lokaciji">VMG</button><details class="layer-menu"><summary>Slojevi</summary><div class="layer-contents">
+<label class="check"><input id="windToggle" type="checkbox" checked> Vjetar</label><label class="check"><input id="particlesToggle" type="checkbox" checked> Čestice</label><label class="check"><input id="placeToggle" type="checkbox" checked> Nazivi</label><label class="check"><input id="isoToggle" type="checkbox" checked> Izokrone</label><label class="check"><input id="routeLabels" type="checkbox" checked> Kutovi</label><label class="check"><input id="speedColors" type="checkbox" checked> Brzina rute</label><label>Prikaz prognoze <select id="windLayer"><option value="speed">Brzina</option>
+<option value="trend">Promjena +6 h</option>
+<option value="cycle">Razlika GFS ciklusa</option></select></label><label class="check"><input id="contours" type="checkbox"> Izotahe (5 kn)</label><label class="check"><input id="routeMarks" type="checkbox" checked> Položaji +1–24 h</label>
+</div></details><button id="fullscreen" class="secondary" title="Proširi kartu" aria-label="Proširi kartu">⛶</button>
+</div>
+</div>
+<div class="map-wrap">
+<canvas id="map" aria-label="Interaktivna karta rute"></canvas><canvas id="particles" aria-hidden="true"></canvas><div id="routeTooltip" class="route-tooltip" hidden>
+<div class="tip-head">
+<span>PLAN RUTE</span><b id="tipTime">—</b>
+</div>
+<div class="tip-primary">
+<div>
+<small id="tipHdgLabel">HDG · kurs</small><strong id="tipHdg">—</strong>
+</div>
+<div>
+<small id="tipTwaLabel">TWA · kut vjetra</small><strong id="tipTwa">—</strong>
+</div>
+<div>
+<small>BSP · brzina</small><strong id="tipBsp">—</strong>
+</div>
+</div>
+<div class="tip-secondary">
+<span>Vjetar <b id="tipWind">—</b></span><span>VMG <b id="tipVmg">—</b></span>
+</div>
+<div class="tip-secondary"><span>Najbolje jedro <b id="tipSail">—</b></span></div>
+<small id="tipLeg">—</small><small id="tipOld" class="tip-old" hidden>Ruta koristi prethodnu prognozu.</small>
+</div>
+<div id="mapMode" class="map-mode" hidden></div>
+<div class="zoom">
+<div class="compass" aria-label="Sjever na vrhu">
+<b>N</b><span>▲</span>
+</div>
+<button id="zoomIn" aria-label="Povećaj kartu">＋</button><button id="zoomOut" aria-label="Smanji kartu">−</button>
+</div>
+<div class="legend">
+<span>Vjetar (kn)</span><div class="gradient"></div>
+<div class="legend-num">
+<span>0</span><span>15</span><span>30</span><span>45+</span>
+</div>
+</div>
+<div id="routeLegend" class="route-legend" hidden>
+<span>Brzina rute (kn)</span><div class="route-gradient"></div>
+<div class="legend-num">
+<span id="speedLegendMin">0</span><span id="speedLegendMid">—</span><span id="speedLegendMax">—</span>
+</div>
+</div>
+<div class="scale-bar">
+<span id="mapScale">— NM</span><i id="scaleLine"></i>
+</div>
+<div class="map-credit">Kopno i nazivi: Natural Earth 1:10m · virtualno jedrenje</div>
+</div>
+<div class="timebar forecast-timeline">
+<button id="play" class="secondary" aria-label="Pokreni animaciju prognoze">▶︎</button><button id="prev" class="secondary" aria-label="Prethodni sat">‹</button><div class="time-main">
+<div class="time-label">
+<b id="validTime">—</b><span id="forecastHour">—</span><input id="windExactTime" type="datetime-local" step="1" aria-label="Točno vrijeme očitanja vjetra" title="Postavi točno vrijeme prognoze (lokalno)"><button id="liveTime" class="live-time active" aria-pressed="true" title="Prati stvarno vrijeme karte">● Sada</button>
+</div>
+<input id="time" type="range" min="0" max="168" step="any" value="0" aria-label="Vrijeme prognoze">
+</div>
+<button id="next" class="secondary" aria-label="Sljedeći sat">›</button>
+</div></section>
+<details class="analysis-drawer"><summary>Profil rute i plan manevara</summary><div class="analysis-content">
+<div class="analytics" id="analytics" hidden>
+<div class="section-title">
+<h2>Analiza performansi</h2>
+<small id="analyticsMode">—</small>
+</div>
+<div class="analytics-metrics">
+<div>
+<small>Prosječna brzina</small><b id="avgBsp">—</b>
+</div>
+<div>
+<small>Najveća brzina</small><b id="maxBsp">—</b>
+</div>
+<div>
+<small>Prosječan vjetar</small><b id="avgTws">—</b>
+</div>
+<div>
+<small>Raspon vjetra</small><b id="rangeTws">—</b>
+</div>
+<div>
+<small>Tack / Gybe</small><b id="maneuverCount">—</b>
+</div>
+<div>
+<small>Promjene kursa</small><b id="courseCount">—</b>
+</div>
+</div>
+<div class="angle-dist">
+<div>
+<span class="dot up"></span> Uz vjetar <b id="upShare">—</b>
+</div>
+<div>
+<span class="dot reach"></span> Bočno <b id="reachShare">—</b>
+</div>
+<div>
+<span class="dot down"></span> Niz vjetar <b id="downShare">—</b>
+</div>
+<div class="angle-bar">
+<i id="upBar"></i><i id="reachBar"></i><i id="downBar"></i>
+</div>
+</div>
+<div class="profile-head">
+<div>
+<h2>Profil rute</h2>
+<small>Pređi mišem za očitanje, klikni za odabir vremena na karti.</small>
+</div>
+<label class="profile-select"><select id="profileMode" aria-label="Prikaz grafikona"><option value="speed">Brzina i vjetar</option>
+<option value="angle">TWA i HDG</option></select></label>
+</div>
+<div class="profile-wrap">
+<canvas id="profile" aria-label="Vremenski profil rute"></canvas><div id="profileTip" hidden></div>
+</div>
+<div class="profile-legend" id="profileLegend">
+<span><i style="background:#51e7b5"></i> BSP · brzina broda</span><span><i style="background:#65baff"></i> TWS · vjetar</span>
+</div>
+</div>
+<div class="section-title table-title">
+<h2>Plan manevara</h2>
+<label class="check"><input id="changesOnly" type="checkbox" checked> Samo nove naredbe i prolazi</label>
+</div>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Vrijeme (lok.)</th>
+<th>Manevar</th>
+<th>HDG (prog. u TWA)</th>
+<th>TWA</th>
+<th>TWS</th>
+<th>BSP</th>
+<th>VMG</th>
+<th>NM</th>
+<th>Pozicija</th>
+</tr></thead>
+<tbody id="maneuvers"><tr><td colspan="9">Nema izračunate rute.</td></tr></tbody>
+</table></div>
+</div></details>
+</div>
+<aside aria-label="Taktički rezultati" class="race-sidebar"><section class="results result-card"><div class="section-title panel-header">
+<h2>Rezultat rute</h2>
+<button id="export" class="secondary" disabled>Izvezi CSV</button>
+</div>
+<div id="routeOptions" class="route-options" hidden></div>
+<div class="summary">
+<div>
+<small id="etaLabel">ETA (lokalno)</small><b id="eta">—</b>
+</div>
+<div>
+<small>Trajanje</small><b id="duration">—</b>
+</div>
+<div>
+<small>Udaljenost</small><b id="distance">—</b>
+</div>
+<div>
+<small>Prvi HDG · prog. u TWA</small><b id="heading">—</b>
+</div>
+<div>
+<small>Prvi TWA</small><b id="angle">—</b>
+</div>
+<div>
+<small>VMG prema cilju</small><b id="vmg">—</b>
+</div>
+</div>
+<div id="resultNote" class="hint">Unesi cilj i pokreni izračun.</div>
+<div id="tactical" class="tactical" hidden>
+<div class="section-title">
+<h2>Taktički savjetnik</h2>
+<small id="tacticalStatus"></small>
+</div>
+<div class="tactical-grid">
+<div>
+<small>Preporučena naredba</small><b id="adviceHdg">—</b>
+</div>
+<div>
+<small>TWA</small><b id="adviceTwa">—</b>
+</div>
+<div>
+<small>BSP</small><b id="adviceBsp">—</b>
+</div>
+<div>
+<small>VMG prema vjetru</small><b id="adviceVmg">—</b>
+</div>
+<div>
+<small>Sljedeći manevar</small><b id="adviceNext">—</b>
+</div>
+<div>
+<small>Vjetar za 6 h na ruti</small><b id="adviceWind">—</b>
+</div>
+<div class="sail-recommendation">
+<small>Najbolje jedro na početku · procjena</small><b id="firstSail">—</b>
+</div>
+</div>
+<details class="group-details tactical-detail"><summary>Detaljna taktička analiza</summary><div class="hint" id="steeringAdvice"></div>
+<div class="performance21" id="performance21"></div>
+<div class="hint" id="riskAdvice"></div>
+<div id="riskRows" class="risk-rows"></div></details>
+</div>
+<div id="gatePassages" class="gate-passages" hidden></div></section>
+<section class="wind-card"><h2>Vjetar na brodu</h2>
+<div class="metrics">
+<div>
+<small>TWS</small><b id="tws">—</b>
+</div>
+<div>
+<small>TWD</small><b id="twd">—</b>
+</div>
+<div>
+<small>VMG uz vjetar</small><b id="up">—</b>
+</div>
+<div>
+<small>VMG niz vjetar</small><b id="down">—</b>
+</div>
+</div>
+<details class="group-details polar-detail"><summary>Polarni dijagram</summary><canvas id="polar" width="300" height="180"></canvas><div class="hint" id="boatMeta">Globalna polara Class40</div>
+<div class="hint" id="sails"></div></details></section><details class="group-details source-details"><summary>Izvori i ograničenja</summary><p>V7.4: Stabilniji kurs. Globalne polare (7.3) Class40, IMOCA 2018 i Foil MAX kalibrirane su prema novim opažanjima pri 25–37 kn vjetra; pojedinačna jedra i ostale klase nisu mijenjana. Dulji blokovi do 12 sati, izravne putanje, najviše jedan taktički okret po testiranom bloku i držanje Auto TWA ponovno se simuliraju s prognozom, kopnom i gateovima. Pri zaključanom TWA prognozirani HDG može se mijenjati s vjetrom, ali to nije nova naredba. Među pronađenim potpunim rutama biramo manje naredbi unutar 0,3% ETA (najviše 90 s). Auto TWA prati zaključani predznačeni kut prema vjetru, ne najbolji VMG automatski. Prikazani put je simuliran u kratkim koracima, a gateovi se testiraju na stvarnoj putanji. Polare su neovisne procjene iz dostavljenih mjerenja; nije ugrađen izvorni engine igre. Najbrža pronađena ruta nije jamstvo pobjede.</p>
+<p>Djelomična ruta završava na dostupnom horizontu ili kad više nema izvedivih segmenata. Rangira se prema broju dosegnutih oznaka i udaljenosti od iduće oznake, bez procjene vremena dolaska na cilj. Prognoza se dohvaća iz javnog LiveSkipper GFS izvora (0.5°), uz provjeru svake minute dok je aplikacija otvorena i ponovnu provjeru pri povratku na karticu. Način Sada pomiče vrijeme karte svake minute; ručni klizač ga zaustavlja. Nakon novog ciklusa označava se stara ruta; ako je uključen automatski preračun, pokreće se nova pretraga od posljednje ručno unesene pozicije. U/V komponente dekodiraju se iz uint8 parova (offset 128, scale 0.3 m/s) uz podršku za GZIP ili već raspakirane odgovore.</p>
+<p>Linearna vremenska i bilinearna prostorna interpolacija U/V potvrđene su pregledom LiveSkipperova javnog JavaScript modula. Očitavanje vjetra dodatno je uspoređeno izravno s njegovim WASM simulacijskim modulom na 45 uzoraka stvarne prognoze. Koristi se Float32 vremenska mreža i potpuna pretvorba m/s u čvorove. Moguće su razlike ako igra i router imaju različit ciklus, vrijeme ili položaj. Preneseni koraci prethodnog ciklusa koriste se kako su objavljeni, bez dodatnog miješanja. Globalne polare sedam klasa neovisno su procijenjene iz dostavljenih mjerenja; između redaka se interpolira, a izvan raspona koristi približna vrijednost (ispod 35° do nule na mrtvom kutu odabrane klase, ispod 4 kn proporcionalno, iznad 50 kn zadnji stupac; 7.3 dodaje korekcije globalnih brzina uz interpolaciju između novih mjerenja). Precizne polare pojedinačnih jedara nisu dostupne. Nema kazni za tack, gybe i promjene jedara.</p>
+<p>Rutiranje nudi korake kursa 15°, 10°, 3° ili 2° + 1° u dvije pretrage i do 1000 kandidata po izokroni. Veća preciznost može trajati dulje, ali ne jamči globalno najbržu rutu. Rutiranje očitava prognozu na početku i u predviđenoj sredini svakog segmenta, skraćuje korak blizu cilja (do 2 minute), uključuje precizne smjerove prema oznaci i uspoređuje završna vremena pretraga. Izokrone imaju ograničen broj kandidata pa rezultat nije dokaz globalno najbrže rute. GFS izvor ima stvarnu rezoluciju 0,5° (oko 30 NM po latitudi), UV kvantizaciju 0,3 m/s i korake od 3 do 24 h; interpolacija ne stvara nove meteorološke podatke. Kopno je pojednostavljena Natural Earth 1:10m maska, ne maska igre: sitni otoci i obale mogu odstupati. Waypointovi su točke; gateovi su obavezne linije A–B koje se moraju presjeći zadanim redoslijedom. Smjer prolaza nije ograničen. Osnovna pretraga bira najraniji prolaz. Dodatna višeetapna pretraga zadržava do tri različita prolaza kroz međugate, nastavlja svaku granu i uspoređuje završni ETA. Ograničena pretraga ne dokazuje globalni optimum. Alternative su zasebne pretrage s različitim lateralnim preferencijama; mogu dati istu rutu pa se duplikati uklanjaju. Analiza rizika preračunava vrijeme duž iste geometrije uz ±10% brzine i ±10° smjera vjetra; nije meteorološki ansambl. Usporedba ciklusa dostupna je kada aplikacija učita prethodnu prognozu s preklapajućim vremenom (na zahtjev ili pri novom ciklusu). Izotahe su linije jednakih brzina vjetra, a ne izobare tlaka. Nije za stvarnu navigaciju.</p>
+<a href="https://storage.googleapis.com/liveskipper-data/forecast/latest.json" target="_blank" rel="noopener">Izvor prognoze</a></details></aside></main><script type="module" src="app-74.js?v=74"></script>
+</body>
+</html>

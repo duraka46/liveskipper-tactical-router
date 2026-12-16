@@ -1,0 +1,297 @@
+import {calibratedGlobalSpeed} from './polar-calibration-73.js';
+import {extraBoats} from './boats-70.js';
+export const R=Math.PI/180, norm=x=>(x%360+360)%360, lonNorm=x=>norm(x+180)-180, diff=(a,b)=>Math.abs(lonNorm(a-b)), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export const winds=[4,8,12,16,20,25,30,40,50], angles=[35,45,60,75,90,110,125,140,155,170,180], polar=[[3.4,6.2,7.2,7.6,7.8,7.4,8.1,5.1,2],[4.3,7.1,8,8.3,8.6,8.4,8.9,5.6,2.3],[5.2,7.9,8.6,9.1,9.5,9.6,10.1,6.5,2.6],[5.6,8.2,9.2,9.8,10.4,11,11.7,7.6,3],[5.7,8.4,9.6,10.5,11.5,12.6,13.7,9.1,3.6],[5.8,8.6,9.9,11.2,12.9,14.2,15.9,10.6,4.2],[5.2,8.3,10,11.8,13.5,15.3,17,11.5,4.6],[4.2,7.5,9.3,11.5,14,16.1,18.2,12.4,5],[3.1,6.1,8.2,9.9,12.2,15.4,18.6,13.3,5.3],[2.5,5.1,7.3,8.9,10.6,13.7,16.7,12.5,5],[2.4,4.9,7.1,8.8,10.4,13.3,16.2,12.1,4.8]];
+export const boats={class40:{name:"Class40",dead:10,max:21.3,sails:["Genoa","Jib","Code 0","Reacher","Runner"],polar},...extraBoats};
+export function speed(w,a,boat=boats.class40){
+ const global=boat.sail==='auto'||(!boat.sail&&Object.values(boats).some(b=>b.polar===boat.polar));
+ return (global?calibratedGlobalSpeed(w,diff(a,0),boat,rawSpeed):rawSpeed(w,a,boat))*(boat.speedFactor??1)
+}
+// Shape-preserving cubic interpolation of the user's existing Class40 samples.
+// Other classes keep their original interpolation until checked independently.
+function cubic(x0,x1,y0,y1,m0,m1,t){let h=x1-x0,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*y0+(t3-2*t2+t)*h*m0+(-2*t3+3*t2)*y1+(t3-t2)*h*m1}
+function slope(x,y,k){if(k===0)return (y[1]-y[0])/(x[1]-x[0]);if(k===x.length-1)return (y[k]-y[k-1])/(x[k]-x[k-1]);let a=(y[k]-y[k-1])/(x[k]-x[k-1]),b=(y[k+1]-y[k])/(x[k+1]-x[k]);return a*b<=0?0:2*a*b/(a+b)}
+const slopeCache=new WeakMap();
+function smoothSpeed(w,a,boat){
+ let x=clamp(w,4,50),j=Math.max(1,winds.findIndex(v=>v>=x)),t=(x-winds[j-1])/(winds[j]-winds[j-1]),table=boat.polar,slopes=slopeCache.get(table);
+ if(!slopes){slopes=table.map(row=>winds.map((_,k)=>slope(winds,row,k)));slopeCache.set(table,slopes)}
+ let val=k=>k===0?0:Math.max(0,clamp(cubic(winds[j-1],winds[j],table[k-1][j-1],table[k-1][j],slopes[k-1][j-1],slopes[k-1][j],t),Math.min(table[k-1][j-1],table[k-1][j]),Math.max(table[k-1][j-1],table[k-1][j])));
+ let ax=[boat.dead,...angles],i=Math.max(1,ax.findIndex(v=>v>=a)),f=(a-ax[i-1])/(ax[i]-ax[i-1]),l=val(i-1),r=val(i),d=(r-l)/(ax[i]-ax[i-1]);
+ let harmonic=(a,b)=>a*b<=0?0:2*a*b/(a+b);
+ let m0=i===1?d:harmonic((l-val(i-2))/(ax[i-1]-ax[i-2]),d),m1=i===ax.length-1?d:harmonic(d,(val(i+1)-r)/(ax[i+1]-ax[i]));
+ return Math.max(0,clamp(cubic(ax[i-1],ax[i],l,r,m0,m1,f),Math.min(l,r),Math.max(l,r)))*Math.min(1,w/4);
+}
+function rawSpeed(w,a,boat){a=diff(a,0);if(a<=boat.dead||w<=0)return 0;if(boat.name==='Class40'&&boat.dead<35){let f=Math.max(clamp((w-20)/5,0,1),clamp((35-a)/5,0,1));if(f>0){let l=linearSpeed(w,a,boat);return l*(1-f)+smoothSpeed(w,a,boat)*f}}return linearSpeed(w,a,boat)}
+function linearSpeed(w,a,boat){if(a<35)return linearSpeed(w,35,boat)*(a-boat.dead)/(35-boat.dead);let polar=boat.polar;let f=clamp(w,4,50),j=Math.max(1,winds.findIndex(x=>x>=f)),i=Math.max(1,angles.findIndex(x=>x>=a));let p=(f-winds[j-1])/(winds[j]-winds[j-1]),q=(a-angles[i-1])/(angles[i]-angles[i-1]);return ((polar[i-1][j-1]*(1-p)+polar[i-1][j]*p)*(1-q)+(polar[i][j-1]*(1-p)+polar[i][j]*p)*q)*Math.min(1,w/4)}
+export function bestVMG(w,boat=boats.class40){let up={a:0,v:0},down={a:180,v:0};for(let a=1;a<=180;a++){let v=speed(w,a,boat)*Math.cos(a*R);if(v>up.v)up={a,v};if(-v>down.v)down={a,v:-v}}for(let dir of [1,-1]){let best=dir===1?up:down;let base=best.a;for(let a=Math.max(boat.dead,base-1);a<=Math.min(180,base+1);a+=.25){let v=dir*speed(w,a,boat)*Math.cos(a*R);if(v>best.v){best.a=a;best.v=v}}}return {up,down}}
+export function distance(a,b){let p=(b.lat-a.lat)*R,q=lonNorm(b.lon-a.lon)*R,h=Math.sin(p/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(q/2)**2;return 3440.065*2*Math.asin(Math.sqrt(clamp(h,0,1)))}
+export function bearing(a,b){let p=a.lat*R,q=b.lat*R,d=lonNorm(b.lon-a.lon)*R;return norm(Math.atan2(Math.sin(d)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(d))/R)}
+export function move(a,h,nm){let d=nm/3440.065,t=h*R,p=a.lat*R,q=a.lon*R,l=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(t));return {lat:l/R,lon:lonNorm((q+Math.atan2(Math.sin(t)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(l)))/R)}}
+export function decodeUV(bytes,grid,enc){if(bytes.length!==grid.width*grid.height*2)throw Error('Neočekivana duljina UV datoteke: '+bytes.length);return bytes}
+// Interpolate the quantized U,V vectors, never the circular wind direction.
+// Wind vectors are interpolated in m/s before converting to direction.
+// The forecast simulation grid uses 32-bit floats at each temporally blended cell.
+const MS_TO_KNOTS=1.9438444924406;
+function uvAt(bytes,next,f,grid,enc,lat,lon){
+ const w=grid.width,h=grid.height;
+ const x=grid.wrap_longitude===false?clamp((lon-grid.lon0)/grid.dlon,0,w-1):norm(lon-grid.lon0)/grid.dlon;
+ const y=clamp((lat-grid.lat0)/grid.dlat,0,h-1);
+ const col=Math.floor(x)%w,row=Math.floor(y),col2=grid.wrap_longitude===false?Math.min(col+1,w-1):(col+1)%w,row2=Math.min(row+1,h-1),a=x-Math.floor(x),b=y-row;
+ const p=(row*w+col)*2,q=(row*w+col2)*2,r=(row2*w+col)*2,t=(row2*w+col2)*2;
+ const decode=i=>{const v=(bytes[i]-enc.offset)*enc.scale;return Math.fround(next?v*(1-f)+(next[i]-enc.offset)*enc.scale*f:v)};
+ const component=n=>{const north=decode(p+n)*(1-a)+decode(q+n)*a,south=decode(r+n)*(1-a)+decode(t+n)*a;return north*(1-b)+south*b};
+ return [component(0),component(1)]
+}
+export function spatial(bytes,grid,enc,lat,lon){return uvAt(bytes,null,0,grid,enc,lat,lon)}
+const timesCache=new WeakMap();
+export function weather(manifest,frames,lat,lon,time){
+ let t=timesCache.get(manifest);if(!t){t=manifest.steps.map(s=>Date.parse(s.valid_time));timesCache.set(manifest,t)}
+ if(!Number.isFinite(time)||time<t[0]||time>t.at(-1))return null;
+ let lo=0,hi=t.length-1;while(lo<hi){let mid=(lo+hi)>>1;if(t[mid]<time)lo=mid+1;else hi=mid}
+ const j=lo,i=t[j]===time?j:Math.max(0,j-1);if(!frames[i]||!frames[j])return null;
+ const f=i===j?0:(time-t[i])/(t[j]-t[i]),[u,v]=uvAt(frames[i],i===j?null:frames[j],f,manifest.grid,manifest.encoding,lat,lon),magnitude=Math.hypot(u,v);
+ return {tws:magnitude*MS_TO_KNOTS,twd:magnitude<1e-4?0:norm(Math.atan2(-u,-v)/R),u,v}
+}
+export function validateManifest(m){
+ let g=m.grid,e=m.encoding;
+ if(!g||g.width!==720||g.height!==361||g.lat0!==90||g.lon0!==-180||g.dlat!==-.5||g.dlon!==.5||g.wrap_longitude!==true||!e||e.format!=='uint8_interleaved_uv'||e.unit!=='m/s'||e.scale!==.3||e.offset!==128||e.raw_byte_length!==g.width*g.height*2)throw Error('Neočekivan format GFS mreže ili UV kodiranja.');
+ let t=m.steps?.map(s=>Date.parse(s.valid_time))||[],init=Date.parse(m.init_time);
+ if(t.length<2||t.some((x,i)=>!Number.isFinite(x)||x!==init+m.steps[i].hour*3600000||(i&&x<=t[i-1])))throw Error('Neispravan vremenski slijed GFS prognoze.');
+ return m
+}
+export function makeLand(data){const polygons=[], cells=new Map(),edges=new Map(),ringBins=new WeakMap(),key=(x,y)=>x+','+y,add=(map,k,v)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(v)};for(const f of data.features){let p=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[];for(const rings of p){if(!rings.length)continue;let r=rings[0],box=[Infinity,Infinity,-Infinity,-Infinity];for(let p of r){box[0]=Math.min(box[0],p[0]);box[1]=Math.min(box[1],p[1]);box[2]=Math.max(box[2],p[0]);box[3]=Math.max(box[3],p[1])}let o={rings,box};polygons.push(o);for(let x=Math.floor(box[0]/5);x<=Math.floor(box[2]/5);x++)for(let y=Math.floor(box[1]/5);y<=Math.floor(box[3]/5);y++)add(cells,key(x,y),o);for(const ring of rings){let bins=new Map();ringBins.set(ring,bins);for(let i=1;i<ring.length;i++){let a=ring[i-1],b=ring[i];for(let y=Math.floor(Math.min(a[1],b[1])*4);y<=Math.floor(Math.max(a[1],b[1])*4);y++)add(bins,y,[a,b]);if(Math.abs(a[0]-b[0])>180)continue;let e=[a,b];for(let x=Math.floor(Math.min(a[0],b[0])*4);x<=Math.floor(Math.max(a[0],b[0])*4);x++)for(let y=Math.floor(Math.min(a[1],b[1])*4);y<=Math.floor(Math.max(a[1],b[1])*4);y++)add(edges,key(x,y),e)}}}}
+function inside(r,x,y){let c=false;for(let [a,b] of ringBins.get(r)?.get(Math.floor(y*4))||[]){if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function point(p){let x=p.lon,y=p.lat;return (cells.get(key(Math.floor(x/5),Math.floor(y/5)))||[]).some(o=>x>=o.box[0]&&x<=o.box[2]&&y>=o.box[1]&&y<=o.box[3]&&inside(o.rings[0],x,y)&&!o.rings.slice(1).some(r=>inside(r,x,y)))}
+function intersect(a,b,c,d){let cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return Math.max(Math.min(a[0],b[0]),Math.min(c[0],d[0]))<=Math.min(Math.max(a[0],b[0]),Math.max(c[0],d[0]))&&Math.max(Math.min(a[1],b[1]),Math.min(c[1],d[1]))<=Math.min(Math.max(a[1],b[1]),Math.max(c[1],d[1]))&&cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0}
+function segment(a,b){if(point(b))return true;if(Math.abs(a.lon-b.lon)>180){let edge=a.lon>0?180:-180, end=b.lon+(a.lon>0?360:-360),f=(edge-a.lon)/(end-a.lon),lat=a.lat+(b.lat-a.lat)*f;return segment(a,{lat,lon:edge})||segment({lat,lon:-edge},b)}let p=[a.lon,a.lat],q=[b.lon,b.lat];for(let x=Math.floor(Math.min(p[0],q[0])*4);x<=Math.floor(Math.max(p[0],q[0])*4);x++)for(let y=Math.floor(Math.min(p[1],q[1])*4);y<=Math.floor(Math.max(p[1],q[1])*4);y++)for(let e of edges.get(key(x,y))||[])if(intersect(p,q,...e))return true;return false}return {polygons,point,segment}}
+// A gate is the finite line segment A–B; both directions are accepted.
+// Use unwrapped longitude, and return a crossing only within both segments.
+export function gateCrossing(p,q,g){
+ const ax=lonNorm(g.a.lon-p.lon), ay=g.a.lat-p.lat,bx=ax+lonNorm(g.b.lon-g.a.lon),by=g.b.lat-p.lat;
+ const dx=lonNorm(q.lon-p.lon),dy=q.lat-p.lat,sx=bx-ax,sy=by-ay,den=dx*sy-dy*sx;
+ if(Math.abs(den)<1e-14)return null;
+ const t=(ax*sy-ay*sx)/den,u=(ax*dy-ay*dx)/den;
+ if(t<=1e-8||t>1+1e-8||u< -1e-8||u>1+1e-8)return null;
+ return {lat:p.lat+dy*clamp(t,0,1),lon:lonNorm(p.lon+dx*clamp(t,0,1)),fraction:clamp(t,0,1)};
+}
+export function gatePoint(g,f){return {lat:g.a.lat+(g.b.lat-g.a.lat)*f,lon:lonNorm(g.a.lon+lonNorm(g.b.lon-g.a.lon)*f)}}
+export function closestGate(p,g){
+ let c=Math.max(.02,Math.cos(p.lat*R)),ax=lonNorm(g.a.lon-p.lon)*c,ay=g.a.lat-p.lat,bx=ax+lonNorm(g.b.lon-g.a.lon)*c,by=g.b.lat-p.lat,dx=bx-ax,dy=by-ay;
+ return gatePoint(g,clamp(-(ax*dx+ay*dy)/Math.max(1e-20,dx*dx+dy*dy),0,1));
+}
+export function targetPosition(p,g){return g.type==='gate'?closestGate(p,g):g}
+export const routingConfigs={adaptive:{angle:12,beam:140,cell:2.5,sector:12},fast:{angle:15,beam:100,cell:3.4,sector:9},standard:{angle:10,beam:180,cell:2.5,sector:12},fine:{angle:3,beam:320,cell:1.55,sector:24},max:{angle:1,beam:1000,cell:.85,sector:60}};
+// Midpoint integration samples wind at the predicted position AND future time.
+// For a shortened arrival segment, recompute its travel duration, not a full-step average.
+export function integrateLeg(p,h,minutes,w,wind,boat,limit=Infinity){
+ let twa0=diff(h,w.twd),v0=speed(w.tws,twa0,boat);if(v0<.05)return null;
+ let hours=Math.min(minutes/60,limit/v0),mid=move(p,h,v0*hours/2),wm=wind(mid.lat,mid.lon,p.time+hours*1800000);if(!wm)return null;
+ let twa=diff(h,wm.twd),bsp=speed(wm.tws,twa,boat);if(bsp<.05)return null;
+ let nm=Math.min(limit,bsp*hours),time=p.time+nm/bsp*3600000;
+ return {nm,time,twa,bsp,tws:wm.tws,twd:wm.twd}
+}
+// A short, fixed compass course advances in local north/east coordinates.
+export function sailingMove(p,h,nm){
+ const lat=p.lat+nm*Math.cos(h*R)/(3440.065*R),c=Math.max(.001,Math.cos((p.lat+lat)*R/2));
+ return {lat,lon:lonNorm(p.lon+nm*Math.sin(h*R)/(3440.065*R*c))};
+}
+export function sailingBearing(a,b){return norm(Math.atan2(lonNorm(b.lon-a.lon)*Math.cos((a.lat+b.lat)*R/2),b.lat-a.lat)/R)}
+export const signedTWA=(heading,windFrom)=>lonNorm(windFrom-heading);
+export function sameCommand(a,b){return !!a&&!!b&&a.mode===b.mode&&(b.mode==='TWA'?a.signed===b.signed:diff(a.hdg,b.hdg)<.25)}
+// Keep one command over this time interval, but advance positions at short
+// intervals. Test the actual sailed polyline for gate crossings and land.
+// The game uses a signed angle (wind from minus heading) and whole degrees.
+export function integrateCommand(p,cmd,minutes,wind,boat,land=null,goal=null,trace=false){
+ let a={lat:p.lat,lon:p.lon},elapsed=0,nm=0,course=cmd.h,first=null,last=null,samples=trace?[]:null,finish=false;
+ const factor=boat.simulationSpeed??1, isGate=goal?.type==='gate';
+ while(elapsed<minutes-1e-8){
+   let dt=Math.min(cmd.mode==='TWA'?2:5,minutes-elapsed),t=p.time+elapsed*60000,w=wind(a.lat,a.lon,t);
+   if(!w)return null;
+   let h=cmd.mode==='TWA'?(w.tws>.1&&diff(w.twd-cmd.signed,course)>=1?norm(Math.round(w.twd-cmd.signed)):course):cmd.h;
+   let v=speed(w.tws,diff(h,w.twd),boat)*factor;
+   let mid=sailingMove(a,h,v*dt/120),wm=wind(mid.lat,mid.lon,t+dt*30000);
+   if(!wm)return null;
+   if(cmd.mode==='TWA'){
+     let desired=norm(wm.twd-cmd.signed);
+     if(wm.tws>.1&&diff(desired,h)>=1)h=norm(Math.round(desired));
+   }
+   let twa=diff(h,wm.twd),bsp=speed(wm.tws,twa,boat)*factor;
+   if(!Number.isFinite(bsp))return null;
+   // Allow drifting/waiting in calm; no invented minimum speed.
+   let traveled=bsp*dt/60,b=sailingMove(a,h,traveled),fraction=1;
+   let cross=isGate?gateCrossing(a,b,goal):null;
+   if(cross){fraction=cross.fraction;b={lat:cross.lat,lon:cross.lon};finish=true;}
+   // Exact point target only on a direct HDG command, close to the actual trajectory.
+   else if(goal&&!isGate&&cmd.mode==='HDG'){
+     let d=distance(a,goal);
+     if(d<=traveled+1e-8&&diff(h,sailingBearing(a,goal))<.035){
+       fraction=clamp(d/Math.max(1e-12,traveled),0,1);b={lat:goal.lat,lon:goal.lon};finish=true;
+     }
+   }
+   if(Math.abs(b.lat)>=89.5||land?.segment(a,b))return null;
+   let stepNm=traveled*fraction;nm+=stepNm;elapsed+=dt*fraction;
+   last={hdg:h,twa,tws:wm.tws,twd:wm.twd,bsp};
+   if(!first)first=last;
+   if(samples)samples.push({...b,...last,time:p.time+elapsed*60000,nm});
+   a=b;course=h;if(finish)break;
+ }
+ return {...a,time:p.time+elapsed*60000,nm,finish,first,last,samples,course,bsp:nm/Math.max(1e-12,elapsed/60)};
+}
+export async function route({start,targets,departure,step,wind,land,maxTime,boat=boats.class40,quality="standard",variant=0,refine=false,collect=1,smart=false,race=false,onProgress=()=>{},cancel=()=>false}){
+ let origin={...start,time:departure,total:0,parent:null},iso=[],collected=[];
+ const baseCfg=routingConfigs[quality]||routingConfigs.standard,cfg=race?{...baseCfg,beam:Math.ceil(baseCfg.beam*1.6),sector:Math.ceil(baseCfg.sector*1.5)}:baseCfg, adaptive=quality==='adaptive',precision=adaptive||quality==='max'||quality==='fine',vmgCache=new Map();
+ let angle=quality==="max"&&!refine?2:cfg.angle,started=Date.now();
+ for(let leg=0;leg<targets.length;leg++){
+ const goal=targets[leg],isGate=goal.type==='gate',center=isGate?gatePoint(goal,.5):goal,legOrigin=origin,legBearing=bearing(origin,center),legDistance=Math.max(1,distance(origin,center));
+ let front=[origin],lastViable=origin,found=null,iterations=0,firstArrival=-1,gateOptions=[];
+ const follow=refine&&isGate?targets[leg+1]:null;
+ function gateScore(n){let aim=targetPosition(n,follow),d=distance(n,aim),h=bearing(n,aim),w=wind(n.lat,n.lon,n.time);if(!w)return Infinity;let v=0;for(let off=-90;off<=90;off+=10)v=Math.max(v,speed(w.tws,diff(h+off,w.twd),boat)*(boat.simulationSpeed??1)*Math.cos(off*R));return n.time+3600000*d/Math.max(.15,v)}
+ function chooseGate(){return gateOptions.sort((a,b)=>a.lookahead-b.lookahead||a.time-b.time)[0]}
+
+ while(front.length&&front[0].time<=maxTime&&!found){
+ if(cancel())throw Error('Izračun zaustavljen.');
+ let next=new Map(),arrivals=[], closest=Math.min(...front.map(p=>distance(p,targetPosition(p,goal))));
+ // A common time layer; shorten steps near the next target; never exceed horizon.
+ let nearCoast=precision&&land&&front.slice(0,3).some(p=>(adaptive?[0,45,90,135,180,225,270,315]:[0,90,180,270]).some(h=>land.segment(p,move(p,h,adaptive?12:5))));
+ let stepCap=adaptive?(nearCoast?5:closest<15?5:closest<35?10:30):quality==='max'?Math.min(step,refine?10:15):step;if(nearCoast)stepCap=Math.min(stepCap,5);
+ let layerAngle=adaptive?(nearCoast||closest<15?6:closest<35?10:12):precision&&closest>60&&!nearCoast?Math.max(angle,3):angle;
+ let headings=Array.from({length:Math.round(360/layerAngle)},(_,i)=>norm(i*layerAngle+(refine?layerAngle/2:0)));
+ let dt=precision?Math.min(stepCap,Math.max(2,closest/Math.max(boat.max*(boat.simulationSpeed??1),5)*60*.65)):stepCap;
+ dt=Math.min(dt,(maxTime-front[0].time)/60000);if(dt<1e-5)break;
+ for(let p of front){
+ let w=wind(p.lat,p.lon,p.time);if(!w)continue;
+ let aim=targetPosition(p,goal),direct=sailingBearing(p,aim),d=distance(p,aim);
+ if(!isGate&&d<1e-8){arrivals.push({...p,leg,gateCrossed:!!goal.buoy,buoy:!!goal.buoy});continue}
+ let key=Math.round(w.tws*10),opt=vmgCache.get(key);if(!opt){opt=bestVMG(key/10,boat);vmgCache.set(key,opt)}let gateHeads=isGate?Array.from({length:precision?11:5},(_,i)=>sailingBearing(p,gatePoint(goal,i/(precision?10:4)))):[];
+ let candidates=[...(race?[norm(direct-3),norm(direct+3),norm(direct-6),norm(direct+6)]:[]),...(smart&&Number.isFinite(p.hdg)?[p.hdg]:[]),direct,...gateHeads,...headings,norm(w.twd+opt.up.a),norm(w.twd-opt.up.a),norm(w.twd+opt.down.a),norm(w.twd-opt.down.a)];
+ let seen=new Set();
+ const commands=candidates.map(h=>({h,mode:'HDG'}));
+ if(boat.sail&&boat.sail!=='auto'){
+ if(p.mode==='TWA')commands.push({h:p.actualHdg??norm(w.twd-p.signed),mode:'TWA',signed:p.signed});
+ for(const h of [direct,...gateHeads,...headings.filter((_,i)=>i%2===0),norm(w.twd+opt.up.a),norm(w.twd-opt.up.a),norm(w.twd+opt.down.a),norm(w.twd-opt.down.a)]){let signed=Math.round(signedTWA(h,w.twd));commands.push({h:norm(w.twd-signed),mode:'TWA',signed})}
+ }
+ for(let cmd of commands){let h=cmd.h;
+ h=norm(h);let headingKey=cmd.mode+ (cmd.mode==='TWA'?cmd.signed:Math.round(h*10000));if(seen.has(headingKey))continue;seen.add(headingKey);
+ cmd.h=h;
+ let z=integrateCommand(p,cmd,dt,wind,boat,land,goal);if(!z||!z.first)continue;
+ let {finish,time,nm}=z,q={lat:z.lat,lon:z.lon};
+ if(time>maxTime+1)continue;
+ let changed=!sameCommand(p,{mode:cmd.mode,signed:cmd.signed,hdg:h}),turn=Number.isFinite(p.hdg)?diff(h,p.hdg):0;
+ let held=(p.time-(p.lastTurn??p.time))/60000;
+ // Ranking preference only; no speed/time penalty. Preserve the same command
+ // when the progress difference is tiny, while retaining alternatives.
+ let node={mode:cmd.mode,signed:cmd.signed,commands:(p.commands??0)+(changed?1:0),lastTurn:changed||!Number.isFinite(p.hdg)?p.time:p.lastTurn,...q,time,total:p.total+nm,parent:p,hdg:h,actualHdg:z.last.hdg,twa:z.first.twa,tws:z.first.tws,twd:z.first.twd,bsp:z.bsp,vmg:z.bsp*Math.cos(diff(z.first.hdg,direct)*R),leg,gateCrossed:finish&&(isGate||!!goal.buoy),buoy:finish&&!!goal.buoy,finished:finish,plannedMinutes:dt};
+ if(finish){arrivals.push(node);continue}
+ let remain=distance(q,targetPosition(q,goal)),cell=Math.max(.025,dt/60*cfg.cell),x=Math.round(lonNorm(q.lon-center.lon)*60*Math.cos(center.lat*R)/cell),y=Math.round((q.lat-center.lat)*60/cell),k=x+','+y+(smart?','+cmd.mode+','+Math.floor((cmd.mode==='TWA'?cmd.signed:h)/15):'');
+ node.remain=remain;node.score=remain+(smart?node.commands*.025:0);
+ if(race){ // Estimate future progress using forecast at a projected point, not just distance.
+   const aim2=targetPosition(q,goal),hd=bearing(q,aim2),hours=Math.min(3,remain/Math.max(boat.max*(boat.simulationSpeed??1),1)),future=move(q,hd,Math.min(remain,boat.max*(boat.simulationSpeed??1)*hours*.45)),fw=wind(future.lat,future.lon,time+hours*3600000);
+   if(fw&&hours>.05){let v=0;for(let off=-80;off<=80;off+=20)v=Math.max(v,speed(fw.tws,diff(hd+off,fw.twd),boat)*(boat.simulationSpeed??1)*Math.cos(off*R));node.score+=Math.min(remain,boat.max*(boat.simulationSpeed??1)*hours)*.35*(1-clamp(v/Math.max(boat.max*(boat.simulationSpeed??1),1),0,1));}
+ }if(variant){let traveled=distance(legOrigin,q),crossTrack=traveled*Math.sin(lonNorm(bearing(legOrigin,q)-legBearing)*R),wanted=Math.min(legDistance*.18,Math.max(1,traveled*.4));node.score+=.65*Math.abs(crossTrack-variant*wanted)}
+ let old=next.get(k);if(!old||node.score<old.score)next.set(k,node);
+ }
+ // Yield during large layers, so cancellation and map interaction still work.
+ if(Date.now()-started>65){await new Promise(r=>setTimeout(r,0));started=Date.now();if(cancel())throw Error('Izračun zaustavljen.')}
+ }
+ if(arrivals.length){
+ if(!follow&&collect===1){found=arrivals.sort((a,b)=>a.time-b.time||(a.commands??0)-(b.commands??0))[0];break}
+ if(firstArrival<0)firstArrival=iterations;
+ for(let n of arrivals){n.lookahead=follow?gateScore(n):n.time;gateOptions.push(n)}
+ }
+ if(firstArrival>=0&&iterations-firstArrival>=(collect>1?3:2)){found=chooseGate();break}
+ let pool=[...next.values()].sort((a,b)=>a.score-b.score),kept=[],sectors=new Map();
+ for(let n of pool){let s=Math.floor(bearing(center,n)/10);if((sectors.get(s)||0)<cfg.sector){sectors.set(s,(sectors.get(s)||0)+1);kept.push(n)}if(kept.length>=cfg.beam)break}
+ front=kept;if(front.length)lastViable=front.reduce((a,b)=>a.remain<=b.remain?a:b);iterations++;iso.push(front.map(p=>({lat:p.lat,lon:p.lon})));if(iso.length>80)iso.shift();
+ if(iterations%(precision?1:4)===0){onProgress({leg,remaining:Math.min(...front.map(n=>n.remain)),time:front[0]?.time,iso,frontier:front.length,iterations,step:dt});await new Promise(r=>setTimeout(r,0))}
+ }
+ if(!found&&gateOptions.length)found=chooseGate();if(!found){
+ let path=unpack(lastViable);if(path.length<2)throw Error('Nema izvedivog polaznog segmenta. Provjeri vjetar, kopno ili koordinate.');
+ return {path,iso,variant,refine,partial:true,stopReason:lastViable.time>=maxTime-1000?'horizon':'blocked',completedLegs:leg,remaining:distance(lastViable,targetPosition(lastViable,goal)),horizon:maxTime};
+ }
+ if(collect>1){let sorted=gateOptions.slice().sort((a,b)=>a.time-b.time),chosen=[],space=isGate?Math.max(.05,Math.min(.3,distance(goal.a,goal.b)/12)):.05;
+ for(let a of sorted){if(chosen.every(b=>distance(a,b)>space)){chosen.push(a);if(chosen.length>=collect)break}}
+ if(!chosen.length)chosen=[found];collected=chosen.map(unpack)
+ }
+ origin=found;
+ }
+ function unpack(node){
+ let coarse=[];for(let x=node;x;x=x.parent){let {parent,...clean}=x;coarse.push(clean)}coarse.reverse();
+ let path=[coarse[0]];
+ for(let i=1;i<coarse.length;i++){
+   let a=coarse[i-1],b=coarse[i],goal=targets[b.leg],dt=b.plannedMinutes??(b.time-a.time)/60000;
+   let z=integrateCommand(a,{mode:b.mode,h:b.hdg,signed:b.signed},dt,wind,boat,null,goal,true);
+   if(z?.samples?.length){
+     for(let [j,v] of z.samples.entries()){
+       let final=j===z.samples.length-1;
+       path.push({...b,...v,hdg:b.hdg,actualHdg:v.hdg,vmg:v.bsp*Math.cos(diff(v.hdg,sailingBearing(path.at(-1),targetPosition(path.at(-1),goal)))*R),total:a.total+v.nm,gateCrossed:final&&b.gateCrossed,buoy:final&&b.buoy,finished:final&&b.finished});
+     }
+     // Search endpoint and crossing time are authoritative (no map snapping).
+     let last=path.at(-1);Object.assign(last,{lat:b.lat,lon:b.lon,time:b.time,total:b.total,gateCrossed:b.gateCrossed,buoy:b.buoy});
+   }else path.push(b);
+ }
+ return path
+}
+ let path=unpack(origin);
+ return {path,iso,variant,refine,partial:false,completedLegs:targets.length,remaining:0,horizon:maxTime,candidates:collect>1?collected:undefined};
+}
+
+// Stage beam: preserve geographically distinct gate crossings and continue all retained candidates.
+export async function routeAcrossGates(options){
+ const {start,departure,targets,boat=boats.class40,onProgress=()=>{},cancel=()=>false}=options;
+ let states=[{path:[{...start,time:departure,total:0}],iso:[]}],limit=3,partials=[];
+ for(let leg=0;leg<targets.length;leg++){
+   let candidates=[],goal=targets[leg],last=leg===targets.length-1;
+   for(let [branch,state] of states.entries()){
+     if(cancel())throw Error('Izračun zaustavljen.');
+     let end=state.path.at(-1),result;
+     if(end.time>=options.maxTime-1000){if(state.path.length>1)partials.push({...state,partial:true,stopReason:'horizon',completedLegs:leg,remaining:distance(end,targetPosition(end,goal)),horizon:options.maxTime});continue}
+     try{result=await route({...options,start:{lat:end.lat,lon:end.lon,...(options.smart?{hdg:end.hdg,lastTurn:end.lastTurn,mode:end.mode,signed:end.signed,actualHdg:end.actualHdg,commands:end.commands}: {})},departure:end.time,targets:[goal],quality:options.quality==='max'?'fine':options.quality,refine:false,variant:0,collect:!last&&goal.type==='gate'?4:1,onProgress:p=>onProgress({...p,leg,branch:branch+1,branches:states.length})})}catch(e){if(cancel())throw e;if(state.path.length>1)partials.push({...state,partial:true,stopReason:'blocked',completedLegs:leg,remaining:distance(end,targetPosition(end,goal)),horizon:options.maxTime});continue}
+     if(result.partial){let joined=state.path.concat(result.path.slice(1).map(n=>({...n,leg,total:end.total+n.total})));partials.push({...result,path:joined,completedLegs:leg});continue}
+     for(let p of result.candidates?.length?result.candidates:[result.path]){
+       let joined=state.path.concat(p.slice(1).map(n=>({...n,leg,total:end.total+n.total}))),at=joined.at(-1),remaining=0,from=at;
+       for(let i=leg+1;i<targets.length;i++){let to=targetPosition(from,targets[i]);remaining+=distance(from,to);from=to}
+       candidates.push({path:joined,iso:result.iso,score:at.time+remaining/Math.max(boat.max*(boat.simulationSpeed??1),1)*3600000})
+     }
+   }
+   if(!candidates.length){if(partials.length){partials.sort(compareRoutes);return {...partials[0],variant:0,global:true}}throw Error('Višeetapna pretraga nije pronašla prolaz kroz oznaku '+(leg+1));}
+   candidates.sort((a,b)=>a.score-b.score);states=[];
+   for(let c of candidates){let p=c.path.at(-1);if(states.every(s=>distance(p,s.path.at(-1))>.08||Math.abs(p.time-s.path.at(-1).time)>300000)){states.push(c);if(states.length>=limit)break}}
+   if(!states.length)states=[candidates[0]];
+ }
+ states.sort((a,b)=>a.path.at(-1).time-b.path.at(-1).time);return {...states[0],variant:0,global:true,partial:false,completedLegs:targets.length,remaining:0,horizon:options.maxTime};
+}
+// Fixed-path sensitivity: re-time each segment under a weather perturbation.
+// It does not claim ensemble probabilities or re-optimize the course.
+export function routeRisk(path,wind,boat){
+ let result=[];
+ for(let [label,scale,shift] of [['−10% vjetra',.9,0],['+10% vjetra',1.1,0],['−10° smjera',1,-10],['+10° smjera',1,10]]){
+   let t=path[0].time,valid=true;
+   for(let i=1;i<path.length;i++){let a=path[i-1],b=path[i],nm=distance(a,b),mid=sailingMove(a,b.actualHdg??b.hdg,nm/2),duration=(b.time-a.time);
+     for(let j=0;j<3;j++){let w=wind(mid.lat,mid.lon,t+duration/2);if(!w){valid=false;break}let v=speed(w.tws*scale,diff(b.actualHdg??b.hdg,w.twd+shift),boat)*(boat.simulationSpeed??1);if(v<.05){valid=false;break}duration=nm/v*3600000}
+     if(!valid)break;t+=duration;
+   }
+   result.push({label,delta:valid?(t-path.at(-1).time)/60000:null})
+ }
+ return result
+}
+export function positionAt(path,time){
+ if(!path.length||time<path[0].time||time>path.at(-1).time)return null;
+ let i=path.findIndex(p=>p.time>=time);if(i<=0)return path[0];
+ let a=path[i-1],b=path[i],f=(time-a.time)/Math.max(1,b.time-a.time);
+ return {...b,lat:a.lat+(b.lat-a.lat)*f,lon:lonNorm(a.lon+lonNorm(b.lon-a.lon)*f),total:(a.total??0)+((b.total??0)-(a.total??0))*f,time}
+}
+export function compareSteering(start,heading,wind,boat,target,minutes=60){
+ const w=wind(start.lat,start.lon,start.time);if(!w)return null;
+ return (boat.sail==='auto'?['HDG']:['HDG','TWA']).map(mode=>{
+ let z=integrateCommand(start,{mode,h:heading,signed:Math.round(signedTWA(heading,w.twd))},minutes,wind,boat);
+ return {mode,progress:z?distance(start,target)-distance(z,target):null,total:z?.nm??0,position:z||start}
+ })
+}
+// Complete routes are always preferred. Incomplete ones are ranked by completed
+// marks and distance to the next required mark, never by fictitious finish ETA.
+export function compareRoutes(a,b){
+ if(!!a.partial!==!!b.partial)return a.partial?1:-1;
+ if(!a.partial)return a.path.at(-1).time-b.path.at(-1).time;
+ return (b.completedLegs??0)-(a.completedLegs??0)||(a.remaining??Infinity)-(b.remaining??Infinity)||b.path.at(-1).time-a.path.at(-1).time
+}
+export function forecastHorizon(departure,lastForecast,hours){return Math.min(lastForecast,hours>0?departure+hours*3600000:lastForecast)}
