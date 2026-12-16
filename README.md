@@ -1,11 +1,36 @@
-# LiveSkipper Tactical Router 7.5 — Gate Approach
+# LiveSkipper Tactical Router 7.6 — Free Gate
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-75.html
+Overwrite index.html and race.html. Versioned new modules and race-76.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.6 — fastest crossing anywhere along each gate
+
+- Intermediate gates are finite continuous line segments. No buoy is selected
+  as a mandatory waypoint, and the crossing can lie between the endpoints.
+- The stage search uses the onward mark in its approach ranking and keeps
+  geographically distinct candidate crossings instead of filling the beam
+  with closely spaced early arrivals near a single buoy. Real predicted
+  sailing time through subsequent marks chooses the completed route; partial
+  routes still maximize progress within the available forecast.
+- Where the main beam misses a third of a sufficiently wide gate (>0.35 NM),
+  a bounded secondary local search from the previously simulated approach
+  tests that region. Every such search checks the FULL gate and rejects
+  candidates which first cross elsewhere. It is not a new obligatory gate.
+  The classic search remains an independent fallback. Final gate crossing
+  still seeks earliest arrival; there is no arbitrary preference for A or B.
+- View the selected crossing in the gate-passages panel as percentage along
+  the line (0% A, 50% middle, 100% B). No setting required. The actual route
+  remains physically simulated; previous course-stability and land checks
+  are retained. The bounded beam and local fan do not prove a global optimum.
+- Synthetic regressions with ~15 NM gate: B-side exit 19% -> 100%, 33.7 min
+  faster; interior exit 22% -> 65%, 13.0 min faster; A-side exit 81% -> 0%,
+  34.0 min faster; interior beam reach 10% -> 47%, 22.9 min faster. Partial
+  route with identical horizon: 16.88 -> 11.49 NM remaining. These are local
+  model scenarios, not actual race replay results.
 
 ## 7.5 — actual gate approach optimization
 
