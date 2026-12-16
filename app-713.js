@@ -33,7 +33,7 @@ function updateBoat(preferred=$('sailChoice').value){
  select.replaceChildren(new Option('Auto Sail · globalna polara','auto'));
  for(const name of base.sails){const available=Object.hasOwn(tables,name), option=new Option(name+(available?'':' · nema polare'),name);option.disabled=!available;select.add(option)}
  select.value=Object.hasOwn(tables,preferred)?preferred:'auto';
- let b=selectedBoat();$('boatTag').textContent=b.name;$('boatMeta').textContent=(b.sail==='auto'&&['Class40','Imoca 2018','Foil MAX'].includes(b.name)?'Globalna polara · kalibracija 7.3 (20–40 kn)':'Polara (procjena)')+' · mrtvi kut '+b.dead+'° · max. '+b.max+' kn';$('sails').textContent='Jedra: '+b.sails.join(' · ')+'';
+ let b=selectedBoat();$('boatTag').textContent=b.name;$('boatMeta').textContent=(b.name==='Foil MAX'?(b.sail==='auto'?'Auto Sail · 5 pojedinačnih polara':'Pojedinačna polara · '+b.sail):b.sail==='auto'&&['Class40','Imoca 2018'].includes(b.name)?'Globalna polara · kalibracija 7.3 (20–40 kn)':'Polara (procjena)')+' · mrtvi kut '+b.dead+'° · max. '+b.max+' kn';$('sails').textContent='Jedra: '+b.sails.join(' · ')+'';
 }
 function persist(){try{raceStorage.setItem('lsrouter',JSON.stringify({start:{lat:$('sLat').value,lon:$('sLon').value},points,boat:$("boat").value,quality:$("quality").value,steeringMode:$('steeringMode').value,step:$('step').value,horizon:$('horizon').value,avoid:$('avoid').checked,alternatives:$('alternatives').checked,autoRoute:$('autoRoute').checked}))}catch{}}
 if(raceId!=='default'&&!savedRace&&!raceStorage.getItem('lsrouter')){ $('sLat').value=''; $('sLon').value=''; $('autoRoute').checked=false; points=[{lat:'',lon:''}]; }
