@@ -225,5 +225,13 @@ wideMapButton.addEventListener('click',()=>{
  wideMapButton.title=wide?'Vrati plan i taktičke rezultate':'Sakrij bočne panele za veći prikaz karte';
 });
 
-$('referenceFile').onchange=async e=>{try{const bytes=await e.target.files[0].arrayBuffer();await loadReference(bytes);referenceBytes=bytes;invalidate();drawPolar();$('importStatus').textContent='WASM aktivan.'}catch(err){$('importStatus').textContent=err.message}};
+function referenceDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('ls-reference-714',1);req.onupgradeneeded=()=>req.result.createObjectStore('modules');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function referenceStore(bytes){const db=await referenceDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('modules',bytes===undefined?'readonly':'readwrite');const store=tx.objectStore('modules');const req=bytes===undefined?store.get('wasm'):store.put(bytes,'wasm');tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}}
+let referenceChannel;try{referenceChannel=new BroadcastChannel('ls-reference-714')}catch{}
+let referenceGeneration=0;
+async function activateReference(bytes){await loadReference(bytes);referenceBytes=bytes;invalidate();drawPolar();$('importStatus').textContent='WASM aktivan.'}
+$('referenceFile').onchange=async e=>{const generation=++referenceGeneration;try{const file=e.target.files[0];if(!file)return;const bytes=await file.arrayBuffer();await activateReference(bytes);try{await referenceStore(bytes);referenceChannel?.postMessage('updated');$('importStatus').textContent='WASM aktivan · spremljen za sve regate.'}catch(err){$('importStatus').textContent='WASM aktivan · lokalno spremanje nije dostupno.'}}catch(err){$('importStatus').textContent=err.message}};
+async function restoreReference(){const generation=referenceGeneration;try{const bytes=await referenceStore();if(bytes&&generation===referenceGeneration){await activateReference(bytes);$('importStatus').textContent='WASM aktivan · automatski učitan.'}}catch(err){console.warn('WASM restore:',err)}}
+if(referenceChannel)referenceChannel.onmessage=e=>{if(e.data==='updated')restoreReference()};
+restoreReference();
 $('boatFile').onchange=async e=>{try{const b=JSON.parse(await e.target.files[0].text());if(!valid(b)||!Number.isFinite(b.tick)||b.tick<1000000000)throw Error('Neispravan boat JSON');$('sLat').value=b.lat;$('sLon').value=b.lon;instantDeparture=false;setDeparture(b.tick*1000);invalidate();drawPolar();$('importStatus').textContent='Pozicija i vrijeme: '+new Date(b.tick*1000).toLocaleString('hr-HR')}catch(err){$('importStatus').textContent=err.message}};
