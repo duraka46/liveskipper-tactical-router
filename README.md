@@ -1,11 +1,39 @@
-# LiveSkipper Tactical Router 7.6 — Free Gate
+# LiveSkipper Tactical Router 7.7 — TWA Gate
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-76.html
+Overwrite index.html and race.html. Versioned new modules and race-77.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.7 — stable locked TWA and gate alternatives
+
+- Preserve up to five geographically distinct crossing candidates and their
+  onward routes for the final physically re-simulated selection. Search five
+  portions of the gate, including both ends and the middle, when appropriate.
+  No endpoint is mandatory; the earliest completed route wins within the
+  existing stability tolerance. Search remains bounded (not a proof of global
+  optimality); this wider search can take longer.
+- Reduce repeated opposite-tack/gybe commands by solving for two actual
+  locked-TWA sailing durations in the forecast, with real land and gate checks.
+  A changing heading under one locked TWA is not a new command. Necessary turns
+  remain allowed. No changes to the polar tables or physical turn costs.
+- For forecast-limited routes compare completed gate count, remaining distance
+  to the next mark and time at the forecast limit. A more stable route may lose
+  at most 0.15 NM of progress, also bounded by its 0.3%/90 s time allowance
+  converted to distance. Resume sailing with time saved by simplification.
+- The **Izvezi dijagnostiku** button (beside **Izvezi CSV** in the maneuver plan)
+  exports a JSON snapshot of the route, gate geometry, boat/options and
+  original forecast UV grid crop. Recalculate before exporting a restored
+  route; the diagnostic needs the original calculation context. The crop has
+  a four-degree margin around the route and marks; replay outside it needs
+  additional forecast data. No account credentials are included.
+- Synthetic rotating-wind regression: 72 alternating TWA commands reduced to
+  3–4 actual commands through a gate, with the same six-hour horizon and up to
+  1.655 NM more progress versus the unsimplified baseline. Gate tests cover
+  A, middle, B, reversed ordering, actual first intersection, and partial
+  routes. These are synthetic cases, not a replay of the reported race.
 
 ## 7.6 — fastest crossing anywhere along each gate
 
