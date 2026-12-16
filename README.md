@@ -1,11 +1,38 @@
-# LiveSkipper Tactical Router 7.4 — Held Course
+# LiveSkipper Tactical Router 7.5 — Gate Approach
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-74.html
+Overwrite index.html and race.html. Versioned new modules and race-75.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.5 — actual gate approach optimization
+
+- A second independent physically re-simulated candidate merges repeated
+  short course commands into one or two holds, using the original route's
+  geographic anchors, including the precise original crossing of each gate.
+  The remaining legs are re-sailed to their original anchors with updated
+  time and wind. Every candidate checks land and the actual gate intersection.
+- The new pass also operates on PARTIAL routes through the forecast horizon.
+  It preserves the same completed gates, endpoint and remaining progress;
+  it cannot sail beyond the available forecast or falsely mark a goal reached.
+  Previously the stabilization pass immediately skipped partial routes.
+- Smart search now ranks rapid large course changes lower, without banning
+  any heading, imposing a physical turn penalty, or changing the classic
+  search. Among completed candidates, the same 0.3% ETA tolerance (maximum 90
+  seconds) applies; complexity ranks both total commands and rapid, large
+  changes. All evaluated candidate paths remain eligible in the final selection.
+- Map course labels appear once per visible held command, rather than many
+  repeated labels along the same unchanged command. Actual simulated geometry
+  and hourly route markers are retained; no cosmetic path straightening.
+- Regression reconstructed from the screenshot (161/228 degrees at about 16°
+  wind direction): partial route 13 -> 3 commands across gate and following leg,
+  identical gate crossing and final position, 17 seconds faster in this
+  synthetic scenario. The completed-route version of the same case was already
+  solvable by 7.4. This is not a replay of the actual live race forecast.
+- Previous polar calibration, TWA/HDG physics, race tab storage, forecast source,
+  and land mask unchanged. Necessary tactical turns remain possible.
 
 ## 7.4 — fewer instructions, clear TWA vs HDG
 
