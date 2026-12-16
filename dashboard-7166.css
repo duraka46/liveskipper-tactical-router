@@ -1,0 +1,150 @@
+/* Approved compact layout; loaded after dashboard-71.css.
+   No map or routing computation is changed. */
+:root{--bg:#0b141e;--panel:#111f2c;--panel-raised:#172837;--line:#293e50;--muted:#91a7b9;--text:#eaf3f8;--cyan:#56dcdb;--green:#80e1aa;--dim:#849db0}
+body{background:var(--bg);font-size:13px;line-height:1.45}
+[hidden]{display:none!important}
+.app-header{background:#0e1b27;height:58px;min-height:58px}
+.brand .logo{background:var(--cyan);color:#093035;box-shadow:none;width:32px;height:32px}
+.brand h1 span{color:var(--cyan);font-weight:750}
+button,select,input:not([type=checkbox],[type=range]){border-radius:8px;min-width:0}
+button.secondary,.layer-menu>summary{background:#152737;border-color:#344b5c}
+button.primary{background:var(--cyan);border-color:var(--cyan);color:#082122;font-weight:800}
+button.primary:hover:not(:disabled){background:#83eeeb}
+input:not([type=checkbox],[type=range]),select{background:#0d1924;border-color:#293e50;min-width:0;max-width:100%;width:100%;font-size:12px}
+.dashboard{padding:0;gap:0;grid-template-columns:280px minmax(0,1fr) 310px}
+.plan-sidebar,.race-sidebar,.workspace{gap:0;min-width:0;background:var(--panel)}
+.plan-sidebar{border-right:1px solid var(--line)}
+.race-sidebar{border-left:1px solid var(--line);padding:0;min-width:0}
+.plan-sidebar .plan-card,.race-sidebar .result-card,.map-panel{border:0;border-radius:0;background:var(--panel);box-shadow:none}
+.plan-sidebar .plan-card{height:100%;width:100%}
+.panel-header,.result-card .panel-header{min-height:50px;padding:13px 15px;margin:0}
+.panel-header h2{font-size:15px;letter-spacing:-.25px}
+.plan-scroll{padding:0 15px 15px;overflow-x:hidden}
+.form-group{padding:14px 0 15px;border-color:#26394a}
+.group-title{color:#91a7b9;font-size:11px;letter-spacing:.065em;margin-bottom:9px}
+.boat-fields{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:8px;align-items:end}
+.boat-fields .field{min-width:0}
+.boat-fields label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:11px;margin:0 0 5px!important}
+.boat-fields select{width:100%;text-overflow:ellipsis}
+.coords{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.coords input{width:100%;min-width:0}
+.point{background:#0f1b27;border-radius:8px;padding:9px;margin:8px 0}
+.gate-point{background:#19262c;border-color:#66563c}
+.point-tools button{border-radius:5px}
+.gate-actions button{white-space:normal;line-height:1.25}
+.quiet-info{background:transparent;padding:0;border:0;box-shadow:none;margin:5px 0}
+.quiet-info summary{font-size:11px;color:var(--muted);cursor:pointer;padding:3px 0}
+#departure{width:100%;min-width:0;max-width:100%}
+#forecastRange{font-size:10px}
+.plan-actions{padding:13px 15px;background:#111f2c;border-top:1px solid var(--line)}
+.plan-actions .primary{min-height:44px}
+#progress{max-height:92px}
+#openAdvanced{margin-top:12px;text-align:left}
+.workspace{background:#10232f}
+.map-panel{flex:1;min-width:0;position:relative}
+.map-toolbar{padding:9px 10px;background:#101e2ce8;border-bottom:1px solid #293e50;flex-wrap:wrap;gap:7px;min-height:54px}
+.map-toolbar>div:first-child{min-width:120px}
+.map-toolbar h2{font-size:13px}
+.map-toolbar small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block;font-size:10px}
+.map-toolbar .toolbar-buttons{flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.wind-seg{display:inline-flex;align-items:center;padding:3px;gap:2px;border:1px solid #344b5c;border-radius:8px;background:#0d1924;flex:none}
+.wind-seg button{border:0;background:transparent;color:var(--muted);border-radius:5px;padding:6px 8px;white-space:nowrap}
+.wind-seg button.active{background:#285263;color:#c5f9f7;font-weight:750}
+.wind-seg button:hover{background:#254255}
+.map-wrap{border:0;border-radius:0}
+.legend,.route-legend{background:#101f2ce8;border-color:#3a5666;border-radius:9px}
+.legend{bottom:23px}
+.zoom button,.compass{border-radius:8px}
+.forecast-timeline{border-top:1px solid var(--line);border-radius:0;background:#101e2c;padding:10px 12px;min-height:74px}
+.time-label{flex-wrap:wrap}
+#windExactTime{width:172px;max-width:100%;margin-left:auto}
+.race-sidebar .result-card{padding:0;display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.result-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:0 12px;gap:5px;flex-shrink:0}
+.result-tabs button{border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;padding:11px 6px;color:var(--muted);font-size:13px}
+.result-tabs button.active{color:var(--cyan);border-bottom-color:var(--cyan);font-weight:750}
+.result-pane{min-height:0;min-width:0;overflow:auto;overflow-x:hidden;padding:15px;flex:1}
+.result-footer{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--line);padding:12px 15px;background:var(--panel);flex:none}
+.result-footer button{font-size:11px;white-space:normal;padding:9px 4px;line-height:1.2}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.summary>div{border:1px solid var(--line);background:#0f1b27;border-radius:9px;padding:9px}
+.summary>div:first-child{padding:5px 0 12px;background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);margin-bottom:5px}
+.summary>div:first-child small{font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.summary>div:first-child b{font-size:29px;font-weight:820;color:var(--text);line-height:1.15;letter-spacing:-.7px;font-variant-numeric:tabular-nums;margin-top:6px;overflow-wrap:anywhere}
+.summary>div b{font-size:15px;font-variant-numeric:tabular-nums}
+#resultNote{margin:11px 0}
+.tactical:not([hidden]){background:#153139;border:1px solid #32666a;border-radius:10px;padding:11px;margin:12px 0}
+.tactical-grid{gap:6px}
+.tactical-grid>div:first-child{grid-column:1/-1;background:transparent;border:0;padding:2px 3px 5px}
+.tactical-grid>div:first-child b{font-size:25px;color:#acf5e6;letter-spacing:-.5px}
+.tactical-grid>div{background:#112731;border-color:#34565f;border-radius:7px}
+.tactical-grid .sail-recommendation{background:#183c3d}
+.gate-passages:not([hidden]){margin:12px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0}
+.gate-passages>div{padding:9px 0;border-color:var(--line)}
+.quick-maneuvers{padding:12px 0 0;border:0;border-top:1px solid var(--line);background:transparent;border-radius:0}
+.quick-maneuvers h2{font-size:13px}
+.quick-maneuvers .secondary{font-size:11px;padding:4px 8px}
+.quick-row{display:flex;width:100%;align-items:flex-start;text-align:left;gap:8px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:11px;line-height:1.45}
+.quick-row strong{flex:0 0 76px;color:#cfe2eb;font-variant-numeric:tabular-nums}
+.quick-row span{min-width:0;overflow-wrap:anywhere}
+#analysisPane .wind-card{padding:0 0 13px;border:0;background:none;border-bottom:1px solid var(--line);border-radius:0}
+#analysisPane .analytics{border-top:0;padding-top:8px}
+#analysisPane .analysis-content{max-height:none;overflow:visible;padding:0;min-width:0}
+#analysisPane .analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0;gap:6px}
+#analysisPane .profile-head{flex-wrap:wrap}
+#analysisPane .profile-select{width:100%;margin:0}
+#analysisPane .profile-wrap{height:165px}
+#analysisPane .profile-legend{flex-wrap:wrap}
+#analysisPane .table-title{flex-wrap:wrap}
+#analysisPane .table-wrap{max-height:390px;overflow:auto}
+#analysisPane table{min-width:850px}
+#settingsDrawer{position:fixed;inset:0 0 0 auto;margin:0;border:0;border-left:1px solid var(--line);border-radius:0;width:min(410px,100%);height:100%;max-height:100%;max-width:100%;background:var(--panel);color:var(--text);padding:0;box-shadow:-15px 0 40px #0005}
+#settingsDrawer[open]{display:flex;flex-direction:column}
+#settingsDrawer::backdrop{background:#03090b80}
+.drawer-header{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex:none}
+.drawer-header h2{font-size:15px;margin:0}
+.drawer-body{padding:16px 18px;min-height:0;overflow:auto;flex:1}
+.drawer-section{border:0;border-radius:0;background:none;padding:0 0 13px}
+.drawer-section h3{margin:7px 0 10px;font-size:14px}
+.drawer-body>.group-details,.drawer-section .group-details{margin:8px 0;border:1px solid var(--line);border-radius:9px;background:transparent}
+.drawer-body .group-details summary{padding:11px 0}
+.drawer-body .check{margin:11px 0}
+.drawer-body .hint{font-size:11px}
+.drawer-footer{padding:13px 18px;border-top:1px solid var(--line);flex:none}
+.drawer-footer .primary{min-height:44px}
+body.embedded .app-header{display:none}
+@media(min-width:1180px) and (min-height:600px){
+ body.embedded .dashboard{height:100dvh}
+ .dashboard{height:calc(100dvh - 58px);grid-template-columns:280px minmax(0,1fr) 310px}
+ .race-sidebar,.plan-sidebar{overflow:hidden}
+ .result-card{height:100%}
+ .result-pane{overflow:auto}
+ .workspace .map-wrap{min-height:0}
+ .wide-map .dashboard{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:1550px){.dashboard{grid-template-columns:300px minmax(0,1fr) 330px}}
+@media(min-width:1180px) and (max-width:1350px){.dashboard{grid-template-columns:258px minmax(0,1fr) 290px}.map-toolbar>div:first-child{flex-basis:100%}.map-toolbar .toolbar-buttons{justify-content:flex-start}}
+@media(max-width:1179px),(max-height:599px){
+ .dashboard{height:auto;grid-template-columns:255px minmax(0,1fr)}
+ .race-sidebar{display:block;grid-column:1/-1;border-top:1px solid var(--line);border-left:0}
+ .race-sidebar .result-card{height:auto}
+ .result-pane{overflow:visible}
+ .plan-sidebar .plan-card{height:auto}
+ .map-wrap{height:clamp(380px,61vh,650px)}
+ .map-toolbar .toolbar-buttons{justify-content:flex-start}
+ .result-footer{max-width:480px}
+ #analysisPane .analytics-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .dashboard{display:flex;flex-direction:column}
+ .workspace{order:0}
+ .plan-sidebar{order:1;border:0;border-top:1px solid var(--line)}
+ .race-sidebar{order:2}
+ .map-wrap{height:clamp(360px,55vh,550px)}
+ .map-toolbar>div:first-child{flex-basis:100%}
+ .map-toolbar .toolbar-buttons{flex:1;justify-content:flex-start}
+ .forecast-timeline{padding:7px}
+ #windExactTime{margin-left:0;width:165px}
+ .time-label{gap:4px}
+ .plan-scroll{padding:0 15px 15px}
+ .race-sidebar .result-card{overflow:visible}
+}
