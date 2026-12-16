@@ -1,11 +1,50 @@
-# LiveSkipper Tactical Router 7.10 — Turbo & Gate Reference
+# LiveSkipper Tactical Router 7.11 — Adaptive Precision Routing
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-710.html
+Overwrite index.html and race.html. Versioned new modules and race-711.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.11 — Adaptive Precision Routing
+
+- Keep the 7.10 gate search, weather, polars, physical integration and Turbo
+  budget. Select the previous best route first; only prefer a physically
+  calculated alternative if no slower / no less forecast-limited progress
+  and all command/oscillation metrics are at least as good.
+- Run a bounded second pass on the selected route. Test steady HDG and
+  locked signed-TWA segments, including neighboring whole-degree candidate
+  angles, against the original forecast. Auto Sail's global polar is also
+  eligible for TWA holds in this pass; verify actual control and sail choices
+  in the game. The final HDG interceptor can be fractional, as before.
+- Use the original local anchor position and time (numerical tolerance
+  0.0000001 NM and 0.5 ms) and integrate each candidate. Confirm all samples
+  are clear of land and do not cross the active gate prematurely. Never
+  cosmetically interpolate a track or forcibly round turns through the wind.
+- Accept only smoother alternatives with no increase in number of commands,
+  rapid large turns, sharp turns, abrupt reversals, or combined tack/gybe
+  count. Necessary maneuvers remain permitted. The original route survives
+  if no safe improvement exists, or if the second pass fails.
+- This is local optimization, not a proof of globally fastest routing;
+  some corners can remain, since a proper tack/gybe may be fastest. No
+  additional ETA allowance is introduced. Existing estimated sail selection
+  is unchanged, and there is no invented sail-change or turning penalty.
+
+### 7.11 verification
+
+- Wind-rotation fixture similar to the video: the 24-degree HDG step becomes
+  a locked-TWA arc and small final HDG correction, still two commands and
+  the exact same 90-minute endpoint.
+- Alternating-heading fixture: 8 -> 4 commands; 6 -> 0 rapid alternating
+  large course changes; same time and position. Coast collisions are rejected.
+- Replay of the user's saved 72-hour, two-gate Naish Windsurf diagnostic:
+  35 -> 33 steering commands; 6 -> 3 alternating large turns within one hour;
+  19 -> 15 turns of 60 degrees or larger. Both gate crossings, final position,
+  forecast horizon and remaining NM unchanged; no land intersections.
+  This is a replay of the saved forecast/route, not a new live race.
+- Regression tests cover worker precision dispatch, selected route fallback,
+  timing, gate, land, calibrated polars, Turbo and TWA/HDG stability.
 
 ## 7.10 — faster Turbo and reference course
 
