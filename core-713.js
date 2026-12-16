@@ -1,9 +1,25 @@
+import {allSailPolars} from './sail-polars-70.js';
+const foilTables=allSailPolars.foilmax;
+export function foilBestSail(w,a,boat){
+ let name=null,v=-1;
+ for(const sail of boat.sails||Object.keys(foilTables)){
+  const polar=foilTables[sail];if(!polar)continue;
+  const x=rawSpeed(w,a,{...boat,polar});
+  if(x>v){name=sail;v=x}
+ }
+ return {name,v:Math.max(0,v)};
+}
 import {calibratedGlobalSpeed} from './polar-calibration-73.js';
 import {extraBoats} from './boats-70.js';
 export const R=Math.PI/180, norm=x=>(x%360+360)%360, lonNorm=x=>norm(x+180)-180, diff=(a,b)=>Math.abs(lonNorm(a-b)), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const winds=[4,8,12,16,20,25,30,40,50], angles=[35,45,60,75,90,110,125,140,155,170,180], polar=[[3.4,6.2,7.2,7.6,7.8,7.4,8.1,5.1,2],[4.3,7.1,8,8.3,8.6,8.4,8.9,5.6,2.3],[5.2,7.9,8.6,9.1,9.5,9.6,10.1,6.5,2.6],[5.6,8.2,9.2,9.8,10.4,11,11.7,7.6,3],[5.7,8.4,9.6,10.5,11.5,12.6,13.7,9.1,3.6],[5.8,8.6,9.9,11.2,12.9,14.2,15.9,10.6,4.2],[5.2,8.3,10,11.8,13.5,15.3,17,11.5,4.6],[4.2,7.5,9.3,11.5,14,16.1,18.2,12.4,5],[3.1,6.1,8.2,9.9,12.2,15.4,18.6,13.3,5.3],[2.5,5.1,7.3,8.9,10.6,13.7,16.7,12.5,5],[2.4,4.9,7.1,8.8,10.4,13.3,16.2,12.1,4.8]];
 export const boats={class40:{name:"Class40",dead:10,max:21.3,sails:["Genoa","Jib","Code 0","Reacher","Runner"],polar},...extraBoats};
 export function speed(w,a,boat=boats.class40){
+ if(boat.name==='Foil MAX'){
+  const table=foilTables[boat.sail];
+  const v=table?rawSpeed(w,a,{...boat,polar:table}):boat.sail==='auto'||boat.polar===boats.foilmax.polar?foilBestSail(w,a,boat).v:rawSpeed(w,a,boat);
+  return v*(boat.speedFactor??1);
+ }
  const global=boat.sail==='auto'||(!boat.sail&&Object.values(boats).some(b=>b.polar===boat.polar));
  return (global?calibratedGlobalSpeed(w,diff(a,0),boat,rawSpeed):rawSpeed(w,a,boat))*(boat.speedFactor??1)
 }
