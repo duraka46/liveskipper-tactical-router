@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiveSkipper Tactical Router 7.15</title>
 <link rel="stylesheet" href="dashboard-71.css">
-</head>
+<style>#routeTooltip{width:290px;max-width:calc(100% - 12px);box-sizing:border-box;padding:12px;background:#102131f5;border:1px solid #426177;border-radius:10px;box-shadow:0 6px 24px #0006;pointer-events:none;color:#e7f2fa}#routeTooltip .steer-command{display:grid;gap:4px;padding:10px 0;margin:7px 0;border-top:1px solid #426177;border-bottom:1px solid #426177}#tipMode{font-weight:700;color:#7bd9f4;letter-spacing:.04em}#tipCommand[data-mode=TWA] #tipMode{color:#7ee1b3}#tipOrder{font-size:25px;line-height:1.15;color:#fff}#tipLeg{font-size:11px;color:#b9cddd}#routeTooltip .tip-primary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#routeTooltip .tip-primary strong{font-size:14px}#routeTooltip .tip-primary small{font-size:10px}#routeTooltip .tip-secondary{margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}</style></head>
 <body>
 <header class="app-header"><div class="brand">
 <div class="logo">◈</div>
@@ -110,25 +110,12 @@
 </div>
 <div class="map-wrap">
 <canvas id="map" aria-label="Interaktivna karta rute"></canvas><canvas id="particles" aria-hidden="true"></canvas><div id="routeTooltip" class="route-tooltip" hidden>
-<div class="tip-head">
-<span>PLAN RUTE</span><b id="tipTime">—</b>
-</div>
-<div class="tip-primary">
-<div>
-<small id="tipHdgLabel">HDG · kurs</small><strong id="tipHdg">—</strong>
-</div>
-<div>
-<small id="tipTwaLabel">TWA · kut vjetra</small><strong id="tipTwa">—</strong>
-</div>
-<div>
-<small>BSP · brzina</small><strong id="tipBsp">—</strong>
-</div>
-</div>
-<div class="tip-secondary">
-<span>Vjetar <b id="tipWind">—</b></span><span>VMG <b id="tipVmg">—</b></span>
-</div>
-<div class="tip-secondary"><span>Najbolje jedro <b id="tipSail">—</b></span></div>
-<small id="tipLeg">—</small><small id="tipOld" class="tip-old" hidden>Ruta koristi prethodnu prognozu.</small>
+<div class="tip-head"><span>PLAN RUTE</span><b id="tipTime">—</b></div>
+<div class="steer-command" id="tipCommand"><small id="tipMode">—</small><strong id="tipOrder">—</strong><small id="tipLeg">—</small></div>
+<div class="tip-primary"><div><small id="tipHdgLabel">HDG</small><strong id="tipHdg">—</strong></div><div><small id="tipTwaLabel">TWA</small><strong id="tipTwa">—</strong></div><div><small>Brzina broda</small><strong id="tipBsp">—</strong></div></div>
+<div class="tip-secondary"><span>Vjetar <b id="tipWind">—</b></span><span>VMG <b id="tipVmg">—</b></span></div>
+<div class="tip-secondary"><span>Jedro <b id="tipSail">—</b></span></div>
+<small id="tipOld" class="tip-old" hidden>Ruta koristi prethodnu prognozu.</small>
 </div>
 <div id="mapMode" class="map-mode" hidden></div>
 <div class="zoom">
