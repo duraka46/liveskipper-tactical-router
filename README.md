@@ -1,11 +1,53 @@
-# LiveSkipper Tactical Router 7.11 — Adaptive Precision Routing
+# LiveSkipper Tactical Router 7.12 — Locked TWA Routing
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-711.html
+Overwrite index.html and race.html. Versioned new modules and race-712.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.12 — Locked TWA Routing
+
+- New per-race steering selector: **Automatski · HDG/TWA (7.11)** keeps the
+  previous search and local refinement as default. Choose **Zaključani TWA ·
+  prati vjetar** to search and sail integer signed TWA commands from the start,
+  even with the global Auto Sail polar. The HDG is recalculated from wind
+  and the locked signed angle at the existing two-minute simulation interval.
+  The plotted path is the actual simulated sample polyline, not a spline.
+- Each TWA candidate uses the forecast at its changing position and time;
+  candidate angles include the current lock, neighboring integer angles,
+  VMG angles, gate approaches and the predicted midpoint wind. The optional
+  smart beam gives a ranking preference to long holds and avoids rapid
+  alternating large turns. There is no physical maneuver speed/time penalty.
+- A finite gate is crossed using a real TWA trajectory. Only a point mark
+  may require a final HDG interceptor: it must physically reach the point
+  during the current integration layer, and is explicitly tagged.
+- In locked mode, the second stage fits two or three actual TWA holds with
+  durations solved against the original endpoint and time. No HDG bridge
+  is inserted. Reject any new premature active gate crossing, land contact,
+  extra commands or rapid reversals, or endpoint/time mismatch. No successful
+  smoothing is mandatory: the original physically calculated route remains.
+- Map and hover labels clearly separate the command to enter into the game
+  (TWA + side, or HDG) from the predicted changing value. Gate, land, Turbo,
+  polars and the weather horizon are unchanged. This mode is a steering
+  constraint and can produce a different ETA and/or longer calculation than
+  automatic mode; it is not guaranteed to match the game's integration
+  cadence, rounding, wind snapshot or sail selection exactly.
+
+### Validation
+
+- With the illustrative 4-kn wind turning 114 -> 121 degrees in one hour,
+  the simulation keeps TWA 26 degrees locked; predicted HDG progresses
+  88, 89, 90, 91, 92, 93, 94, while HDG mode stays exactly 88.
+- Bigger rotating-wind fixture: TWA 26 keeps the angle while HDG goes
+  88 -> 119. A regular gate is reached on a genuinely curved TWA track.
+- An eight-command alternating-TWA fixture is reduced to two holds,
+  6 -> 0 alternating large turns, with identical time and endpoint.
+  A blocked physical replacement is rejected.
+- Exact point interception, two free gates, worker dispatch and automatic
+  baseline equality were tested. These are simulation tests, not a live
+  Rome-Athens game replay.
 
 ## 7.11 — Adaptive Precision Routing
 
