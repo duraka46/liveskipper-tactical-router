@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiveSkipper Tactical Router 7.16.6</title>
 <link rel="stylesheet" href="dashboard-71.css">
-<style>#routeTooltip{width:290px;max-width:calc(100% - 12px);box-sizing:border-box;padding:12px;background:#102131f5;border:1px solid #426177;border-radius:10px;box-shadow:0 6px 24px #0006;pointer-events:none;color:#e7f2fa}#routeTooltip .steer-command{display:grid;gap:4px;padding:10px 0;margin:7px 0;border-top:1px solid #426177;border-bottom:1px solid #426177}#tipMode{font-weight:700;color:#7bd9f4;letter-spacing:.04em}#tipCommand[data-mode=TWA] #tipMode{color:#7ee1b3}#tipOrder{font-size:25px;line-height:1.15;color:#fff}#tipLeg{font-size:11px;color:#b9cddd}#routeTooltip .tip-primary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#routeTooltip .tip-primary strong{font-size:14px}#routeTooltip .tip-primary small{font-size:10px}#routeTooltip .tip-secondary{margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.map-toolbar .wind-style-toggle{display:inline-flex;align-items:center;gap:5px;margin:0;padding:6px 7px;border:1px solid #354b5e;border-radius:6px;background:#192c3e;color:#e2eef7;font-size:11px;line-height:1.25;white-space:nowrap;cursor:pointer;flex:none}.wind-style-toggle input{width:14px;height:14px;margin:0;accent-color:#5cd9e9;cursor:pointer}.wind-style-toggle:has(input:checked){background:#17424d;border-color:#5cc7d5;color:#b1eef3}.wind-style-toggle:hover{border-color:#5a8396}</style><link rel="stylesheet" href="dashboard-7166.css"></head>
+<style>#routeTooltip{width:290px;max-width:calc(100% - 12px);box-sizing:border-box;padding:12px;background:#102131f5;border:1px solid #426177;border-radius:10px;box-shadow:0 6px 24px #0006;pointer-events:none;color:#e7f2fa}#routeTooltip .steer-command{display:grid;gap:4px;padding:10px 0;margin:7px 0;border-top:1px solid #426177;border-bottom:1px solid #426177}#tipMode{font-weight:700;color:#7bd9f4;letter-spacing:.04em}#tipCommand[data-mode=TWA] #tipMode{color:#7ee1b3}#tipOrder{font-size:25px;line-height:1.15;color:#fff}#tipLeg{font-size:11px;color:#b9cddd}#routeTooltip .tip-primary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#routeTooltip .tip-primary strong{font-size:14px}#routeTooltip .tip-primary small{font-size:10px}#routeTooltip .tip-secondary{margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.map-toolbar .wind-style-toggle{display:inline-flex;align-items:center;gap:5px;margin:0;padding:6px 7px;border:1px solid #354b5e;border-radius:6px;background:#192c3e;color:#e2eef7;font-size:11px;line-height:1.25;white-space:nowrap;cursor:pointer;flex:none}.wind-style-toggle input{width:14px;height:14px;margin:0;accent-color:#5cd9e9;cursor:pointer}.wind-style-toggle:has(input:checked){background:#17424d;border-color:#5cc7d5;color:#b1eef3}.wind-style-toggle:hover{border-color:#5a8396}</style><link rel="stylesheet" href="dashboard-7166.css?v=7169"></head>
 <body>
 <script>if(window.parent!==window)document.body.classList.add('embedded');</script><header class="app-header"><div class="brand">
 <div class="logo">◈</div>
@@ -63,16 +63,14 @@
 <label for="departure">Polazak (lokalno vrijeme)</label><input id="departure" type="datetime-local" step="1"><div class="inline">
 <button id="now" class="secondary">Sada</button><span id="forecastRange" class="hint"></span>
 </div>
-<label for="steeringMode">Način upravljanja</label><select id="steeringMode"><option value="auto" selected>Smart Steering · automatski HDG/TWA</option><option value="twa">Zaključani TWA · prati vjetar</option></select><div class="hint">TWA: prognozirani HDG prati promjene vjetra; samo završni prilaz točkaste oznake može koristiti posebno označen HDG.</div>
-<label for="quality">Preciznost izračuna</label><select id="quality"><option value="fast">Brzi · 15°</option>
-<option value="adaptive" selected>Turbo · adaptivni</option>
-<option value="standard">Standardni · 10°</option>
-<option value="fine">Detaljni · 3°</option>
-<option value="max">Maksimalni · 1°</option></select><div class="hint" id="qualityHint">Turbo automatski prilagođava vremenski korak i kut, zadržava slobodan prolaz kroz gate i preskače ponovljene pretrage.</div>
 </div>
 <button type="button" class="secondary full" id="openAdvanced">⚙ Napredne postavke</button></div>
 <div class="plan-actions">
-<button id="calculate" class="primary full">Izračunaj rutu</button><button id="cancel" class="secondary full" hidden>Zaustavi izračun</button><div id="progress" role="status" class="hint"></div>
+<div class="route-inputs"><div class="route-input"><label for="steeringMode">Način upravljanja</label><select id="steeringMode"><option value="auto" selected>Smart Steering · automatski HDG/TWA</option><option value="twa">Zaključani TWA · prati vjetar</option></select></div><div class="route-input"><label for="quality">Preciznost izračuna</label><select id="quality"><option value="fast">Brzi · 15°</option>
+<option value="adaptive" selected>Turbo · adaptivni</option>
+<option value="standard">Standardni · 10°</option>
+<option value="fine">Detaljni · 3°</option>
+<option value="max">Maksimalni · 1°</option></select></div></div><button id="calculate" class="primary full">Izračunaj rutu</button><button id="cancel" class="secondary full" hidden>Zaustavi izračun</button><div id="progress" role="status" class="hint"></div>
 </div></section>
 </aside>
 <div class="workspace">
@@ -147,15 +145,6 @@
 <div>
 <small>Udaljenost</small><b id="distance">—</b>
 </div>
-<div>
-<small>Prvi HDG · prog. u TWA</small><b id="heading">—</b>
-</div>
-<div>
-<small>Prvi TWA</small><b id="angle">—</b>
-</div>
-<div>
-<small>VMG prema cilju</small><b id="vmg">—</b>
-</div>
 </div>
 <div id="resultNote" class="hint">Unesi cilj i pokreni izračun.</div>
 <div id="tactical" class="tactical" hidden>
@@ -167,6 +156,12 @@
 <div>
 <small>Preporučena naredba</small><b id="adviceHdg">—</b>
 </div>
+<div class="sail-recommendation">
+<small>Najbolje jedro na početku · procjena</small><b id="firstSail">—</b>
+</div>
+<div>
+<small>Sljedeći manevar</small><b id="adviceNext">—</b>
+</div>
 <div>
 <small>TWA</small><b id="adviceTwa">—</b>
 </div>
@@ -177,13 +172,7 @@
 <small>VMG prema vjetru</small><b id="adviceVmg">—</b>
 </div>
 <div>
-<small>Sljedeći manevar</small><b id="adviceNext">—</b>
-</div>
-<div>
 <small>Vjetar za 6 h na ruti</small><b id="adviceWind">—</b>
-</div>
-<div class="sail-recommendation">
-<small>Najbolje jedro na početku · procjena</small><b id="firstSail">—</b>
 </div>
 </div>
 <details class="group-details tactical-detail"><summary>Detaljna taktička analiza</summary><div class="hint" id="steeringAdvice"></div>
@@ -207,7 +196,16 @@
 </div>
 </div>
 <details class="group-details polar-detail"><summary>Polarni dijagram</summary><canvas id="polar" width="300" height="180"></canvas><div class="hint" id="boatMeta">Globalna polara Class40</div>
-<div class="hint" id="sails"></div></details></section><div class="analysis-content">
+<div class="hint" id="sails"></div></details></section><section class="initial-data"><h2>Početni segment</h2><div class="initial-metrics"><div>
+<small>Prvi HDG · prog. u TWA</small><b id="heading">—</b>
+</div>
+<div>
+<small>Prvi TWA</small><b id="angle">—</b>
+</div>
+<div>
+<small>VMG prema cilju</small><b id="vmg">—</b>
+</div>
+</div></section><div class="analysis-content">
 <div class="analytics" id="analytics" hidden>
 <div class="section-title">
 <h2>Analiza performansi</h2>
@@ -294,7 +292,9 @@
 <option value="15" selected>15 min</option>
 <option value="30">30 min</option></select><input type="checkbox" id="alternatives" hidden><label class="check"><input type="checkbox" id="raceOptimizer" checked> Race Optimizer · šira pretraga</label><div class="hint">Širi izbor putanja, budući vjetar i više prolaza kroz gateove. Može produljiti izračun.</div>
 <label class="check"><input type="checkbox" id="tacticalOptimizer" checked> Taktička optimizacija · najraniji ETA</label><div class="hint">Provjerava pomake okreta i kraće izmjene kurseva. Zadržava postojeću rutu ako nijedna provjerena alternativa nije brža do cilja.</div>
-<label class="check"><input type="checkbox" id="autoRoute"> Preračunaj nakon novog GFS-a</label><div class="hint">Koristi zadnju ručno unesenu poziciju.</div></section><details class="group-details"><summary>Uvoz podataka i WASM</summary><label>Originalni WASM (lokalno)</label><input id="referenceFile" type="file" accept=".wasm"><label>Boat JSON (pozicija + vrijeme)</label><input id="boatFile" type="file" accept=".json,.txt"><div id="importStatus" class="hint">Bez WASM-a koristi postojeće polare.</div></details>
+<label class="check"><input type="checkbox" id="autoRoute"> Preračunaj nakon novog GFS-a</label><div class="hint">Koristi zadnju ručno unesenu poziciju.</div><div class="hint">TWA: prognozirani HDG prati promjene vjetra; samo završni prilaz točkaste oznake može koristiti posebno označen HDG.</div>
+<div class="hint" id="qualityHint">Turbo automatski prilagođava vremenski korak i kut, zadržava slobodan prolaz kroz gate i preskače ponovljene pretrage.</div>
+</section><details class="group-details"><summary>Uvoz podataka i WASM</summary><label>Originalni WASM (lokalno)</label><input id="referenceFile" type="file" accept=".wasm"><label>Boat JSON (pozicija + vrijeme)</label><input id="boatFile" type="file" accept=".json,.txt"><div id="importStatus" class="hint">Bez WASM-a koristi postojeće polare.</div></details>
 <details class="group-details"><summary>Simulacija regate</summary><label for="simulationSpeed">Brzina simulacije regate (×)</label><input id="simulationSpeed" type="number" min="0.1" max="100" step="any" value="1"><div class="hint">1 = normalna regata. Ubrzanu regatu podesi prema faktoru iz igre; ne mijenja prognozu.</div>
 </details><section class="drawer-section"><h3>Napredni alati</h3><details class="group-details tool-details"><summary>Race Lab / kalibracija</summary><p>Neutralne vrijednosti 1 / 0 / 1. Unesi korekcije samo prema mjerenjima u igri.</p>
 <label>Faktor vjetra <input id="windFactor" type="number" min="0.5" max="1.5" step="0.01"></label><label>Smjer vjetra ±° <input id="windOffset" type="number" min="-45" max="45" step="1"></label><label>Faktor brzine broda <input id="speedFactor" type="number" min="0.5" max="1.5" step="0.01"></label><button id="applyCalibration" class="secondary">Primijeni</button><p id="calStatus"></p></details><details class="group-details tool-details"><summary>Opponent Tracker</summary><input id="oppName" placeholder="Ime"><input id="oppLat" type="number" step="any" placeholder="Lat"><input id="oppLon" type="number" step="any" placeholder="Lon"><button id="saveOpponent" class="secondary">Spremi trenutnu poziciju</button><button id="clearOpponents" class="secondary">Obriši protivnike</button><p id="opponentStatus"></p></details><details class="group-details tool-details"><summary>Night Mode · fiksni kurs</summary><label>Trajanje od polaska (h)<input id="nightHours" type="number" min="1" max="12" value="8"></label><button id="nightRun" class="secondary">Usporedi HDG / TWA</button><p id="nightStatus"></p>

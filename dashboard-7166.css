@@ -148,3 +148,17 @@ body.embedded .app-header{display:none}
  .plan-scroll{padding:0 15px 15px}
  .race-sidebar .result-card{overflow:visible}
 }
+/* Keep the most important sailing commands above the fold. */
+.route-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.route-input{min-width:0}
+.route-input label{display:block;color:#a8becb;font-size:10px;font-weight:650;margin:0 0 4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.route-input select{height:34px!important;padding:5px 6px!important;font-size:11px!important;overflow:hidden;text-overflow:ellipsis}
+.tactical-grid>div{grid-column:auto!important}
+.tactical-grid>div:has(#adviceHdg),.tactical-grid>div:has(#adviceNext),.tactical-grid .sail-recommendation{grid-column:1/-1!important}
+.tactical-grid .sail-recommendation{padding:9px}
+.tactical-grid>div:has(#adviceNext) b{font-size:13px}
+.initial-data{padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.initial-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.initial-metrics>div{padding:8px;border:1px solid var(--line);border-radius:8px;background:#0f1b27;min-width:0}
+.initial-metrics small{display:block;font-size:10px}
+.initial-metrics b{display:block;font-size:15px;margin-top:4px;overflow-wrap:anywhere}
