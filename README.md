@@ -1,11 +1,42 @@
-# LiveSkipper Tactical Router 7.9 — Local Course Optimization
+# LiveSkipper Tactical Router 7.10 — Turbo & Gate Reference
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-79.html
+Overwrite index.html and race.html. Versioned new modules and race-710.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.10 — faster Turbo and reference course
+
+- Restores the dashed pale reference line from the boat via gate centers to
+  the final mark, separately from any computed route. It is not a land-safe
+  sailing recommendation or a requirement to cross the center.
+- Turbo retains three diverse crossing areas for long following legs; it
+  retains five for a nearby successor (less than 20 NM from a sampled gate
+  position). For the longer legs, the center third is only re-searched when missing; both end thirds are also explicitly tested. Nearby gates retain the previous full local fan. Non-Turbo
+  modes retain the previous wider gate search. The actual crossing may occur
+  anywhere along the finite gate; the classic route comparison still runs.
+- Reuse the identical initial wind sample within each expansion and skip
+  dominated candidates before expensive nonnegative future-wind scoring.
+  These two changes preserve the same physics, weather and score ordering.
+- Keep the 7.9 physically re-sailed local optimization, land tests, TWA/HDG
+  integration, polar calibration, and forecast horizon. Turbo's smaller
+  gate search can miss a faster alternative; use the wider mode to compare.
+- Run the regression tests with Node.js from the extracted directory.
+  The optional turbo-test.mjs compares the historical and new search.
+
+### Validation
+
+- Long synthetic gate and following mark: 9.0s -> 4.6s on the same
+  execution environment, identical crossing (65.185%) and ETA (249.565 min).
+- Cropped real forecast from the user's Naish Windsurf 8.4m diagnostic:
+  identical gate crossing and ETA (185.30 min), no land intersections;
+  forecast evaluations 14.95M -> 9.60M. Wall-clock time did not improve
+  reliably for this short, difficult gate approach.
+- Regression tests cover gate direction, horizon, land, HDG/TWA, polars,
+  command simplification and worker dispatch. The long continuation test
+  confirms at most three branch states.
 
 ## 7.9 — physically re-sailed local course optimization
 

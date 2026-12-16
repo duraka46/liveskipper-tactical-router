@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiveSkipper Tactical Router 7.9</title>
+<title>LiveSkipper Tactical Router 7.10</title>
 <link rel="stylesheet" href="dashboard-71.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
 <div>
 <h1>LiveSkipper <span>Router</span>
 </h1>
-<small>V7.9 · GFS 0,5°</small>
+<small>V7.10 · GFS 0,5°</small>
 </div>
 </div>
 <div class="header-right">
@@ -73,7 +73,7 @@
 <option value="adaptive" selected>Turbo · adaptivni</option>
 <option value="standard">Standardni · 10°</option>
 <option value="fine">Detaljni · 3°</option>
-<option value="max">Maksimalni · 1°</option></select><div class="hint" id="qualityHint">Turbo automatski prilagođava vremenski korak i kut.</div>
+<option value="max">Maksimalni · 1°</option></select><div class="hint" id="qualityHint">Turbo automatski prilagođava vremenski korak i kut, zadržava slobodan prolaz kroz gate i preskače ponovljene pretrage.</div>
 <label class="check"><input type="checkbox" id="avoid" checked> Izbjegavaj kopno</label>
 </div>
 <details class="group-details"><summary>Napredne postavke izračuna</summary><label for="step">Korak rutiranja</label><select id="step"><option value="2">2 min</option>
@@ -313,10 +313,10 @@
 </div>
 </div>
 <details class="group-details polar-detail"><summary>Polarni dijagram</summary><canvas id="polar" width="300" height="180"></canvas><div class="hint" id="boatMeta">Globalna polara Class40</div>
-<div class="hint" id="sails"></div></details></section><details class="group-details source-details"><summary>Izvori i ograničenja</summary><p>V7.9: Slobodan prolaz kroz cijeli gate; usporedba različitih dijelova linije i nastavka prema sljedećoj oznaci. Globalne polare (7.3) Class40, IMOCA 2018 i Foil MAX kalibrirane su prema novim opažanjima pri 25–37 kn vjetra; pojedinačna jedra i ostale klase nisu mijenjana. Optimizacija prolaza kroz gate uz očuvanje iste točke prolaza, uključujući djelomične rute. Dulji blokovi do 12 sati, izravne putanje, najviše jedan taktički okret po testiranom bloku i držanje Auto TWA ponovno se simuliraju s prognozom, kopnom i gateovima. Pri zaključanom TWA prognozirani HDG može se mijenjati s vjetrom, ali to nije nova naredba. Među pronađenim potpunim rutama biramo manje naredbi unutar 0,3% ETA (najviše 90 s). Auto TWA prati zaključani predznačeni kut prema vjetru, ne najbolji VMG automatski. Prikazani put je simuliran u kratkim koracima, a gateovi se testiraju na stvarnoj putanji. Polare su neovisne procjene iz dostavljenih mjerenja; nije ugrađen izvorni engine igre. Najbrža pronađena ruta nije jamstvo pobjede.</p>
+<div class="hint" id="sails"></div></details></section><details class="group-details source-details"><summary>Izvori i ograničenja</summary><p>V7.10: Turbo pretražuje tri područja slobodnog gatea, a pet kada je iduća oznaka blizu. Isprekidana svijetla linija je samo referentni smjer, nije izračunata ruta. Slobodan prolaz kroz cijeli gate; usporedba različitih dijelova linije i nastavka prema sljedećoj oznaci. Globalne polare (7.3) Class40, IMOCA 2018 i Foil MAX kalibrirane su prema novim opažanjima pri 25–37 kn vjetra; pojedinačna jedra i ostale klase nisu mijenjana. Optimizacija prolaza kroz gate uz očuvanje iste točke prolaza, uključujući djelomične rute. Dulji blokovi do 12 sati, izravne putanje, najviše jedan taktički okret po testiranom bloku i držanje Auto TWA ponovno se simuliraju s prognozom, kopnom i gateovima. Pri zaključanom TWA prognozirani HDG može se mijenjati s vjetrom, ali to nije nova naredba. Među pronađenim potpunim rutama biramo manje naredbi unutar 0,3% ETA (najviše 90 s). Auto TWA prati zaključani predznačeni kut prema vjetru, ne najbolji VMG automatski. Prikazani put je simuliran u kratkim koracima, a gateovi se testiraju na stvarnoj putanji. Polare su neovisne procjene iz dostavljenih mjerenja; nije ugrađen izvorni engine igre. Najbrža pronađena ruta nije jamstvo pobjede.</p>
 <p>Djelomična ruta završava na dostupnom horizontu ili kad više nema izvedivih segmenata. Rangira se prema broju dosegnutih oznaka i udaljenosti od iduće oznake, bez procjene vremena dolaska na cilj. Prognoza se dohvaća iz javnog LiveSkipper GFS izvora (0.5°), uz provjeru svake minute dok je aplikacija otvorena i ponovnu provjeru pri povratku na karticu. Način Sada pomiče vrijeme karte svake minute; ručni klizač ga zaustavlja. Nakon novog ciklusa označava se stara ruta; ako je uključen automatski preračun, pokreće se nova pretraga od posljednje ručno unesene pozicije. U/V komponente dekodiraju se iz uint8 parova (offset 128, scale 0.3 m/s) uz podršku za GZIP ili već raspakirane odgovore.</p>
 <p>Linearna vremenska i bilinearna prostorna interpolacija U/V potvrđene su pregledom LiveSkipperova javnog JavaScript modula. Očitavanje vjetra dodatno je uspoređeno izravno s njegovim WASM simulacijskim modulom na 45 uzoraka stvarne prognoze. Koristi se Float32 vremenska mreža i potpuna pretvorba m/s u čvorove. Moguće su razlike ako igra i router imaju različit ciklus, vrijeme ili položaj. Preneseni koraci prethodnog ciklusa koriste se kako su objavljeni, bez dodatnog miješanja. Globalne polare sedam klasa neovisno su procijenjene iz dostavljenih mjerenja; između redaka se interpolira, a izvan raspona koristi približna vrijednost (ispod 35° do nule na mrtvom kutu odabrane klase, ispod 4 kn proporcionalno, iznad 50 kn zadnji stupac; 7.3 dodaje korekcije globalnih brzina uz interpolaciju između novih mjerenja). Precizne polare pojedinačnih jedara nisu dostupne. Nema kazni za tack, gybe i promjene jedara.</p>
 <p>Rutiranje nudi korake kursa 15°, 10°, 3° ili 2° + 1° u dvije pretrage i do 1000 kandidata po izokroni. Veća preciznost može trajati dulje, ali ne jamči globalno najbržu rutu. Rutiranje očitava prognozu na početku i u predviđenoj sredini svakog segmenta, skraćuje korak blizu cilja (do 2 minute), uključuje precizne smjerove prema oznaci i uspoređuje završna vremena pretraga. Izokrone imaju ograničen broj kandidata pa rezultat nije dokaz globalno najbrže rute. GFS izvor ima stvarnu rezoluciju 0,5° (oko 30 NM po latitudi), UV kvantizaciju 0,3 m/s i korake od 3 do 24 h; interpolacija ne stvara nove meteorološke podatke. Kopno je pojednostavljena Natural Earth 1:10m maska, ne maska igre: sitni otoci i obale mogu odstupati. Waypointovi su točke; gateovi su obavezne linije A–B koje se moraju presjeći zadanim redoslijedom. Smjer prolaza nije ograničen. Osnovna pretraga bira najraniji prolaz. Dodatna višeetapna pretraga zadržava do tri različita prolaza kroz međugate, nastavlja svaku granu i uspoređuje završni ETA. Ograničena pretraga ne dokazuje globalni optimum. Alternative su zasebne pretrage s različitim lateralnim preferencijama; mogu dati istu rutu pa se duplikati uklanjaju. Analiza rizika preračunava vrijeme duž iste geometrije uz ±10% brzine i ±10° smjera vjetra; nije meteorološki ansambl. Usporedba ciklusa dostupna je kada aplikacija učita prethodnu prognozu s preklapajućim vremenom (na zahtjev ili pri novom ciklusu). Izotahe su linije jednakih brzina vjetra, a ne izobare tlaka. Nije za stvarnu navigaciju.</p>
-<a href="https://storage.googleapis.com/liveskipper-data/forecast/latest.json" target="_blank" rel="noopener">Izvor prognoze</a></details></aside></main><script type="module" src="app-79.js?v=79"></script>
+<a href="https://storage.googleapis.com/liveskipper-data/forecast/latest.json" target="_blank" rel="noopener">Izvor prognoze</a></details></aside></main><script type="module" src="app-710.js?v=710"></script>
 </body>
 </html>
