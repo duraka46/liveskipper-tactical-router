@@ -1,11 +1,31 @@
-# LiveSkipper Tactical Router 7.7 — TWA Gate
+# LiveSkipper Tactical Router 7.8 — Free Gate Default
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-77.html
+Overwrite index.html and race.html. Versioned new modules and race-78.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.8 — correct intermediate gate defaults
+
+- The submitted 7.7 diagnostic showed the first two marks were passed to the
+  routing engine as fixed buoys, not gate lines. A UI default for intermediate
+  gates silently selected A. Newly created and previously saved gates without
+  an explicit pass mode now use the entire A–B segment by default.
+- Manually selected fixed A/B modes are preserved, visibly labeled as fixed
+  points. Use **Svi gateovi: slobodan prolaz** to switch every existing gate to
+  free crossing; this does not change coordinates or ordinary point waypoints.
+- Both endpoints must be valid and distinct before route calculation.
+- Diagnostic JSON now contains original mark settings (both ends and chosen
+  pass mode) in addition to the effective routing targets. The wind crop also
+  includes both ends of a pinned gate for future comparison.
+- Keeps the 7.7 route engine, TWA stabilization and polars unchanged. Existing
+  saved routes are invalidated; recalculate after the update. Actual faster
+  crossing cannot be determined from the submitted 7.7 diagnostic alone
+  because it contains only the effective fixed buoy coordinates.
+- Regression tests cover unset saved intermediate gates, start/finish gates,
+  explicit A/B choices, bulk reset, and diagnostic roundtrip of both ends.
 
 ## 7.7 — stable locked TWA and gate alternatives
 
