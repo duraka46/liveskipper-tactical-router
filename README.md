@@ -1,11 +1,39 @@
-# LiveSkipper Tactical Router 7.8 — Free Gate Default
+# LiveSkipper Tactical Router 7.9 — Local Course Optimization
 
 Independent route planner for virtual sailing. Deploy all contents of this ZIP
 at the root of your existing GitHub Pages repository (including .nojekyll).
-Overwrite index.html and race.html. Versioned new modules and race-78.html
+Overwrite index.html and race.html. Versioned new modules and race-79.html
 avoid stale cache. Existing race tabs, waypoint coordinates, and settings are
 retained; old calculated routes must be recalculated with the new model.
 The tests/ folder is optional for GitHub Pages.
+
+## 7.9 — physically re-sailed local course optimization
+
+- Merge short steering commands independently in windows of up to six hours
+  (80 NM). Try dominant compass and locked-TWA sailing families, then an
+  actual course to the original endpoint. Solve for a physically sailed
+  arrival at the original position and time (sub-millisecond numerical
+  tolerance), using the original forecast, polars and land mask. Every
+  successful window survives even if later windows cannot be simplified.
+- Do not replace windows containing a marked gate crossing; every candidate
+  must stay on the original side of the active gate and avoid land. A bridge
+  cannot materially increase its sailed distance. All unaffected samples,
+  completed gates and horizon timestamps are retained. The final fastest/
+  equivalent-progress comparison and original alternatives remain available.
+- No physical turn penalty, changed polar, prohibited maneuver, or cosmetic
+  smoothing of coordinates. A new search can produce different candidates;
+  the approach cannot guarantee every zigzag can be replaced without loss.
+- Tested the uploaded 7.8 diagnostic with its original decoded GFS forecast,
+  manual Naish 8.4m polar and original coastline mask. Physical post-routing
+  optimization: 291 -> 35 commands, 130 -> 18 turns >=100 degrees,
+  176 -> 3 holds of 5 minutes or less, 13 -> 2 large turns in the worst
+  hour. Original gate positions/times and 72-hour endpoint are unchanged,
+  and no new land intersections were found. Remaining distance 179.6244 NM
+  unchanged; sailed distance 340.152 -> 328.256 NM. This is a replay of
+  the supplied calculated route, not a new complete isochrone search under
+  different future weather. The route remains incomplete at its forecast limit.
+- Test on your own browser after deployment. Existing saved routes require
+  recalculation. Diagnostic export remains available.
 
 ## 7.8 — correct intermediate gate defaults
 
