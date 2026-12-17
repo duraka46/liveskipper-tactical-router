@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {boats} from './core-7165.js';
+import {generateEnduranceDirect} from './endurance-candidates-7171.js';
+import {makeRouteReference} from './route-compare-7168.js';
+import {searchStrategicRoutes} from './strategic-search-7173.js';
+import {refineStrategicNeighborhood} from './strategic-neighborhood-7174.js';
+import {evaluateEndurance,rankEnduranceMatrix} from './endurance-7173.js';
+const H=3600000,departure=Date.UTC(2026,0,1),gate=lon=>({type:'gate',a:{lat:-.3,lon},b:{lat:.3,lon}});
+const opts={start:{lat:0,lon:0},targets:[gate(2.8),gate(4)],departure,maxTime:departure+48*H,boat:{...boats.class40,sail:'auto',simulationSpeed:1,speedFactor:1},wind:()=>({tws:15,twd:220}),steeringMode:'auto',land:null};
+const base=(await generateEnduranceDirect(opts))[0].result;
+assert.equal((await refineStrategicNeighborhood(base,opts)).tested,0);
+const scan=await searchStrategicRoutes(base,opts);
+const seed=scan.candidates.find(c=>c.result.strategic?.leg===0).result;
+const before=JSON.stringify(seed),extra=await refineStrategicNeighborhood(seed,opts);
+assert.ok(extra.tested>0&&extra.tested<=12);assert.ok(extra.candidates.length>0&&extra.candidates.length<=24);assert.equal(JSON.stringify(seed),before);
+for(const c of extra.candidates){assert.ok(makeRouteReference(c.result,opts.targets));assert.equal(c.result.path[0].time,opts.departure);assert.equal(c.result.path.filter(p=>p.finished).length,2);}
+assert.equal((await refineStrategicNeighborhood(seed,{...opts,cancel:()=>true})).tested,0);
+assert.equal((await refineStrategicNeighborhood(seed,{...opts,steeringMode:'twa'})).tested,0);
+assert.equal((await refineStrategicNeighborhood({...seed,partial:true},opts)).tested,0);
+const blocked=await refineStrategicNeighborhood(seed,{...opts,land:{segment:()=>true}});assert.equal(blocked.candidates.length,0);
+const scenarios=[{id:'a',wind:()=>({tws:14,twd:218})},{id:'b',wind:opts.wind}];
+const first=await evaluateEndurance([{id:'original',result:seed},{id:'direct',result:base}],opts,scenarios);assert.ok(first.ok);
+const checked=await evaluateEndurance(extra.candidates,opts,scenarios);assert.ok(checked.ok);
+const rank=rankEnduranceMatrix([...first.rows,...checked.rows],{gateWeight:.5,referenceId:'original'});assert.ok(rank.ok);assert.ok(rank.ranked.find(q=>q.id===rank.selectedId).score<=rank.ranked.find(q=>q.id==='original').score+5000);
+console.log('PASS bounded multi-forecast refinement, immutable baseline, confirmed gates, cancellation, blocked land, partial/TWA bypass');
