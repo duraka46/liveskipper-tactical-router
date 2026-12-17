@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {checkedForecast,evaluateCalibration} from './calibration-718.mjs';
+import {boats,speed,norm,diff} from './core-7165.js';
+const t=Date.parse('2026-12-16T00:00:00Z');
+const forecast={run_id:'test',init_time:new Date(t).toISOString(),grid:{width:720,height:361,lat0:90,lon0:-180,dlat:-.5,dlon:.5,wrap_longitude:true},encoding:{format:'uint8_interleaved_uv',unit:'m/s',scale:.3,offset:128,raw_byte_length:720*361*2},steps:[0,3].map(hour=>({hour,valid_time:new Date(t+hour*3600000).toISOString()}))};
+const encode=a=>btoa(String.fromCharCode(...a));
+const data={forecast,crop:{rows:[180,181],cols:[719,0],frames:[encode([128,118,138,128,128,138,118,128]),encode([128,138,118,128,128,118,138,128])]}};
+const f=checkedForecast(data);
+assert.equal(f.wind(-.25,179.75,t).tws,0);
+const w=f.wind(0,179.5,t);assert.ok(Math.abs(w.tws-5.8315334773)<1e-6);assert.equal(w.twd,0);
+assert.equal(f.wind(0,179.5,t+5400000).tws,0);
+assert.equal(f.wind(0,179.5,t+10800000).twd,180);
+assert.equal(f.wind(0,-180,t),null); // third column required
+assert.equal(f.wind(0,179.5,t-1),null);
+assert.equal(f.wind(0,179.5,t+10800001),null);
+assert.equal(f.wind(NaN,179.5,t),null);
+assert.equal(checkedForecast({...data,crop:{...data.crop,frames:[null,data.crop.frames[1]]}}).wind(0,179.5,t),null);
+for(const crop of [{...data.crop,rows:[180,180]},{...data.crop,cols:[719,720]},{...data.crop,frames:['AAAA',data.crop.frames[1]]},{...data.crop,frames:['!',data.crop.frames[1]]},{...data.crop,frames:[]},{...data.crop,frames:[null,null]}])assert.throws(()=>checkedForecast({...data,crop}));
+const forecasts=Array.from({length:4},(_,i)=>({runId:'R'+i,wind:(lat,lon,time)=>({tws:8+(Math.round(lon)%9),twd:358})}));
+const samples=Array.from({length:80},(_,i)=>{
+ const session=Math.floor(i/20),lon=i%9,tws=(8+lon)*1.08,twd=3,heading=63+(i%3)*10;
+ return {source:'game-observation',speedUnit:'kn',simulationSpeed:1,session:'S'+session,split:session<2?'train':'validation',time:t+i*600000,lat:40,lon,boat:'class40',sail:'auto',forecastRun:'R'+session,tws,twd,heading,bsp:speed(tws,diff(heading,twd),boats.class40)*.94}
+});
+const r=evaluateCalibration(samples,forecasts);
+assert.equal(r.status,'candidate-for-replay-only');
+assert.deepEqual(r.supported,['windFactor','windOffset','speedFactor']);
+assert.ok(Math.abs(r.candidate.windFactor-1.08)<1e-10);
+assert.ok(Math.abs(r.candidate.windOffset-5)<1e-10);
+assert.ok(Math.abs(r.candidate.speedFactor-.94)<1e-10);
+assert.equal(r.recommendation,null);
+assert.equal(evaluateCalibration([],forecasts).status,'insufficient-independent-data');
+assert.equal(evaluateCalibration(samples.map(s=>({...s,source:'planned-route'})),forecasts).accepted,0);
+assert.equal(evaluateCalibration(samples.map(s=>({...s,session:'same'})),forecasts).status,'insufficient-independent-data');
+assert.equal(evaluateCalibration(samples.map(s=>({...s,forecastRun:'R0'})),forecasts).status,'insufficient-independent-data');
+assert.equal(evaluateCalibration(samples.map(s=>({...s,forecastRun:'missing'})),forecasts).rejected['unmatched-forecast'],80);
+assert.equal(evaluateCalibration([...samples,samples[0]],forecasts).rejected.duplicate,1);
+const reverse=samples.map(s=>s.split==='train'?s:{...s,tws:s.tws/1.08*.96,twd:353,bsp:s.bsp/.94*1.04});
+assert.equal(evaluateCalibration(reverse,forecasts).status,'no-validated-improvement');
+assert.equal(evaluateCalibration(samples.map(s=>({...s,tws:s.tws*1.3})),forecasts).status,'candidate-outside-conservative-range');
+assert.equal(evaluateCalibration(samples.map(s=>({...s,simulationSpeed:2})),forecasts).accepted,0);
+assert.throws(()=>evaluateCalibration(samples,forecasts,{model:'reference'}));
+console.log('PASS: strict crop, longitude wrapping, time boundaries, missing/corrupt data, known synthetic correction, independent holdout, rejected biased/missing samples, no automatic changes');
