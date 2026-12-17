@@ -2,6 +2,7 @@ import {adaptiveRank,routeSections,checkpointTimes} from './adaptive-rank-7172.j
 import {distance} from './core-7165.js';
 import {makeRouteReference} from './route-compare-7168.js';
 import {evaluateEndurance,rankEnduranceMatrix} from './endurance-7173.js';
+import {refineStrategicNeighborhood} from './strategic-neighborhood-7174.js';
 import {generateEnduranceDirect} from './endurance-candidates-7171.js';
 
 // Only display a fully evaluated current-forecast route with real commands.
@@ -39,17 +40,40 @@ export async function selectEnduranceRoute(race,alternatives,opts,scenarios,{onP
  // differ from the physical command plan (especially constant TWA). Reject
  // materially inconsistent candidates rather than displaying a misleading ETA.
  const currentId=scenarios.at(-1).id;
- const matched=ranking.rows.filter(row=>{
+ let matched=ranking.rows.filter(row=>{
   const c=choices.find(k=>k.id===row.id),s=row.scenarios.find(x=>x.id===currentId);
   return c&&s&&Math.abs(s.eta-c.result.path.at(-1).time)<=60000;
  });
  if(!matched.some(x=>x.id==='race'))return fallback('Race putanja se ne može pouzdano ponovno odjedriti.');
- const adaptiveResult=adaptive?adaptiveRank(matched,choices.filter(c=>matched.some(r=>r.id===c.id)),opts,scenarios,sections,'race'):null;
- const reRank=adaptiveResult||rankEnduranceMatrix(matched,{gateWeight:opts.targets.length>1?gateWeight:0,referenceId:'race'});
+ let adaptiveResult=adaptive?adaptiveRank(matched,choices.filter(c=>matched.some(r=>r.id===c.id)),opts,scenarios,sections,'race'):null;
+ let reRank=adaptiveResult||rankEnduranceMatrix(matched,{gateWeight:opts.targets.length>1?gateWeight:0,referenceId:'race'});
  if(!reRank.ok)return fallback(reRank.reason);
+ // Refine the chosen strategy only; baseline choices and exact physics remain untouched.
+ const initialId=reRank.selectedId,initial=choices.find(c=>c.id===initialId);
+ let neighborhood={tested:0,candidates:[]},neighborhoodAccepted=0;
+ if(initial&&opts.quality!=='fast'&&!opts.cancel?.()){
+  neighborhood=await refineStrategicNeighborhood(initial.result,opts,{gateWeight,onProgress});
+  const challengers=neighborhood.candidates.filter(c=>valid(c.result)&&!seen.has(signature(c.result)));
+  if(challengers.length>=2){
+   const checked=await evaluateEndurance(challengers,opts,scenarios,{gateWeight,captureCheckpoints:sections?(replay=>checkpointTimes(replay,sections,opts.departure)):null,onProgress:p=>onProgress({phase:'neighborhood-replay',...p})});
+   if(checked.ok){
+    const extra=checked.rows.filter(row=>{
+     const c=challengers.find(k=>k.id===row.id),s=row.scenarios.find(x=>x.id===currentId);
+     return c&&s&&Math.abs(s.eta-c.result.path.at(-1).time)<=60000;
+    });
+    const combined=[...matched,...extra],all=[...choices,...challengers.filter(c=>extra.some(r=>r.id===c.id))];
+    const nextAdaptive=adaptive?adaptiveRank(combined,all.filter(c=>combined.some(r=>r.id===c.id)),opts,scenarios,sections,initialId):null;
+    const next=nextAdaptive||rankEnduranceMatrix(combined,{gateWeight:opts.targets.length>1?gateWeight:0,referenceId:initialId});
+    // If Adaptive was confirmed previously, never degrade it to a fallback merely to refine.
+    if(next.ok&&(!adaptiveResult||nextAdaptive)){
+     matched=combined;choices.splice(0,choices.length,...all);reRank=next;adaptiveResult=nextAdaptive;neighborhoodAccepted=extra.length;
+    }
+   }
+  }
+ }
  const selected=choices.find(c=>c.id===reRank.selectedId),r=reRank.ranked.find(c=>c.id===reRank.selectedId),base=reRank.ranked.find(c=>c.id==='race');
  if(!selected||!valid(selected.result)||opts.cancel?.())return fallback('Endurance putanja nije potvrđena.');
- const metadata={mode:adaptiveResult?'adaptive':'endurance',...(adaptive?{adaptiveConfirmed:!!adaptiveResult,stability:adaptiveResult?.profile??null,checkpointCount:adaptiveResult?.checkpointCount??0}:{}),strategicTested:strategicScan?.tested??0,strategicCandidates:matched.filter(r=>r.id.startsWith('strategic-')).length,candidateCount:matched.length,scenarioIds:reRank.scenarioIds,score:r.score,raceScore:base.score,currentEtaDeltaMs:selected.result.path.at(-1).time-race.path.at(-1).time,rows:reRank.ranked.map(x=>({id:x.id,score:x.score,worstFinish:x.worstFinish,worstNext:x.worstNext,scenarios:x.scenarios})),selectedId:selected.id};
+ const metadata={mode:adaptiveResult?'adaptive':'endurance',...(adaptive?{adaptiveConfirmed:!!adaptiveResult,stability:adaptiveResult?.profile??null,checkpointCount:adaptiveResult?.checkpointCount??0}:{}),strategicTested:strategicScan?.tested??0,strategicCandidates:matched.filter(r=>r.id.startsWith('strategic-')).length,candidateCount:matched.length,neighborhoodTested:neighborhood.tested,neighborhoodAccepted,neighborhoodInitialId:initialId,scenarioIds:reRank.scenarioIds,score:r.score,raceScore:base.score,currentEtaDeltaMs:selected.result.path.at(-1).time-race.path.at(-1).time,rows:reRank.ranked.map(x=>({id:x.id,score:x.score,worstFinish:x.worstFinish,worstNext:x.worstNext,scenarios:x.scenarios})),selectedId:selected.id};
  return {ok:true,result:{...selected.result,endurance:metadata},metadata};
 }
 function signature(r){
