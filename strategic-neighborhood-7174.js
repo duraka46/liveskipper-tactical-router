@@ -3,7 +3,7 @@
 import {integrateCommand,norm,distance,diff,R,sailingBearing,targetPosition} from './core-7165.js';
 import {generateEnduranceDirect} from './endurance-candidates-7171.js';
 import {makeRouteReference} from './route-compare-7168.js';
-const H=3600000,MIN=60000,MAX_TRIALS=12,MAX_CHOICES=24,MAX_SCAN_MS=8000;
+const H=3600000,MIN=60000,MAX_TRIALS=24,MAX_CHOICES=24,MAX_SCAN_MS=8000;
 const eta=c=>c.result.path.at(-1).time;
 const gate=c=>c.result.path.find(p=>p.finished)?.time??Infinity;
 const key=c=>[c.heading,c.hours,...c.result.path.filter(p=>p.finished).map(p=>p.lat.toFixed(5)+','+p.lon.toFixed(5))].join('|');
@@ -14,7 +14,7 @@ export async function refineStrategicNeighborhood(seed,opts,{onProgress=()=>{},g
  if(!s||s.leg!==0||!Number.isFinite(s.heading)||!Number.isFinite(s.hours)||s.hours<2||opts.steeringMode==='twa'||opts.targets.length<2||!makeRouteReference(seed,opts.targets)||distance(seed.path[0],opts.start)>.00001||Math.abs(seed.path[0].time-opts.departure)>1||opts.cancel?.())return empty;
  const start={...opts.start,time:opts.departure,total:0},firstGate=seed.path.find(p=>p.finished),maxHold=Math.min(48,(firstGate.time-opts.departure)/H*.8);
  // Include coupled heading/turn timing, not just changing one dimension.
- const offsets=[[0,-1],[0,1],[-1,0],[1,0],[-2,-1],[2,1],[-2,1],[2,-1],[-3,-2],[3,2],[-2,0],[2,0]];
+ const offsets=[[0,-5/60],[0,5/60],[0,-10/60],[0,10/60],[0,-15/60],[0,15/60],[0,-1/60],[0,1/60],[-1,-5/60],[1,5/60],[-1,5/60],[1,-5/60],[0,-1],[0,1],[-1,0],[1,0],[-2,-1],[2,1],[-2,1],[2,-1],[-3,-2],[3,2],[-2,0],[2,0]];
  let tested=0,pool=[];const started=performance.now(),expired=()=>performance.now()-started>=MAX_SCAN_MS;
  for(const [dh,dt] of offsets.slice(0,MAX_TRIALS)){
   if(opts.cancel?.())return {tested,candidates:[]};
