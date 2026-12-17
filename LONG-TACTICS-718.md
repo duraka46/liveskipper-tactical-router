@@ -125,6 +125,18 @@ experiment with clear positive evidence in the isolated 5–12 gate tests.
 Keep it under review for a narrow future patch; do not combine this change
 with the unproven rolling scorer. Preserve 7.17.5 main.
 
+### Additional safety and runtime checks
+Two more five-gate tests (synthetic island avoidance, and crossing the
+dateline) both passed with nine physically replayed alternatives each.
+There are therefore 99 validated candidate paths across eleven generator
+fixtures, including the two short-track equality cases.
+The exploratory complete five-gate strategic scan (both old and new
+searches) had not returned its final comparison after about five minutes
+and was stopped. No end-to-end speed improvement is inferred from this run.
+The existing strategic scan may require many suffix searches and the budget
+fix may allow previously discarded suffixes to survive; whole-router runtime
+must be tested before deployment. This is the remaining release blocker.
+
 ## Reproduction
 Use Node 22+ (tested with Node 24). Supply your own existing local reference
 file. Never upload the reference file or private telemetry to this branch.
@@ -132,6 +144,7 @@ file. Never upload the reference file or private telemetry to this branch.
 ```sh
 node rolling-tactics-718.test.mjs /path/to/local/reference.wasm
 node budget-718.test.mjs /path/to/local/reference.wasm
+node budget-coast-718.test.mjs /path/to/local/reference.wasm
 LS_REFERENCE=/path/to/local/reference.wasm node benchmark-long-tactics-718.mjs 0 1 2 3 4 5 6
 LS_REFERENCE=/path/to/local/reference.wasm node benchmark-long-tactics-718.mjs 7 8 9 10 11
 STRONG=1 LS_REFERENCE=/path/to/local/reference.wasm node benchmark-long-tactics-718.mjs 2 12 13 14
