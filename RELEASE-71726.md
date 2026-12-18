@@ -1,0 +1,11 @@
+# 7.17.26 – Parallel independent gate continuations
+
+This release only changes scheduling of the independent prior-gate states in the main global route search and the global continuation of the two-heading Endurance/Adaptive departure challenge. On browsers with at least eight reported logical processors, two additional reusable isolated workers per active parent process branches; results are merged in exactly the original order, after every branch is complete. A failed worker task is repeated locally. No new runtime limit. Lower-core or unavailable-worker devices retain sequential branch searches.
+
+The original 7.17.25 physical integrator, WASM polar, forecast, land geometry, candidate counts, beam sizes, step, gate fan, ranking, route strategies, verification and all later tactical stages remain unchanged. No pruning to accelerate the search. Previous version remains available as versioned files.
+
+## Regression evidence
+- Synthetic three-gate test with original WASM: both complete main pair result objects (paths, alternatives, risk, ETA, gate crossings) deeply equal, including VOR65, MOD70, Class40, Naish Windsurf, Foil MAX. VOR65 12.47 -> 8.56 s, MOD70 12.04 -> 8.76 s, Class40 19.64 -> 12.81 s, Naish 17.73 -> 9.74 s, Foil 13.02 -> 8.65 s. Explicit worker-construction failure returned exactly equal VOR65 results. 
+- Synthetic VOR65 launch-tail test: all returned tail objects deeply equal, 14.54 -> 9.82 s, three gates complete.
+- Friday Race archived user export 2026-12-18 16:57 (GFS 2026121812, VOR65, Turbo, step 5 min, land enabled): first two gates, same weather crop restored in both workers. Both full initial pair result objects deeply equal. First two gates complete, identical exact modeled arrival. Local elapsed 114.50 -> 56.56 s. Other tests ran during portions of the benchmark; elapsed times are indicative, not a controlled full-race speed guarantee. Archive contains only a crop, not the live global forecast. No claim of full-route end-to-end live timing or race-result accuracy.
+- User's prior archived full-run profile: 406663 ms, 174908 ms initial pair, 186986 ms Endurance, 11995 ms strategic, 31967 ms audit. The two targeted phases account for about 89% of the measured calculation; unmodified phases may still take time.
