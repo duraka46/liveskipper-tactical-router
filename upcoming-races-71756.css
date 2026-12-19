@@ -1,0 +1,26 @@
+/* Upcoming races — a separate, spacious graphite catalogue. */
+#upcomingButton {color:var(--cyan);border-color:var(--line);background:var(--accent-bg);border-radius:8px}
+#upcomingDialog {box-sizing:border-box;width:min(760px,calc(100vw - 28px));max-height:84dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 12px 50px #0007}
+#upcomingDialog[open]{display:flex;flex-direction:column}
+#upcomingDialog::backdrop{background:#0b0e14ad}
+.upcoming-header,.upcoming-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;flex-shrink:0}
+.upcoming-header{border-bottom:1px solid var(--line)}
+.upcoming-header h2{margin:0 0 5px;font-size:20px;font-weight:650;letter-spacing:-.3px}
+.upcoming-header small,.upcoming-footer,.upcoming-meta,.upcoming-note{color:var(--muted);font-size:12px}
+.upcoming-header-actions{display:flex;gap:8px;flex-shrink:0}
+#upcomingList{padding:18px 24px;overflow:auto;min-height:0;display:grid;gap:12px}
+.upcoming-row{display:flex;align-items:center;gap:16px;justify-content:space-between;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px 18px}
+.upcoming-info{display:grid;gap:5px;min-width:0}
+.upcoming-info strong{font-size:15px;font-weight:650;overflow-wrap:anywhere;line-height:1.4}
+.upcoming-meta{color:var(--cyan)}
+.upcoming-note{font-size:12px;color:var(--muted)}
+.upcoming-open{color:var(--cyan);border-color:var(--line);background:var(--accent-bg);padding:10px 15px;border-radius:8px}
+.upcoming-empty{padding:24px 4px;color:var(--muted);font-size:14px}
+.upcoming-footer{border-top:1px solid var(--line);flex-wrap:wrap;line-height:1.55;padding-block:14px}
+.upcoming-footer>span{max-width:460px}
+.upcoming-footer label{color:var(--cyan);cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 11px;position:relative;overflow:hidden}
+.upcoming-footer label:hover{background:var(--hover)}
+.upcoming-footer input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.upcoming-footer label:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:760px){.nav-actions{flex-wrap:wrap;max-width:100%}#upcomingButton{padding:7px 8px}#upcomingList{padding:12px;gap:10px}.upcoming-header,.upcoming-footer{padding:14px;gap:10px}.upcoming-header h2{font-size:18px}.upcoming-row{padding:12px;gap:10px}.upcoming-open{white-space:normal;max-width:116px}}
+@media(max-width:420px){.upcoming-header{align-items:flex-start}.upcoming-header-actions{gap:4px}.upcoming-header-actions button{padding:7px 8px}.upcoming-row{align-items:stretch;flex-direction:column}.upcoming-open{max-width:none;align-self:stretch}.upcoming-footer>span{font-size:11px}}
