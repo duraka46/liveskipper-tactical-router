@@ -131,9 +131,9 @@ export async function repairExecutablePlan(seed,opts,{wide=false}={}){
   if(final)leg++;
  }
  const expected=seed.partial?seed.completedLegs:opts.targets.length;if(leg!==expected)return null;
- for(const state of beam.sort((a,b)=>a.score-b.score)){
+ for(const state of beam.sort((a,b)=>opts.etaFirst?eta(a)-eta(b)||a.score-b.score:a.score-b.score)){
   const path=state.path;
-  if((base[1].bsp>=1&&path[1].bsp<1)||rapidChanges(path)>rapidChanges(base)||steeringMetrics(path).alternating>steeringMetrics(base).alternating||displayedGroups(path).length>groups.length)continue;
+  if(!opts.etaFirst&&((base[1].bsp>=1&&path[1].bsp<1)||rapidChanges(path)>rapidChanges(base)||steeringMetrics(path).alternating>steeringMetrics(base).alternating||displayedGroups(path).length>groups.length))continue;
   const candidate={...seed,path,iso:[],risk:undefined,completedLegs:leg,remaining:seed.partial?distance(path.at(-1),targetPosition(path.at(-1),opts.targets[leg])):0};
   const a=await auditPrintedSchedule(candidate,opts);
   if(a.checked&&a.maxDriftNM<=.01)return {...candidate,commandAudit:{...a,adopted:true,scheduleVerified:true,scheduleMaxDriftNM:a.maxDriftNM,deltaMs:eta(candidate)-eta(seed),repaired:true,coastalHolds:state.coast}};
@@ -146,7 +146,7 @@ async function verifyOne(seed,opts){
  if(opts.cancel?.())return {...seed,commandAudit:prior};
  // Try the exact existing commands first, with real crossing times.
  const replay=await replayDisplayedPlan(seed,opts);
- if(replay.candidate&&replay.report.checked&&(seed.path[1].bsp<1||replay.candidate.path[1].bsp>=1)&&replay.report.rapidChanges<=rapidChanges(seed.path)&&steeringMetrics(replay.candidate.path).alternating<=steeringMetrics(seed.path).alternating){
+ if(replay.candidate&&replay.report.checked&&(opts.etaFirst||((seed.path[1].bsp<1||replay.candidate.path[1].bsp>=1)&&replay.report.rapidChanges<=rapidChanges(seed.path)&&steeringMetrics(replay.candidate.path).alternating<=steeringMetrics(seed.path).alternating))){
   const candidate=replay.candidate,a=await auditPrintedSchedule(candidate,opts);
   if(a.checked&&a.maxDriftNM<.01&&Math.abs(eta(candidate)-eta(seed))<=MIN&&replay.report.maxDriftNM<.1)return {...candidate,commandAudit:{...a,adopted:true,scheduleVerified:true,scheduleMaxDriftNM:a.maxDriftNM,deltaMs:eta(candidate)-eta(seed),repaired:false}};
  }
