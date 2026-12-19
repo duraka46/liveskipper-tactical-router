@@ -73,10 +73,10 @@ export async function buildLaunchProposals(base,opts,{progress=()=>{},currentPri
  }
  return {rows:rows.sort((a,b)=>b.gain-a.gain),tested,headings};
 }
-export async function challengeLaunch(base,opts,scenarios=[],{progress=()=>{},currentPriority=opts.routeStrategy==='endurance'||base?.endurance?.finishPolicy?.mode==='current-gfs-first'}={}){
+export async function challengeLaunch(base,opts,scenarios=[],{progress=()=>{},currentPriority=opts.etaFirst||opts.routeStrategy==='endurance'||base?.endurance?.finishPolicy?.mode==='current-gfs-first'}={}){
  if(!base?.commandAudit?.checked||base.partial||opts.steeringMode==='twa'||base.path.length<3||opts.cancel?.()||!makeRouteReference(base,opts.targets))return base;
  const first=base.path.find(p=>p.finished);
- if(!first||first.time-base.path[0].time<2*H)return base;
+ if(!first||(!opts.etaFirst&&first.time-base.path[0].time<2*H))return base;
  const before=Date.now(),current={id:scenarios.at(-1)?.id??'current',wind:opts.wind,maxTime:opts.maxTime};
  const ref=await replay(base,opts,current);if(!ref&&!currentPriority)return base;
  const {rows,tested,headings}=await buildLaunchProposals(base,opts,{progress,currentPriority});
@@ -141,7 +141,7 @@ export async function challengeLaunch(base,opts,scenarios=[],{progress=()=>{},cu
 
 // Always keep the already-confirmed baseline if this additive check fails.
 export async function finalizeExecutablePlan(seed,opts,{alternatives=[],scenarios=[],progress=()=>{},solveWindows=null}={}){
- const currentPriority=opts.routeStrategy==='endurance'||seed?.endurance?.finishPolicy?.mode==='current-gfs-first';
+ const currentPriority=opts.etaFirst||opts.routeStrategy==='endurance'||seed?.endurance?.finishPolicy?.mode==='current-gfs-first';
  const stored=currentPriority?(seed.enduranceAlternatives??[]):[];
  const {enduranceAlternatives,...cleanSeed}=seed;
  let base=await verifyAndSelectPlan(cleanSeed,opts,{alternatives:[...stored,...alternatives],scenarios});
