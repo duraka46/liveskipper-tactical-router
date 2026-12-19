@@ -1,7 +1,7 @@
 name: Sync public LiveSkipper race catalogue
 on:
   schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
+    - cron: '3 */6 * * *'
   workflow_dispatch:
   push:
     branches: [main]
