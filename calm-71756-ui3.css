@@ -1,57 +1,117 @@
-/* Comfort palette only. Retains the UI layout and uses all existing route and
-   weather rendering values. The base map is graded; its animated canvas is not. */
-:root{--bg:#0d1720;--panel:#17252e;--panel-raised:#20313b;--surface:#121f28;--line:#354852;--text:#d5dfe3;--muted:#a6b6bf;--cyan:#83b9bd;--green:#99beaa;--dim:#8ba3af;--gold:#cab38b;--accent-bg:#203b3d}
-:root[data-holiday=true]{--cyan:#91bdb4;--green:#a4bea9;--gold:#c9b18a;--accent-bg:#243c35;--festive-red:#99626a;--festive-green:#435f50;--festive-gold:#b7a481;--festive-fir:#20342e}
-:root[data-night=true]{--bg:#090f16;--panel:#121d25;--panel-raised:#1a2933;--surface:#0f1920;--line:#2e414a;--text:#c0d0d5;--muted:#93a8b2;--cyan:#80a9ad;--green:#8eb29e;--dim:#80949f;--gold:#bba88b;--accent-bg:#203331}
-body{background:var(--bg);color:var(--text)}
-button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--cyan)}
-input[type=range],input[type=checkbox]{accent-color:var(--cyan)}
-button.primary,.plan-actions .primary{background:#83aeb5;border-color:#83aeb5;color:#14282d;box-shadow:none}
-button.primary:hover:not(:disabled),.plan-actions .primary:hover:not(:disabled){background:#94bdc0}
-:root[data-holiday=true] .plan-actions .primary{background:#96b6a4;border-color:#96b6a4;color:#172b24;box-shadow:none}
-:root[data-holiday=true] .plan-actions .primary:hover:not(:disabled){background:#a7c3af}
-:root[data-night=true] button.primary,:root[data-night=true] .plan-actions .primary{background:#789da1;border-color:#789da1;color:#13262b}
-:root[data-holiday=true][data-night=true] .plan-actions .primary{background:#83a494;border-color:#83a494;color:#12251b}
-.top-brand i,.brand .logo{color:#193236;background:#88b1b6}
-.top-brand span,.brand h1 span{color:var(--cyan)}
-.top-weather b.ok,.status.ok{color:var(--green)}
-.top-weather b.error,.status.error{color:#d1a283}
-#tabs button.active,.result-tabs button.active,.wind-seg button.active{color:var(--cyan);border-color:#516b6d;background:var(--accent-bg)}
-.summary>div:first-child b{color:var(--cyan)}
-.eta-gain{color:var(--green);background:#263e34;border-color:#526b5c}
-.tactical-grid #adviceHdg[data-mode=TWA],.steer-command[data-mode=TWA],.quick-row[data-mode=TWA] .quick-command{color:var(--gold)}
-.steer-command[data-mode=TWA] strong{color:var(--gold)!important}
-#tipMode{color:var(--cyan)}
-#tipCommand[data-mode=TWA] #tipMode{color:var(--gold)}
-#tipOrder{color:var(--text)}
-#routeTooltip{background:#1b2b35f7;border-color:#526771;color:var(--text)}
-/* Map and matching legend use the same modest grading. Distinct wind and
-   route colours remain in the same order, with no model or coordinate changes. */
-.map-wrap>#map,.legend .gradient,.route-gradient{filter:saturate(.77) brightness(.90)}
-.map-wrap>#particles{opacity:.82}
-:root[data-night=true] .map-wrap>#map,:root[data-night=true] .legend .gradient,:root[data-night=true] .route-gradient{filter:saturate(.71) brightness(.72)}
-:root[data-night=true] .map-wrap>#particles{opacity:.71}
-:root[data-holiday=true] nav,:root[data-holiday=true] .app-header{background:linear-gradient(110deg,#263a32,#23332f 38%,#25333b 76%,#382d31);border-top-color:#a99877}
-:root[data-holiday=true] nav::after,:root[data-holiday=true] .app-header::after{opacity:.67;filter:saturate(.61)}
-:root[data-holiday=true] .top-brand i,:root[data-holiday=true] .brand .logo{background:linear-gradient(155deg,#4c7161,#354c42);border-color:#a99b80;color:#ded6bb;box-shadow:none}
-:root[data-holiday=true] .top-brand i::before,:root[data-holiday=true] .brand .logo::before{background:#a76269;border-bottom-color:#d6d1c5}
-:root[data-holiday=true] .top-brand i::after,:root[data-holiday=true] .brand .logo::after{background:#d6d1c5}
-:root[data-holiday=true] .winter-mark{filter:saturate(.66)}
-:root[data-holiday=true] .christmas-greeting{color:var(--gold)}
-:root[data-holiday=true] #tabs button.active{background:#314b40;border-color:#a5997d;color:#d4d7c6;box-shadow:inset 0 -2px #a99877}
-:root[data-holiday=true] .plan-sidebar .plan-card,:root[data-holiday=true] .race-sidebar .result-card{border-color:#526357;box-shadow:inset 0 2px #8f8267}
-:root[data-holiday=true] .plan-sidebar .panel-header,:root[data-holiday=true] .race-sidebar .panel-header{background:linear-gradient(100deg,#30463c,#263834 75%,#3a3033);border-bottom-color:#736b58}
-:root[data-holiday=true] .plan-sidebar .panel-header h2::before,:root[data-holiday=true] .race-sidebar .panel-header h2::before{color:var(--gold)}
-:root[data-holiday=true] .map-toolbar{background:linear-gradient(100deg,#293d34,#24343c 68%,#342e33);border-top-color:#887b65}
-:root[data-holiday=true] .summary>div:first-child{border-color:#716853;background:linear-gradient(125deg,#33473e,#243630 62%,#292d34)}
-:root[data-holiday=true] .summary>div:first-child small,:root[data-holiday=true] .summary>div:first-child b{color:var(--gold)}
-:root[data-holiday=true] .drawer-body .appearance{border-color:#716956;background:linear-gradient(125deg,#2c3c33,var(--surface))}
-:root[data-holiday=true] .drawer-body .appearance h3::before{color:var(--gold)}
-:root[data-holiday=true][data-night=true] nav,:root[data-holiday=true][data-night=true] .app-header{background:linear-gradient(110deg,#1d2c24,#172329 70%,#2a2529);border-top-color:#796d56}
-:root[data-holiday=true][data-night=true] nav::after,:root[data-holiday=true][data-night=true] .app-header::after{opacity:.49}
-:root[data-holiday=true][data-night=true] .plan-sidebar .panel-header,:root[data-holiday=true][data-night=true] .race-sidebar .panel-header,:root[data-holiday=true][data-night=true] .map-toolbar{background:linear-gradient(100deg,#22342b,#1a2930 75%,#2c2529)}
-:root[data-holiday=true][data-night=true] .summary>div:first-child{background:linear-gradient(125deg,#23392f,#16262a);border-color:#716853}
-/* Alerts must still stand out even in the comfort palette. */
-#routeAlert:not([hidden]){border-color:#90b9a2;background:#253c37;color:#dce7df}
-#routeAlertTitle{color:#b0d1b9}
-#routeAlertNote{color:#b9ccc2}
+/* Graphite / steel blue comfort palette — presentation only.
+   Shared by the race workspace, tabs and notification dock. */
+:root {
+  --bg:#11151b; --panel:#1b222c; --panel-raised:#26303c;
+  --surface:#151b23; --line:#394553; --text:#e1e6eb;
+  --muted:#a9b5c3; --dim:#91a0b0; --cyan:#9ebddd;
+  --green:#a4c6ad; --gold:#d8b98e; --accent-bg:#293a50;
+  --hover:#34465d; --primary:#9ab7d4; --primary-hover:#b0c9e2;
+  --ink:#142131; --warning:#dfae90;
+}
+:root[data-holiday=true] {
+  --festive-red:#996068; --festive-green:#596e61;
+  --festive-gold:#bca483; --festive-fir:#27332f;
+}
+:root[data-night=true] {
+  --bg:#0b0e13; --panel:#141a22; --panel-raised:#202a35;
+  --surface:#10151d; --line:#303d4b; --text:#c7d1dc;
+  --muted:#9ba9b9; --dim:#8293a5; --cyan:#88a9cd;
+  --green:#96b9a2; --gold:#c7ac85; --accent-bg:#233447;
+  --hover:#2c3d51; --primary:#88a6c5; --primary-hover:#99b6d2;
+  --ink:#101c29; --warning:#cda48c;
+}
+body {background:var(--bg);color:var(--text)}
+* {scrollbar-color:var(--line) var(--surface)}
+nav,.app-header,.map-toolbar,.forecast-timeline,.plan-actions,.result-footer,
+.drawer-header,.drawer-footer,#routeDock {background:var(--panel);border-color:var(--line)}
+nav button,button,button.secondary,.race-menu summary,.layer-menu>summary,
+.zoom button,.compass {background:var(--panel-raised);color:var(--text);border-color:var(--line)}
+button:hover:not(:disabled),button.secondary:hover:not(:disabled),.race-menu summary:hover,
+.layer-menu>summary:hover {background:var(--hover);border-color:var(--cyan)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {outline-color:var(--cyan)}
+input[type=range],input[type=checkbox] {accent-color:var(--cyan)}
+input:not([type=checkbox],[type=range]),select,#routeDock select {background:var(--surface);border-color:var(--line);color:var(--text)}
+button.primary,.plan-actions .primary,:root[data-holiday=true] .plan-actions .primary,
+:root[data-holiday=true][data-night=true] .plan-actions .primary {
+  background:var(--primary);border-color:var(--primary);color:var(--ink);box-shadow:none
+}
+button.primary:hover:not(:disabled),.plan-actions .primary:hover:not(:disabled),
+:root[data-holiday=true] .plan-actions .primary:hover:not(:disabled) {
+  background:var(--primary-hover);border-color:var(--primary-hover);color:var(--ink)
+}
+.top-brand i,.brand .logo {background:var(--primary);color:var(--ink);box-shadow:none}
+.top-brand span,.brand h1 span {color:var(--cyan)}
+.top-weather b,.top-weather small,.brand small,.group-title,.route-input label {color:var(--muted)}
+.top-weather b.ok,.status.ok {color:var(--green)}
+.top-weather b.error,.status.error {color:var(--warning)}
+#tabs button.active,.result-tabs button.active,.wind-seg button.active {
+  color:var(--cyan);border-color:var(--cyan);background:var(--accent-bg)
+}
+.race-menu div,#status,.layer-contents,.wind-seg {background:var(--surface);border-color:var(--line)}
+.wind-seg button,.result-tabs button {background:transparent;color:var(--muted)}
+.wind-seg button:hover {background:var(--hover)}
+.tag,.map-badge {color:var(--cyan);background:var(--accent-bg);border-color:var(--line)}
+.form-group,.group-details,.panel-header,.result-card .panel-header {border-color:var(--line)}
+label,.check,.group-details summary {color:var(--text)}
+.point,.summary>div,.initial-metrics>div,.analytics-metrics>div,
+.tactical-grid>div,.group-details,.quick-row,.wind-instrument {background:var(--surface);border-color:var(--line)}
+.gate-point {background:var(--surface);border-color:#806e53}
+.gate-coordinate-label {color:var(--gold)}
+.summary>div:first-child {background:var(--accent-bg);border-color:var(--line)}
+.summary>div:first-child b {color:var(--cyan)}
+.eta-gain {color:var(--green);background:#263b32;border-color:#587365}
+.tactical:not([hidden]) {background:var(--accent-bg);border-color:var(--line)}
+.tactical-grid>div:first-child b,.tactical-grid #adviceHdg[data-mode=HDG] {color:var(--cyan)}
+.tactical-grid #adviceHdg[data-mode=TWA],.steer-command[data-mode=TWA],
+.quick-row[data-mode=TWA] .quick-command {color:var(--gold)}
+.steer-command[data-mode=TWA] strong {color:var(--gold)!important}
+.tactical-grid .sail-recommendation {background:var(--surface);border-color:#506958}
+.quick-row {border-left-color:var(--cyan)}
+.quick-row[data-mode=TWA] {border-left-color:var(--gold)}
+.quick-row[data-kind=gate] {border-left-color:var(--green)}
+#tipMode {color:var(--cyan)}
+#tipCommand[data-mode=TWA] #tipMode {color:var(--gold)}
+#tipOrder {color:var(--text)}
+#tipLeg {color:var(--muted)}
+#routeTooltip {background:var(--panel);border-color:var(--line);color:var(--text)}
+#routeTooltip .steer-command {border-color:var(--line)}
+.legend,.route-legend {background:#171f2bef;border-color:var(--line);color:var(--text)}
+/* Matching display filter on map and both scales: no wind bins, positions,
+   line widths, speed colors, labels or numerical outputs are changed. */
+.map-wrap>#map,.legend .gradient,.route-gradient {filter:saturate(.67) brightness(.92)}
+.map-wrap>#particles {opacity:.78}
+:root[data-night=true] .map-wrap>#map,:root[data-night=true] .legend .gradient,
+:root[data-night=true] .route-gradient {filter:saturate(.62) brightness(.72)}
+:root[data-night=true] .map-wrap>#particles {opacity:.65}
+:root[data-night=true] .map-wrap {background:var(--bg)}
+/* Seasonal elements stay visible without tinting the whole interface green. */
+:root[data-holiday=true] nav,:root[data-holiday=true] .app-header {
+  background:var(--panel);border-top-color:var(--festive-gold)
+}
+:root[data-holiday=true] nav::after,:root[data-holiday=true] .app-header::after {opacity:.58;filter:saturate(.45)}
+:root[data-holiday=true] .top-brand i,:root[data-holiday=true] .brand .logo {
+  background:var(--accent-bg);border-color:var(--festive-gold);color:var(--cyan);box-shadow:none
+}
+:root[data-holiday=true] .top-brand i::before,:root[data-holiday=true] .brand .logo::before {background:var(--festive-red);border-bottom-color:#ddd6ca}
+:root[data-holiday=true] .top-brand i::after,:root[data-holiday=true] .brand .logo::after {background:#ddd6ca}
+:root[data-holiday=true] .winter-mark {filter:saturate(.56)}
+:root[data-holiday=true] .christmas-greeting {color:var(--gold)}
+:root[data-holiday=true] #tabs button.active {background:var(--accent-bg);border-color:var(--cyan);color:var(--cyan);box-shadow:inset 0 -2px var(--cyan)}
+:root[data-holiday=true] #add {border-color:var(--line)}
+:root[data-holiday=true] .plan-sidebar .plan-card,:root[data-holiday=true] .race-sidebar .result-card {border-color:var(--line);box-shadow:none}
+:root[data-holiday=true] .plan-sidebar .panel-header,:root[data-holiday=true] .race-sidebar .panel-header,
+:root[data-holiday=true][data-night=true] .plan-sidebar .panel-header,
+:root[data-holiday=true][data-night=true] .race-sidebar .panel-header {background:var(--panel-raised);border-bottom-color:var(--line)}
+:root[data-holiday=true] .plan-sidebar .panel-header h2::before,:root[data-holiday=true] .race-sidebar .panel-header h2::before {color:var(--gold)}
+:root[data-holiday=true] .map-toolbar,:root[data-holiday=true][data-night=true] .map-toolbar {background:var(--panel);border-color:var(--line)}
+:root[data-holiday=true] .summary>div:first-child,
+:root[data-holiday=true][data-night=true] .summary>div:first-child {border-color:var(--line);background:var(--accent-bg)}
+:root[data-holiday=true] .summary>div:first-child small {color:var(--muted)}
+:root[data-holiday=true] .summary>div:first-child b {color:var(--cyan)}
+:root[data-holiday=true] .drawer-body .appearance {border-color:var(--line);background:var(--surface)}
+:root[data-holiday=true] .drawer-body .appearance h3::before {color:var(--gold)}
+:root[data-holiday=true][data-night=true] nav,:root[data-holiday=true][data-night=true] .app-header {background:var(--panel);border-top-color:#786b59}
+:root[data-holiday=true][data-night=true] nav::after,:root[data-holiday=true][data-night=true] .app-header::after {opacity:.42}
+#routeAlert:not([hidden]) {border-color:var(--green);background:#253a32;color:#e0e9e1}
+#routeAlertTitle {color:#b8d7c1}
+#routeAlertNote {color:#bdcdc2}
