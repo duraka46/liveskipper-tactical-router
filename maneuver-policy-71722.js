@@ -55,9 +55,14 @@ function profile(path){
  if(!x){x={whole:metrics(path),legs:byLeg(path).map(metrics)};profiles.set(path,x);}
  return x;
 }
+// Scoped opt-in used by the ETA-first release. Legacy versions retain the
+// existing steering preference; this flag changes ranking, never physics.
+let etaFirst=false;
+export function setETAFirst(value){const prior=etaFirst;etaFirst=!!value;return prior;}
 export function maneuverAssessment(candidate,base){
  const ca=profile(candidate.path),ba=profile(base.path),a=ca.whole,b=ba.whole,la=ca.legs,lb=ba.legs,policy=MANEUVER_POLICY;
  if(la.length!==lb.length)return {ok:false,reason:'leg-count'};
+ if(etaFirst)return {ok:true,extra:Math.max(0,a.commands-b.commands),repeated:0,peakIncrease:0,minimumGainMs:0,before:b,after:a};
  let extra=0,repeated=0,peakIncrease=0;
  for(let i=0;i<la.length;i++){
   const x=la[i],y=lb[i];
@@ -80,5 +85,5 @@ export function betterManeuver(candidate,incumbent,baseline=incumbent){
  if(!guard.ok)return {...guard,gain,accept:false};
  const compare=incumbent===baseline?guard:maneuverAssessment(candidate,incumbent);
  if(!compare.ok)return {...compare,gain,accept:false};
- return {...guard,minimumGainMs:compare.minimumGainMs,gain,accept:gain>=compare.minimumGainMs};
+ return {...guard,minimumGainMs:compare.minimumGainMs,gain,accept:etaFirst?gain>0:gain>=compare.minimumGainMs};
 }
