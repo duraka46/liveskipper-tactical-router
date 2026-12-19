@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {routeHistoryRecord,retainRouteHistory,historySeed,protectPreviousRoute} from './route-continuity-71742.js';
+import {finishRoute71742} from './final-tactics-71742.js';
+const M=60000,day=Date.UTC(2026,11,19,10),boat={name:'VOR65'},goal={type:'waypoint',lat:0,lon:.1};
+const base={partial:false,completedLegs:1,commandAudit:{checked:true},path:[{lat:0,lon:0,time:day,total:0},{lat:0,lon:.05,time:day+30*M,total:3,mode:'HDG',hdg:90,actualHdg:90,bsp:6,leg:0},{lat:0,lon:.1,time:day+60*M,total:6,mode:'HDG',hdg:90,actualHdg:90,bsp:6,leg:0,finished:true}]};
+const record=routeHistoryRecord(base,[goal],boat),o={boat,targets:[goal],start:{lat:0,lon:.025},departure:day+15*M,steeringMode:'auto',wind:()=>null};
+assert.ok(record);
+const seed=historySeed(record,o);assert.ok(seed);assert.deepEqual(seed.path[0],{...o.start,time:o.departure,total:0});assert.equal(seed.path.at(-1).time,day+60*M);assert.equal(seed.path.at(-1).finished,true);
+assert.equal(retainRouteHistory([record],record).length,1);
+assert.equal(routeHistoryRecord({...base,commandAudit:{checked:false}},[goal],boat),null);
+for(const flags of [{boat:{name:'MOD70'}},{boat:{name:'Class40'}},{steeringMode:'twa'},{targets:[{...goal,lon:.2}]},{start:{lat:1,lon:.025}},{departure:day+12*60*M},{cancel:()=>true}])assert.equal(historySeed(record,{...o,...flags}),null);
+for(const flags of [{boat:{name:'MOD70'}},{cancel:()=>true},{routeStrategy:'adaptive'}])assert.strictEqual(await protectPreviousRoute(base,{...o,...flags},{routeHistory:[record]}),base);
+assert.strictEqual(await finishRoute71742(base,{...o,boat:{name:'MOD70'}},{routeHistory:[record]}),base);
+assert.strictEqual(await protectPreviousRoute(base,o,{}),base);
+console.log('PASS: valid current-position rebase; class, marks, time, distance, cancellation and Adaptive guards; short route unchanged without history.');
