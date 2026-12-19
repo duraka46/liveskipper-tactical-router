@@ -68,7 +68,7 @@ export function corridorTasks(base,opts){
 }
 async function replay(r,opts,s){try{const ref=makeRouteReference(r,opts.targets);if(!ref)return null;const t=await replayPreviousRoute(ref,{...opts,wind:s.wind,maxTime:Math.min(opts.maxTime,s.maxTime??Infinity)});return t.ok&&t.gateTimes?.length===opts.targets.length?t:null;}catch{return null;}}
 export async function challengeCorridors(base,opts,scenarios=[],{progress=()=>{},solveWindows=null}={}){
- if(!base?.commandAudit?.checked||base.partial||opts.tacticalOptimizer===false||opts.steeringMode==='twa'||eta(base)-base.path[0].time<24*H||opts.cancel?.())return base;
+ if(!base?.commandAudit?.checked||base.partial||opts.tacticalOptimizer===false||opts.steeringMode==='twa'||(!opts.etaFirst&&eta(base)-base.path[0].time<24*H)||opts.cancel?.())return base;
  const started=Date.now(),{tasks,screened,eligible}=corridorTasks(base,opts);
  const report={status:'retained',baselineEta:eta(base),savedMs:0,screened,eligible,tested:0,verified:0,trials:[]};
  const robust=opts.routeStrategy==='adaptive';
