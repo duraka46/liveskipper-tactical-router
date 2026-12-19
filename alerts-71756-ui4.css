@@ -1,0 +1,24 @@
+/* Fixed-height, non-overlapping global notification dock. */
+#routeDock{flex:0 0 auto;min-width:0;display:flex;align-items:center;gap:12px;padding:7px 12px;border-top:1px solid var(--line);background:var(--panel);color:var(--text);min-height:68px;max-height:88px}
+#routeDock .route-dock-header{flex:0 0 174px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px;min-width:0}
+#routeDock .route-dock-title{font-size:13px;font-weight:650;white-space:nowrap;line-height:1.2}
+#routeDock .route-dock-title span{color:var(--gold);margin-right:4px}
+#routeDockCount{font-size:11px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;grid-column:1/-1}
+#routeDock .route-dock-setting{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap;grid-column:1/-1}
+#routeDock select{font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:2px 5px}
+#routeDockList{display:flex;gap:6px;align-items:stretch;flex:1;min-width:0;overflow:auto;scrollbar-width:thin;padding:1px 2px}
+#routeDock .route-dock-empty{display:flex;flex-direction:column;justify-content:center;min-height:48px;min-width:0;gap:3px;padding:5px 10px;border-left:1px solid var(--line)}
+#routeDock .route-dock-empty strong{font-size:12px;font-weight:600;color:var(--text)}
+#routeDock .route-dock-empty small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#routeDock .route-dock-item{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:5px 8px;min-width:205px;width:clamp(205px,27%,285px);max-width:100%;border:1px solid #536e63;border-left:3px solid var(--green);border-radius:7px;background:var(--surface);text-align:left;font-size:11px;line-height:1.25;color:var(--text);white-space:normal}
+#routeDock .route-dock-item:hover{background:var(--accent-bg);border-color:var(--green)}
+#routeDock .route-dock-item-head{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+#routeDock .route-dock-item-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:12px;color:var(--text)}
+#routeDock .route-dock-item-head small{color:var(--muted);font-size:10px;flex-shrink:0}
+#routeDock .route-dock-gain{color:var(--green);font-size:12px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#routeDock .route-dock-note{color:var(--muted);font-weight:400;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-holiday=true] #routeDock{border-top-color:#6a6956}
+/* The same alert is already represented in the always-open parent dock. */
+body.embedded #routeAlert:not([hidden]){display:none!important}
+@media(max-height:790px) and (min-width:761px){#routeDock{min-height:54px;max-height:64px;padding:4px 10px;gap:8px}#routeDock .route-dock-header{flex-basis:160px;gap:1px}#routeDock .route-dock-item{padding:4px 7px}#routeDock .route-dock-note{display:none}#routeDock .route-dock-empty{min-height:40px}}
+@media(max-width:760px){#routeDock{padding:6px 8px;min-height:65px;max-height:83px;gap:7px}#routeDock .route-dock-header{flex-basis:112px}#routeDock .route-dock-title{font-size:12px}#routeDock .route-dock-setting{font-size:10px}#routeDock .route-dock-item{min-width:176px;width:190px}#routeDock .route-dock-note{display:none}#routeDock .route-dock-empty{padding:4px 5px;min-height:38px}#routeDock .route-dock-empty small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
