@@ -1,0 +1,46 @@
+name: Sync public LiveSkipper race catalogue
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-race-catalog.yml'
+      - 'scripts/sync_race_catalog.py'
+permissions:
+  contents: write
+concurrency:
+  group: public-race-catalog
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Checkout sync code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts/sync_race_catalog.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          path: sync-code
+      - name: Checkout isolated data branch
+        uses: actions/checkout@v4
+        with:
+          ref: race-catalog-data
+          sparse-checkout: race-catalog.json
+          sparse-checkout-cone-mode: false
+          path: catalog-data
+      - name: Download official public catalogue
+        run: python3 sync-code/scripts/sync_race_catalog.py catalog-data/race-catalog.json
+      - name: Publish catalogue only if changed
+        working-directory: catalog-data
+        run: |
+          git add -- race-catalog.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync public upcoming race catalogue"
+          git push origin HEAD:race-catalog-data
