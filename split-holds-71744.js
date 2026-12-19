@@ -11,8 +11,8 @@ const M=60000,H=60*M,eta=r=>r.path.at(-1).time,pos=p=>({lat:p.lat,lon:p.lon});
 export function splitWindows(base,o){
  if(!base?.commandAudit?.checked||base.partial||o.steeringMode==='twa'||o.tacticalOptimizer===false||o.cancel?.()||!o.targets?.length)return [];
  if(base.path.filter(p=>p.finished).length!==o.targets.length)return [];
- return displayedGroups(base.path).filter(g=>g.mode==='HDG'&&g.end.finished&&o.targets[g.leg]?.type==='gate'&&g.end.time-g.start.time>=5*H&&distance(g.start,g.end)>=40)
-  .sort((a,b)=>(b.end.time-b.start.time)-(a.end.time-a.start.time)).slice(0,2).sort((a,b)=>a.leg-b.leg);
+ const groups=displayedGroups(base.path).filter(g=>g.mode==='HDG'&&g.end.finished&&o.targets[g.leg]?.type==='gate'&&(o.etaFirst?g.end.time>g.start.time:g.end.time-g.start.time>=5*H&&distance(g.start,g.end)>=40));
+ return (o.etaFirst?groups:groups.sort((a,b)=>(b.end.time-b.start.time)-(a.end.time-a.start.time)).slice(0,2)).sort((a,b)=>a.leg-b.leg);
 }
 function recount(path){
  let last=null,commands=0,lastTurn=path[0].time;
@@ -27,7 +27,7 @@ function append(head,p,h,z,leg,goal){
 function result(path,o){return {path:recount(path),partial:false,completedLegs:o.targets.length,remaining:0,iso:[]};}
 export async function resolveSplit(base,o,g,progress=()=>{}){
  const anchor=g.start,goal=o.targets[g.leg],next=o.targets[g.leg+1],old=g.end,head=base.path,limit=Math.min(o.maxTime,eta(base)),orig=Math.round(head[g.first].hdg),rows=[];
- const minutes=(old.time-anchor.time)/M,turns=[1,2,3,4,5].map(i=>Math.round(minutes*i/6/30)*30);
+ const minutes=(old.time-anchor.time)/M,turns=[...new Set([1,2,3,4,5].map(i=>o.etaFirst?Math.round(minutes*i/6*60)/60:Math.round(minutes*i/6/30)*30))].filter(t=>t>0&&t<minutes);
  // Estimate the remaining leg's speed only for shortlisting diverse crossings;
  // all decisions are made from actual re-sailed finish ETA.
  const nextMark=next?head.slice(g.last+1).find(p=>p.finished):null;
@@ -75,8 +75,8 @@ export async function resolveSplit(base,o,g,progress=()=>{}){
 // instead of merely adjusting the old commands to the displaced crossing.
 export async function resolveFinish(base,o){
  const last=o.targets.length-1,marks=base.path.map((p,i)=>p.finished?i:-1).filter(i=>i>0),index=last?marks[last-1]:0,a=base.path[index],end=base.path.at(-1);
- if(last<1||end.time-a.time>16*H||distance(a,end)>200||o.cancel?.())return [];
- const q={...o,start:pos(a),departure:a.time,targets:[o.targets[last]],quality:'fine',step:10,smart:true,race:true,collect:3,refine:false,variant:0,maxTime:Math.min(o.maxTime,eta(base)+H),onProgress:()=>{}};
+ if(last<1||(!o.etaFirst&&(end.time-a.time>16*H||distance(a,end)>200))||o.cancel?.())return [];
+ const q={...o,start:pos(a),departure:a.time,targets:[o.targets[last]],quality:o.etaFirst?o.quality:'fine',step:o.etaFirst?o.step:10,smart:true,race:true,collect:3,refine:false,variant:0,maxTime:Math.min(o.maxTime,eta(base)+H),onProgress:()=>{}};
  const r=await route(q);if(r.partial||o.cancel?.())return [];
  const out=[];
  for(const p of [r.path,...(r.candidates??[])].slice(0,4)){
