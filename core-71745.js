@@ -221,7 +221,7 @@ export function probeDirectedGate(start,goal,opts,deadline){
  let path=[origin];for(const [z,h,finish] of [[best.a,best.h1,false],[best.b,best.h2,true]]){const total=path.at(-1).total;for(let i=0;i<z.samples.length;i++){const q=z.samples[i],done=finish&&i===z.samples.length-1;path.push({...q,mode:'HDG',hdg:h,actualHdg:q.hdg,leg:0,total:total+q.nm,vmg:q.bsp*Math.cos(diff(q.hdg,sailingBearing(path.at(-1),targetPosition(path.at(-1),goal)))*R),finished:done,gateCrossed:done,buoy:false});}}
  return path;
 }
-export async function route({start,targets,departure,step,wind,land,maxTime,boat=boats.class40,quality="standard",variant=0,refine=false,collect=1,gateLookahead=null,gateConstraint=null,smart=false,race=false,steeringMode='auto',onProgress=()=>{},cancel=()=>false,sharedVmgCache=null}){
+export async function route({start,targets,departure,step,wind,land,maxTime,boat=boats.class40,quality="standard",variant=0,refine=false,collect=1,gateLookahead=null,gateConstraint=null,smart=false,race=false,steeringMode='auto',onProgress=()=>{},cancel=()=>false,sharedVmgCache=null,recordIso=true}){
  let origin={...start,time:departure,total:0,parent:null},iso=[],collected=[];
  const locked=steeringMode==='twa';
  const baseCfg=routingConfigs[quality]||routingConfigs.standard,cfg=race?{...baseCfg,beam:Math.ceil(baseCfg.beam*2),sector:Math.ceil(baseCfg.sector*1.8)}:baseCfg, adaptive=quality==='adaptive',precision=adaptive||quality==='max'||quality==='fine',vmgCache=sharedVmgCache??new Map();
@@ -336,7 +336,7 @@ export async function route({start,targets,departure,step,wind,land,maxTime,boat
  if(firstArrival>=0&&iterations-firstArrival>=(collect>1?(follow?5:3):2)){found=chooseGate();break}
  let pool=[...next.values()].sort((a,b)=>a.score-b.score),kept=[],sectors=new Map();
  for(let n of pool){let s=Math.floor(bearing(center,n)/10);if((sectors.get(s)||0)<cfg.sector){sectors.set(s,(sectors.get(s)||0)+1);kept.push(n)}if(kept.length>=cfg.beam)break}
- front=kept;if(front.length)lastViable=front.reduce((a,b)=>a.remain<=b.remain?a:b);iterations++;iso.push(front.map(p=>({lat:p.lat,lon:p.lon})));if(iso.length>80)iso.shift();
+ front=kept;if(front.length)lastViable=front.reduce((a,b)=>a.remain<=b.remain?a:b);iterations++;if(recordIso){iso.push(front.map(p=>({lat:p.lat,lon:p.lon})));if(iso.length>80)iso.shift();}
  if(iterations%(precision?1:4)===0){onProgress({leg,remaining:Math.min(...front.map(n=>n.remain)),time:front[0]?.time,iso,frontier:front.length,iterations,step:dt});await new Promise(r=>setTimeout(r,0))}
  }
  if(!found&&gateOptions.length)found=chooseGate();if(!found){
