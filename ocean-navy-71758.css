@@ -97,9 +97,14 @@
 :root:where(:not([data-theme=graphite])):not([data-night=true]) #upcomingDialog::backdrop{background:#25464c80}
 :root:where(:not([data-theme=graphite])):not([data-night=true]) #settingsDrawer::backdrop{background:#25464c80}
 
-/* Slightly stronger text in the turquoise day theme only. */
-:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(body,.dashboard){font-weight:500}
-:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(.hint,small,.quiet-info summary,.group-details summary,.gate-coordinate-label,.route-dock-item small,.upcoming-row small){font-weight:500}
-:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(.top-weather b,.top-weather small,label,.check,.group-title){font-weight:600}
-:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(button,.race-menu summary,.layer-menu>summary){font-weight:650}
-:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(input:not([type=checkbox],[type=range],[type=file]),select){font-weight:500}
+/* Moderate readability boost for the turquoise day theme only. No font sizes or layout changes. */
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(body,.dashboard){font-weight:550}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(.hint,small,.quiet-info summary,.group-details summary,.gate-coordinate-label,.route-dock-item small,.upcoming-row small,.quick-meta,.legend,.legend-num,.route-legend,.time-label,.angle-dist,.profile-legend,.tip-secondary,.tip-old,.map-credit,.scale-bar){font-weight:600}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(.top-weather b,.top-weather small,label,.check,.group-title,th,.route-input label){font-weight:650}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(button,.race-menu summary,.layer-menu>summary){font-weight:700}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(input:not([type=checkbox],[type=range],[type=file]),select,option){font-weight:550}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(.group-title,.group-details summary,.upcoming-info strong,.upcoming-header h2){font-weight:700}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) button.primary{font-weight:750}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) #routeDock :is(.route-dock-title,.route-dock-gain){font-weight:700}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) #routeDock .route-dock-note{font-weight:600}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) #routeDock .route-dock-empty strong{font-weight:650}
