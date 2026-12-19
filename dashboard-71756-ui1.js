@@ -73,6 +73,10 @@
   const windValue=$('twd'),dial=$('windDial'),compass=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
   function windDial(){const v=parseFloat(windValue.textContent);const valid=Number.isFinite(v);dial.dataset.valid=String(valid);dial.style.setProperty('--wind-direction',valid?v+'deg':'0deg');$('windCardinal').textContent=valid?compass[Math.round(((v%360+360)%360)/22.5)%16]:''}
   new MutationObserver(windDial).observe(windValue,{childList:true});windDial();
+  for(const [id,flag,name] of [['uiPlanToggle','hide-plan-ui','plan regate'],['uiResultToggle','hide-results-ui','rezultate']]){
+    const button=$(id);
+    button?.addEventListener('click',()=>{const collapsed=document.body.classList.toggle(flag);button.setAttribute('aria-pressed',String(collapsed));button.title=(collapsed?'Prikaži ':'Sakrij ')+name;button.setAttribute('aria-label',button.title)});
+  }
   const boat=$('boat'),tag=$('boatTag'),icons={class40:'⛵',vor65:'◩',mod70:'≋',imoca2018:'◢',lskmono:'◈',naish:'◿',foilmax:'⟐'};
   function boatIcon(){tag.dataset.icon=icons[boat.value]||'⛵'}
   boat.addEventListener('change',boatIcon);window.addEventListener('load',boatIcon);boatIcon();
