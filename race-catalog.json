@@ -1,0 +1,472 @@
+{
+  "source": "LiveSkipper API",
+  "checked_at": "2026-12-19T21:01:46.342Z",
+  "races": [
+    {
+      "course": {
+        "race_id": "la-route-des-baleines",
+        "name": "La Route des Baleines",
+        "boat_id": 17,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-25T17:00:00Z",
+        "start": {
+          "lat": 20.25,
+          "lon": -157.15,
+          "radius_nm": 3,
+          "default_heading": 80
+        },
+        "gates": [
+          {
+            "id": "cabo-san-lucas",
+            "name": "Cabo San Lucas",
+            "kind": "gate",
+            "a": {
+              "lat": 22.45,
+              "lon": -109.9
+            },
+            "b": {
+              "lat": 22.1,
+              "lon": -109.9
+            }
+          },
+          {
+            "id": "galapagos",
+            "name": "Sud des Galápagos",
+            "kind": "gate",
+            "a": {
+              "lat": -1.85,
+              "lon": -90.45
+            },
+            "b": {
+              "lat": -1.65,
+              "lon": -90.15
+            }
+          },
+          {
+            "id": "detroit-de-gerlache",
+            "name": "Détroit de Gerlache",
+            "kind": "finish",
+            "a": {
+              "lat": -63.9,
+              "lon": -63.599999999999994
+            },
+            "b": {
+              "lat": -63.7,
+              "lon": -63.150000000000006
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "la-route-du-pere-noel-etape-2",
+        "name": "La Route du Père Noël : Etape 2",
+        "boat_id": 4,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-21T09:00:00Z",
+        "start": {
+          "lat": 66.35,
+          "lon": 10.650000000000006,
+          "radius_nm": 3.5,
+          "default_heading": 15
+        },
+        "gates": [
+          {
+            "id": "gate-rost",
+            "name": "Porte de Røst",
+            "kind": "gate",
+            "a": {
+              "lat": 67.42,
+              "lon": 10.900000000000006
+            },
+            "b": {
+              "lat": 67.42,
+              "lon": 11.849999999999994
+            }
+          },
+          {
+            "id": "gate-andenes",
+            "name": "Porte d'Andenes",
+            "kind": "gate",
+            "a": {
+              "lat": 69.42,
+              "lon": 15.5
+            },
+            "b": {
+              "lat": 69.42,
+              "lon": 16.19999999999999
+            }
+          },
+          {
+            "id": "finish-tromso",
+            "name": "Arrivée au large de Tromsø",
+            "kind": "finish",
+            "a": {
+              "lat": 69.85,
+              "lon": 18.30000000000001
+            },
+            "b": {
+              "lat": 70.05,
+              "lon": 18.30000000000001
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "la-route-du-pere-noel-etape-3",
+        "name": "La Route du Père Noël : Etape 3",
+        "boat_id": 4,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-23T09:00:00Z",
+        "start": {
+          "lat": 70.3,
+          "lon": 17.80000000000001,
+          "radius_nm": 3,
+          "default_heading": 1
+        },
+        "gates": [
+          {
+            "id": "gate-1",
+            "name": "Porte de l'île aux Ours",
+            "kind": "gate",
+            "a": {
+              "lat": 74.45,
+              "lon": 17.5
+            },
+            "b": {
+              "lat": 74.45,
+              "lon": 18.6
+            }
+          },
+          {
+            "id": "gate-2",
+            "name": "Porte du Kongsfjorden",
+            "kind": "gate",
+            "a": {
+              "lat": 79,
+              "lon": 10
+            },
+            "b": {
+              "lat": 79,
+              "lon": 11
+            }
+          },
+          {
+            "id": "finish",
+            "name": "Arrivée 80° Nord",
+            "kind": "finish",
+            "a": {
+              "lat": 80,
+              "lon": 9
+            },
+            "b": {
+              "lat": 80,
+              "lon": 11.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "world-tour-leg-2-mindelo-le-cap",
+        "name": "LiveSkipper World Tour — Leg 2 : Mindelo → Le Cap",
+        "boat_id": 10,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-15T18:00:00Z",
+        "start": {
+          "lat": 16.5,
+          "lon": -25.3,
+          "radius_nm": 3,
+          "default_heading": 175
+        },
+        "gates": [
+          {
+            "id": "finish-le-cap",
+            "name": "Arrivée Le Cap (Table Bay)",
+            "kind": "finish",
+            "a": {
+              "lat": -33.75,
+              "lon": 17.9
+            },
+            "b": {
+              "lat": -34.15,
+              "lon": 18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "world-tour-leg-3-le-cap-fremantle",
+        "name": "LiveSkipper World Tour — Leg 3 : Le Cap → Fremantle",
+        "boat_id": 10,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-02-19T18:00:00Z",
+        "start": {
+          "lat": -34.5,
+          "lon": 17.95,
+          "radius_nm": 3,
+          "default_heading": 145
+        },
+        "gates": [
+          {
+            "id": "porte-des-glaces-indien",
+            "name": "Porte des Glaces (Océan Indien)",
+            "kind": "gate",
+            "a": {
+              "lat": -43.5,
+              "lon": 66
+            },
+            "b": {
+              "lat": -46.5,
+              "lon": 66
+            }
+          },
+          {
+            "id": "cap-leeuwin",
+            "name": "Porte du Cap Leeuwin",
+            "kind": "gate",
+            "a": {
+              "lat": -34.65,
+              "lon": 115.05
+            },
+            "b": {
+              "lat": -35.85,
+              "lon": 115.05
+            }
+          },
+          {
+            "id": "finish-fremantle",
+            "name": "Arrivée Fremantle (Australie)",
+            "kind": "finish",
+            "a": {
+              "lat": -31.85,
+              "lon": 115.15
+            },
+            "b": {
+              "lat": -32.25,
+              "lon": 115.15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "world-tour-leg-4-fremantle-auckland",
+        "name": "LiveSkipper World Tour — Leg 4 : Fremantle → Auckland",
+        "boat_id": 10,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-03-19T18:00:00Z",
+        "start": {
+          "lat": -32.05,
+          "lon": 115.1,
+          "radius_nm": 3,
+          "default_heading": 185
+        },
+        "gates": [
+          {
+            "id": "cap-leeuwin-est",
+            "name": "Cap Leeuwin",
+            "kind": "gate",
+            "a": {
+              "lat": -34.65,
+              "lon": 115.1
+            },
+            "b": {
+              "lat": -36.2,
+              "lon": 115.1
+            }
+          },
+          {
+            "id": "detroit-de-bass",
+            "name": "Porte du Détroit de Bass",
+            "kind": "gate",
+            "a": {
+              "lat": -39.25,
+              "lon": 145.6
+            },
+            "b": {
+              "lat": -40.3,
+              "lon": 145.6
+            }
+          },
+          {
+            "id": "cap-reinga",
+            "name": "Cap Reinga (Nouvelle-Zélande)",
+            "kind": "gate",
+            "a": {
+              "lat": -34.1,
+              "lon": 172.75
+            },
+            "b": {
+              "lat": -33.2,
+              "lon": 172.75
+            }
+          },
+          {
+            "id": "finish-auckland",
+            "name": "Arrivée Auckland (Golfe de Hauraki)",
+            "kind": "finish",
+            "a": {
+              "lat": -36.38,
+              "lon": 174.95
+            },
+            "b": {
+              "lat": -36.52,
+              "lon": 175.18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "world-tour-leg-5-auckland-itajai",
+        "name": "LiveSkipper World Tour — Leg 5 : Auckland → Itajaí",
+        "boat_id": 10,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-04-16T18:00:00Z",
+        "start": {
+          "lat": -36.15,
+          "lon": 175.75,
+          "radius_nm": 3,
+          "default_heading": 95
+        },
+        "gates": [
+          {
+            "id": "cap-horn",
+            "name": "Porte du Cap Horn",
+            "kind": "gate",
+            "a": {
+              "lat": -56.2,
+              "lon": -67.25
+            },
+            "b": {
+              "lat": -57.5,
+              "lon": -67.25
+            }
+          },
+          {
+            "id": "finish-itajai",
+            "name": "Arrivée Itajaí (Brésil)",
+            "kind": "finish",
+            "a": {
+              "lat": -26.75,
+              "lon": -48.3
+            },
+            "b": {
+              "lat": -27.15,
+              "lon": -48.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "world-tour-leg-6-itajai-newport",
+        "name": "LiveSkipper World Tour — Leg 6 : Itajaí → Newport",
+        "boat_id": 10,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-05-21T18:00:00Z",
+        "start": {
+          "lat": -26.95,
+          "lon": -48.25,
+          "radius_nm": 3,
+          "default_heading": 65
+        },
+        "gates": [
+          {
+            "id": "cap-sao-roque",
+            "name": "Cap São Roque (Brésil)",
+            "kind": "gate",
+            "a": {
+              "lat": -5.5,
+              "lon": -34.2
+            },
+            "b": {
+              "lat": -5.5,
+              "lon": -31.8
+            }
+          },
+          {
+            "id": "finish-newport",
+            "name": "Arrivée Newport (Rhode Island)",
+            "kind": "finish",
+            "a": {
+              "lat": 41.2,
+              "lon": -71.15
+            },
+            "b": {
+              "lat": 41,
+              "lon": -70.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "world-tour-leg-7-newport-lorient",
+        "name": "LiveSkipper World Tour — Leg 7 : Newport → Lorient",
+        "boat_id": 10,
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-06-18T18:00:00Z",
+        "start": {
+          "lat": 41.08,
+          "lon": -70.95,
+          "radius_nm": 3,
+          "default_heading": 100
+        },
+        "gates": [
+          {
+            "id": "finish-lorient",
+            "name": "Arrivée Lorient (Bretagne Sud)",
+            "kind": "finish",
+            "a": {
+              "lat": 47.6,
+              "lon": -3.72
+            },
+            "b": {
+              "lat": 47.38,
+              "lon": -3.48
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
