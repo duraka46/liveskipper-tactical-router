@@ -96,3 +96,10 @@
 :root:where(:not([data-theme=graphite])):not([data-night=true]) #routeDock select{background:#8abbb8;color:var(--text);border-color:var(--line)}
 :root:where(:not([data-theme=graphite])):not([data-night=true]) #upcomingDialog::backdrop{background:#25464c80}
 :root:where(:not([data-theme=graphite])):not([data-night=true]) #settingsDrawer::backdrop{background:#25464c80}
+
+/* Slightly stronger text in the turquoise day theme only. */
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(body,.dashboard){font-weight:500}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(.hint,small,.quiet-info summary,.group-details summary,.gate-coordinate-label,.route-dock-item small,.upcoming-row small){font-weight:500}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(.top-weather b,.top-weather small,label,.check,.group-title){font-weight:600}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(button,.race-menu summary,.layer-menu>summary){font-weight:650}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(input:not([type=checkbox],[type=range],[type=file]),select){font-weight:500}
