@@ -144,3 +144,14 @@ input:not([type=checkbox],[type=range]),select{background:var(--surface);border-
 @media(max-width:650px){.dashboard{padding:6px;gap:8px}.plan-sidebar{border:0}.summary>div:first-child b{font-size:25px}.forecast-timeline{min-height:74px}.map-toolbar{padding:8px}.wind-instrument{max-width:340px}}
 
 .steer-command[data-mode=TWA] strong{color:var(--gold)!important}.steer-command[data-mode=HDG] strong{color:var(--cyan)!important}
+
+.panel-toggle{display:none!important}
+@media(min-width:1180px) and (min-height:600px){
+ .panel-toggle{display:inline-block!important;font-size:15px!important;min-width:28px;line-height:1!important}
+ .panel-toggle[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan);background:var(--accent-bg)}
+ body.hide-plan-ui:not(.wide-map) .dashboard{grid-template-columns:minmax(0,1fr) minmax(284px,318px)}
+ body.hide-plan-ui .plan-sidebar{display:none}
+ body.hide-results-ui:not(.wide-map) .dashboard{grid-template-columns:minmax(248px,270px) minmax(0,1fr)}
+ body.hide-results-ui .race-sidebar{display:none}
+ body.hide-plan-ui.hide-results-ui .dashboard{grid-template-columns:minmax(0,1fr)}
+}
