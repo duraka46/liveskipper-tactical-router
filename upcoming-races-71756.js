@@ -2,7 +2,9 @@
 (function(root){
  'use strict';
  const API='https://liveskipper-race-mmmd7dzuaa-od.a.run.app/api/races';
- const COURSES='https://storage.googleapis.com/liveskipper-data/courses/';
+ const MIRROR='https://raw.githubusercontent.com/duraka46/liveskipper-tactical-router/race-catalog-data/race-catalog.json';
+ const SEED='race-catalog.json';
+ const STALE_MS=2*60*60*1000;
  const REFRESH_MS=10*60*1000;
  const START_KEY='ls-alert-race-start-71756';
  const ships={1:['lskmono','LSK Mono'],2:['imoca2018','Imoca 2018'],3:[null,'Figaro Beneteau 2'],4:['class40','Class40'],5:['vor65','VOR65'],6:[null,'Pogo 3'],7:[null,'SolOceans'],8:[null,'MW680F'],9:[null,'Multi50'],10:['mod70','MOD70'],11:[null,'LSK Maxi-Trimaran XXL'],12:['foilmax','Foil MAX'],13:[null,'AC72'],14:[null,'Multi 6.4m'],15:[null,'Tall Ship'],16:['naish','Naish Windsurf'],17:[null,'Xmas Whale']};
@@ -52,39 +54,45 @@
   }catch(e){try{storage.removeItem(key);if(existingStart===null)storage.removeItem(startKey)}catch{}throw e;}
   return id;
  }
- async function json(fetcher,url){
+ async function json(fetcher,url,timeout=5000){
   const c=typeof AbortController!=='undefined'?new AbortController():null;
-  const timer=c?setTimeout(()=>c.abort(),12000):null;
+  const timer=c?setTimeout(()=>c.abort(),timeout):null;
   try{const r=await fetcher(url,{cache:'no-store',credentials:'omit',...(c?{signal:c.signal}:{})});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}
   finally{if(timer!==null)clearTimeout(timer)}
  }
+ function readMirror(data,now,source){
+  if(data?.source!=='LiveSkipper API'||typeof data.checked_at!=='string')throw Error('Neispravan format sinkroniziranog kataloga.');
+  const checkedAt=Date.parse(data.checked_at);
+  if(!Number.isFinite(checkedAt)||checkedAt>now+5*60000)throw Error('Neispravno vrijeme sinkronizacije.');
+  return {rows:upcoming(data,now),source,checkedAt};
+ }
  async function fetchCatalog(fetcher,now=Date.now()){
-  try{return {rows:upcoming(await json(fetcher,API),now),source:'LiveSkipper API'};}
-  catch(primary){
-   // Same public fallback used by the game. It may lag the live API.
-   try{
-    const index=await json(fetcher,COURSES+'index.json');
-    if(!Array.isArray(index?.races)||index.races.length>250)throw Error('Neispravan indeks regata.');
-    const ids=[...new Set(index.races.filter(validId))],results=[];let cursor=0,failed=0;
-    async function worker(){while(cursor<ids.length){const id=ids[cursor++];try{results.push(await json(fetcher,COURSES+encodeURIComponent(id)+'.json'));}catch{failed++;}}}
-    await Promise.all(Array.from({length:Math.min(4,ids.length)},worker));
-    if(failed&&results.length===0)throw Error('Rezervni izvor nije dostupan.');
-    return {rows:upcoming({races:results},now),source:'Rezervni katalog'+(failed?' · nepotpun':'')};
-   }catch{throw Error('LiveSkipper katalog trenutno nije dostupan. Pokušaj ponovno ili uvezi službeni JSON.');}
+  // GitHub Pages cannot reliably perform cross-origin requests to the race API.
+  // The isolated data branch is refreshed by a public, credential-free server job.
+  try{
+   const data=await json(fetcher,API);
+   if(!Array.isArray(data?.races)||!data.races.length)throw Error('Prazan odgovor API-ja.');
+   return {rows:upcoming(data,now),source:'LiveSkipper API',checkedAt:now};
+  }catch{
+   try{return readMirror(await json(fetcher,MIRROR,7000),now,'LiveSkipper · sinkronizirani katalog');}
+   catch{
+    try{return readMirror(await json(fetcher,SEED,5000),now,'LiveSkipper · spremljeni katalog');}
+    catch{throw Error('Nije moguće potvrditi aktualne najave. Pokušaj ponovno ili uvezi službeni JSON.');}
+   }
   }
  }
  function mount({document,fetcher,prepare,exists}){
   const button=document.getElementById('upcomingButton'),dialog=document.getElementById('upcomingDialog'),list=document.getElementById('upcomingList'),status=document.getElementById('upcomingStatus'),refresh=document.getElementById('upcomingRefresh'),file=document.getElementById('upcomingFile');
-  let rows=[],last=null,source='',busy=false,failure='';
+  let rows=[],last=null,checkedAt=null,source='',busy=false,failure='';
   const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
   function render(){
-   const now=Date.now(),future=rows.filter(r=>r.startTime>now);
+   const now=Date.now(),future=rows.filter(r=>r.startTime>now),stale=checkedAt===null||now-checkedAt>=STALE_MS;
    button.textContent='Nadolazeće'+(last!==null?' · '+future.length:'');
    if(busy)status.textContent='Dohvaćam objavljene regate…';
    else if(failure)status.textContent=failure+(last?' Prikazan je zadnji učitani popis.':'');
-   else status.textContent=last===null?'Učitavanje kataloga…':source+' · '+new Date(last).toLocaleTimeString('hr-HR',{hour:'2-digit',minute:'2-digit'})+' · '+future.length+' nadolazećih';
+   else status.textContent=last===null?'Učitavanje kataloga…':source+' · provjereno '+new Date(checkedAt).toLocaleString('hr-HR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+future.length+' nadolazećih'+(stale?' · moguća zastarjelost':'');
    list.replaceChildren();
-   if(!future.length){list.append(el('div','upcoming-empty',busy?'Učitavanje…':failure?'Nema provjerenih podataka.':'Nema najavljenih regata koje još nisu startale.'));return;}
+   if(!future.length){list.append(el('div','upcoming-empty',busy?'Učitavanje…':(failure||stale)?'Nije moguće potvrditi aktualne najave. Osvježi katalog.':'Nema najavljenih regata koje još nisu startale.'));return;}
    for(const r of future){
     const row=el('article','upcoming-row'),info=el('div','upcoming-info'),name=el('strong','',r.name);
     const time=new Date(r.startTime).toLocaleString('hr-HR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -97,14 +105,14 @@
   async function load(force=false){
    if(busy||(!force&&last!==null&&Date.now()-last<REFRESH_MS))return;
    busy=true;failure='';refresh.disabled=true;render();
-   try{const data=await fetchCatalog(fetcher);rows=data.rows;last=Date.now();source=data.source;}
+   try{const data=await fetchCatalog(fetcher);rows=data.rows;last=Date.now();checkedAt=data.checkedAt;source=data.source;}
    catch(e){failure=e.message;}
    finally{busy=false;refresh.disabled=false;render();}
   }
   button.addEventListener('click',()=>{render();if(!dialog.open)dialog.showModal();void load();});
   document.getElementById('upcomingClose').addEventListener('click',()=>dialog.close());
   refresh.addEventListener('click',()=>void load(true));
-  file.addEventListener('change',async()=>{try{const f=file.files?.[0];if(!f)return;if(f.size>5*1024*1024)throw Error('JSON je prevelik.');rows=upcoming(JSON.parse(await f.text()));last=Date.now();source='Uvezeni službeni JSON';failure='';render();}catch(e){failure=e.message;render()}finally{file.value='';}});
+  file.addEventListener('change',async()=>{try{const f=file.files?.[0];if(!f)return;if(f.size>5*1024*1024)throw Error('JSON je prevelik.');rows=upcoming(JSON.parse(await f.text()));last=Date.now();checkedAt=last;source='Uvezeni službeni JSON';failure='';render();}catch(e){failure=e.message;render()}finally{file.value='';}});
   // One lightweight HTTP poll per 10 minutes; no workers or routing computation.
   const timer=setInterval(()=>{render();void load(true)},REFRESH_MS);
   let futureCount=-1;
@@ -112,6 +120,6 @@
   void load(true);
   return {render,stop:()=>{clearInterval(timer);clearInterval(expiryTimer)}};
  }
- const api={API,COURSES,REFRESH_MS,normalize,upcoming,raceId,snapshot,seed,fetchCatalog,mount};
+ const api={API,MIRROR,SEED,STALE_MS,REFRESH_MS,normalize,upcoming,raceId,snapshot,seed,fetchCatalog,mount};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LSUpcomingRaces=api;
 })(globalThis);
