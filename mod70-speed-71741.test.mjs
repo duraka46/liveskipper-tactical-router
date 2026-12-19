@@ -1,0 +1,11 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+import {boats,move,integrateCommand} from './core-71740.js';import {loadReference} from './reference-714.js';import {speedAngleWindows,challengeSpeedAngles} from './mod70-speed-angle-71741.js';
+await loadReference(fs.readFileSync(process.argv[2]));const H=3600000,departure=Date.UTC(2026,11,19),boat={...boats.mod70,sail:'auto'},start={lat:0,lon:0},g1={type:'gate',a:{lat:2,lon:-1},b:{lat:2,lon:1}},g2={type:'gate',a:{lat:15,lon:-2},b:{lat:15,lon:2}},o={boat,start,departure,targets:[g1,g2],maxTime:departure+120*H,steeringMode:'auto',tacticalOptimizer:true,routeStrategy:'endurance',wind:()=>({tws:36,twd:0}),avoid:false};
+const base={path:[{...start,time:departure,total:0},...Array.from({length:8},(_,i)=>({...move(start,40,(i+1)*15),time:departure+(i+1)*H,total:(i+1)*15,leg:0,finished:false,mode:'HDG',hdg:40,actualHdg:40,twa:40,tws:36,bsp:10,commands:1})),{lat:2,lon:0,time:departure+12*H,total:130,leg:0,finished:true,mode:'HDG',hdg:40,actualHdg:40,twa:40,tws:36},{lat:15,lon:0,time:departure+65*H,total:910,leg:1,finished:true,mode:'HDG',hdg:180,actualHdg:180,twa:180,tws:36}],partial:false,completedLegs:2,commandAudit:{checked:true}};
+assert.ok(speedAngleWindows(base,o).length);const never=()=>{throw Error('must not calculate');};
+for(const b of Object.values(boats).filter(b=>b.name!=='MOD70')){const opts={...o,boat:b,wind:never};assert.deepEqual(speedAngleWindows(base,opts),[]);assert.strictEqual(await challengeSpeedAngles(base,opts,{solveWindows:never}),base);}
+for(const opts of [{...o,steeringMode:'twa'},{...o,tacticalOptimizer:false},{...o,cancel:()=>true},{...o,wind:()=>({tws:15,twd:0})}]){assert.strictEqual(await challengeSpeedAngles(base,opts,{solveWindows:never}),base);}
+assert.strictEqual(await challengeSpeedAngles(base,{...o,routeStrategy:'adaptive'},{solveWindows:never}),base);
+console.log('PASS: MOD70 high-wind only; all six other classes unchanged, TWA/disabled/cancel/low-wind/partial/Adaptive guards, unchanged path when conditions do not qualify.');
+assert.strictEqual(await challengeSpeedAngles({...base,partial:true},o).then(r=>r.path),base.path);
+assert.strictEqual(await challengeSpeedAngles({...base,commandAudit:{checked:false}},o).then(r=>r.path),base.path);
