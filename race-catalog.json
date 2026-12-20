@@ -1,22 +1,22 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-19T21:01:46.342Z",
+  "checked_at": "2026-12-20T00:48:16.162024Z",
   "races": [
     {
       "course": {
         "race_id": "la-route-des-baleines",
         "name": "La Route des Baleines",
         "boat_id": 17,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2026-12-25T17:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": 20.25,
           "lon": -157.15,
-          "radius_nm": 3,
-          "default_heading": 80
+          "radius_nm": 3.0,
+          "default_heading": 80.0
         },
         "gates": [
           {
@@ -66,16 +66,16 @@
         "race_id": "la-route-du-pere-noel-etape-2",
         "name": "La Route du Père Noël : Etape 2",
         "boat_id": 4,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2026-12-21T09:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": 66.35,
           "lon": 10.650000000000006,
           "radius_nm": 3.5,
-          "default_heading": 15
+          "default_heading": 15.0
         },
         "gates": [
           {
@@ -125,16 +125,16 @@
         "race_id": "la-route-du-pere-noel-etape-3",
         "name": "La Route du Père Noël : Etape 3",
         "boat_id": 4,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2026-12-23T09:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": 70.3,
           "lon": 17.80000000000001,
-          "radius_nm": 3,
-          "default_heading": 1
+          "radius_nm": 3.0,
+          "default_heading": 1.0
         },
         "gates": [
           {
@@ -155,12 +155,12 @@
             "name": "Porte du Kongsfjorden",
             "kind": "gate",
             "a": {
-              "lat": 79,
-              "lon": 10
+              "lat": 79.0,
+              "lon": 10.0
             },
             "b": {
-              "lat": 79,
-              "lon": 11
+              "lat": 79.0,
+              "lon": 11.0
             }
           },
           {
@@ -168,11 +168,11 @@
             "name": "Arrivée 80° Nord",
             "kind": "finish",
             "a": {
-              "lat": 80,
-              "lon": 9
+              "lat": 80.0,
+              "lon": 9.0
             },
             "b": {
-              "lat": 80,
+              "lat": 80.0,
               "lon": 11.5
             }
           }
@@ -184,16 +184,16 @@
         "race_id": "world-tour-leg-2-mindelo-le-cap",
         "name": "LiveSkipper World Tour — Leg 2 : Mindelo → Le Cap",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-01-15T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": 16.5,
           "lon": -25.3,
-          "radius_nm": 3,
-          "default_heading": 175
+          "radius_nm": 3.0,
+          "default_heading": 175.0
         },
         "gates": [
           {
@@ -206,7 +206,7 @@
             },
             "b": {
               "lat": -34.15,
-              "lon": 18
+              "lon": 18.0
             }
           }
         ]
@@ -217,16 +217,16 @@
         "race_id": "world-tour-leg-3-le-cap-fremantle",
         "name": "LiveSkipper World Tour — Leg 3 : Le Cap → Fremantle",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-02-19T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": -34.5,
           "lon": 17.95,
-          "radius_nm": 3,
-          "default_heading": 145
+          "radius_nm": 3.0,
+          "default_heading": 145.0
         },
         "gates": [
           {
@@ -235,11 +235,11 @@
             "kind": "gate",
             "a": {
               "lat": -43.5,
-              "lon": 66
+              "lon": 66.0
             },
             "b": {
               "lat": -46.5,
-              "lon": 66
+              "lon": 66.0
             }
           },
           {
@@ -276,16 +276,16 @@
         "race_id": "world-tour-leg-4-fremantle-auckland",
         "name": "LiveSkipper World Tour — Leg 4 : Fremantle → Auckland",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-03-19T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": -32.05,
           "lon": 115.1,
-          "radius_nm": 3,
-          "default_heading": 185
+          "radius_nm": 3.0,
+          "default_heading": 185.0
         },
         "gates": [
           {
@@ -348,16 +348,16 @@
         "race_id": "world-tour-leg-5-auckland-itajai",
         "name": "LiveSkipper World Tour — Leg 5 : Auckland → Itajaí",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-04-16T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": -36.15,
           "lon": 175.75,
-          "radius_nm": 3,
-          "default_heading": 95
+          "radius_nm": 3.0,
+          "default_heading": 95.0
         },
         "gates": [
           {
@@ -394,16 +394,16 @@
         "race_id": "world-tour-leg-6-itajai-newport",
         "name": "LiveSkipper World Tour — Leg 6 : Itajaí → Newport",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-05-21T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": -26.95,
           "lon": -48.25,
-          "radius_nm": 3,
-          "default_heading": 65
+          "radius_nm": 3.0,
+          "default_heading": 65.0
         },
         "gates": [
           {
@@ -428,7 +428,7 @@
               "lon": -71.15
             },
             "b": {
-              "lat": 41,
+              "lat": 41.0,
               "lon": -70.8
             }
           }
@@ -440,16 +440,16 @@
         "race_id": "world-tour-leg-7-newport-lorient",
         "name": "LiveSkipper World Tour — Leg 7 : Newport → Lorient",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-06-18T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
         "start": {
           "lat": 41.08,
           "lon": -70.95,
-          "radius_nm": 3,
-          "default_heading": 100
+          "radius_nm": 3.0,
+          "default_heading": 100.0
         },
         "gates": [
           {
