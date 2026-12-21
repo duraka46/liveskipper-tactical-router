@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-21T07:18:32.453950Z",
+  "checked_at": "2026-12-21T12:55:49.544453Z",
   "races": [
     {
       "course": {
@@ -272,65 +272,6 @@
             "b": {
               "lat": 31.56,
               "lon": 32.42
-            }
-          }
-        ]
-      }
-    },
-    {
-      "course": {
-        "race_id": "la-route-du-pere-noel-etape-2",
-        "name": "La Route du Père Noël : Etape 2",
-        "boat_id": 4,
-        "status": "open",
-        "visibility": "official",
-        "start_time": "2026-12-21T09:00:00Z",
-        "is_challenge": false,
-        "simulation_speed": 1.0,
-        "start": {
-          "lat": 66.35,
-          "lon": 10.650000000000006,
-          "radius_nm": 3.5,
-          "default_heading": 15.0
-        },
-        "gates": [
-          {
-            "id": "gate-rost",
-            "name": "Porte de Røst",
-            "kind": "gate",
-            "a": {
-              "lat": 67.42,
-              "lon": 10.900000000000006
-            },
-            "b": {
-              "lat": 67.42,
-              "lon": 11.849999999999994
-            }
-          },
-          {
-            "id": "gate-andenes",
-            "name": "Porte d'Andenes",
-            "kind": "gate",
-            "a": {
-              "lat": 69.42,
-              "lon": 15.5
-            },
-            "b": {
-              "lat": 69.42,
-              "lon": 16.19999999999999
-            }
-          },
-          {
-            "id": "finish-tromso",
-            "name": "Arrivée au large de Tromsø",
-            "kind": "finish",
-            "a": {
-              "lat": 69.85,
-              "lon": 18.30000000000001
-            },
-            "b": {
-              "lat": 70.05,
-              "lon": 18.30000000000001
             }
           }
         ]
