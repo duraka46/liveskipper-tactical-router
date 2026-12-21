@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror public course definitions, retaining the existing future-only list plus live courses."""
+"""Mirror only public, future, official course definitions. No router code is touched."""
 import datetime as dt
 import json
 import math
@@ -25,17 +25,17 @@ def point(p):
             raise ValueError("Invalid coordinate")
     return {"lat": p["lat"], "lon": p["lon"]}
 
-def public_courses(data, now, include_started=False):
+def public_courses(data, now):
     if not isinstance(data, dict) or not isinstance(data.get("races"), list) or not data["races"]:
         raise ValueError("Empty or invalid upstream response; preserve previous catalogue")
     found = {}
     for entry in data["races"]:
         c = entry.get("course", entry)
-        if c.get("is_challenge") is True or c.get("visibility") not in {"official", "public"} or c.get("status") not in (ALLOWED | {"closing"} if include_started else ALLOWED):
+        if c.get("is_challenge") is True or c.get("visibility") not in {"official", "public"} or c.get("status") not in ALLOWED:
             continue
         if not c.get("start_time"):
             continue
-        if not include_started and iso(c["start_time"]) <= now:
+        if iso(c["start_time"]) <= now:
             continue
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}", c["race_id"]) or not isinstance(c["name"], str):
             raise ValueError("Invalid future course identity")
@@ -66,15 +66,13 @@ def sync(path, now=None):
         payload = response.read(2_000_001)
     if len(payload) > 2_000_000:
         raise ValueError("Unexpected upstream response size")
-    data = json.loads(payload)
-    rows = public_courses(data, now)
-    live_rows = public_courses(data, now, include_started=True)
+    rows = public_courses(json.loads(payload), now)
     prior = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if prior.get("races") == rows and prior.get("live_races") == live_rows and prior.get("checked_at"):
+    if prior.get("races") == rows and prior.get("checked_at"):
         if (now - iso(prior["checked_at"])).total_seconds() < 3600:
             print(f"{len(rows)} future races: unchanged, no commit required")
             return
-    result = {"source":"LiveSkipper API", "checked_at":now.isoformat().replace("+00:00", "Z"), "races":rows, "live_races":live_rows}
+    result = {"source":"LiveSkipper API", "checked_at":now.isoformat().replace("+00:00", "Z"), "races":rows}
     content = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     tmp = path.with_suffix(".tmp")
     tmp.write_text(content, encoding="utf-8")
@@ -83,4 +81,3 @@ def sync(path, now=None):
 
 if __name__ == "__main__":
     sync(pathlib.Path(sys.argv[1]))
-
