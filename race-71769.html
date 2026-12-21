@@ -12,7 +12,11 @@ body.embedded #routeAlert:not([hidden]){top:12px}
 #routeAlertGain{font-weight:600;font-size:14px;margin-bottom:5px}
 #routeAlertNote{font-size:11px;color:#c0d7d4;line-height:1.45}
 #dismissRouteAlert{position:absolute;right:7px;top:7px;padding:4px 8px}
-</style><link rel="stylesheet" href="winter-71756-ui.css?v=1"><link rel="stylesheet" href="christmas-71756-ui2.css"><link rel="stylesheet" href="calm-71756-ui3.css?v=graphite1"><link rel="stylesheet" href="alerts-71759.css"><link rel="stylesheet" href="ocean-navy-71758.css?v=theme4"><script src="alert-dock-71759.js"></script><script src="display-71756-ui.js?v=theme2"></script><link rel="stylesheet" href="route-tooltip-71765.css"></head>
+</style><link rel="stylesheet" href="winter-71756-ui.css?v=1"><link rel="stylesheet" href="christmas-71756-ui2.css"><link rel="stylesheet" href="calm-71756-ui3.css?v=graphite1"><link rel="stylesheet" href="alerts-71759.css"><link rel="stylesheet" href="ocean-navy-71758.css?v=theme4"><script src="alert-dock-71759.js"></script><script src="display-71756-ui.js?v=theme2"></script><link rel="stylesheet" href="route-tooltip-71765.css"><style>/* Only the day turquoise theme: visually distinguish own boat from gates. */
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(#sLat,#sLon){background:#294c61;color:#f3fbfb;border-color:#1d3d50;color-scheme:dark}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(#sLat,#sLon)::placeholder{color:#d8e6e9}
+:root:where(:not([data-theme=graphite])):not([data-night=true]) :is(#sLat,#sLon):focus-visible{outline-color:#e4f6fb}
+</style></head>
 <body><aside id="routeAlert" role="status" aria-live="polite" hidden>
 <strong id="routeAlertTitle"></strong><div id="routeAlertGain"></div><div id="routeAlertNote"></div><button id="dismissRouteAlert" type="button" class="secondary" aria-label="Zatvori obavijest">✕</button></aside>
 <script>if(window.parent!==window)document.body.classList.add('embedded');</script><header class="app-header"><div class="brand">
