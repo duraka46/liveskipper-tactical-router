@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "checked_at": "2026-12-22T21:52:53Z",
-  "last_good_at": "2026-12-22T21:52:53Z",
+  "checked_at": "2026-12-22T22:51:22Z",
+  "last_good_at": "2026-12-22T22:51:22Z",
   "snapshot": {
-    "html_sha256": "85c277f8aa09b9d93ef0bce69563e16a4eb1c5e06471ae52f4f77690b91c9d9e",
+    "html_sha256": "0d282520ffde5d5ba642be68b7373dd2d77405517dc26a479b1160a340b4066c",
     "assets": {
-      "/assets/boats-BdVdFLxL.js": {
-        "sha256": "afe14ed1ef3168cbd687da955fc27a46fdc04421f9d92df03f92c57fb5aec3be",
+      "/assets/boats-B_SUYkNc.js": {
+        "sha256": "d68b4902c4342a73b85af282a801d29eef70cd77ea0c7e961446b8beb858d491",
         "bytes": 767554,
         "kind": "js"
       },
@@ -15,9 +15,9 @@
         "bytes": 280372,
         "kind": "css"
       },
-      "/assets/main-BaTIEEH9.js": {
-        "sha256": "6f168fff81a16b7a96af1afb6a17d8c8e93335af838df7b9fe51b3528443cd2c",
-        "bytes": 2459987,
+      "/assets/main-D2Okn7g0.js": {
+        "sha256": "2835f38d650bc31a320ecc76b3ee69e7da0d53117f28cde249b9afb348c0c3ea",
+        "bytes": 2461284,
         "kind": "js"
       },
       "/assets/oceanShaderLayer-De0qAiVf.js": {
@@ -25,8 +25,8 @@
         "bytes": 26477,
         "kind": "js"
       },
-      "/assets/outlinePass-CK876JWa.js": {
-        "sha256": "f053ccdf4f291c971c3f6c691c4bce91ff11428e94ea7696e6deaf590e486c5a",
+      "/assets/outlinePass-FBYNz18m.js": {
+        "sha256": "99b4d855bf1dfa2d535dfc2613ff164e55c6b0f7293418af1e83a67ba1893f86",
         "bytes": 59039,
         "kind": "js"
       },
@@ -38,6 +38,22 @@
     }
   },
   "events": [
+    {
+      "id": "20954a18922964e2bbe9b6a8ecec30d2434c0caf37dde6460381b41c489dde34",
+      "at": "2026-12-22T22:51:22Z",
+      "added": [
+        "/assets/boats-B_SUYkNc.js",
+        "/assets/main-D2Okn7g0.js",
+        "/assets/outlinePass-FBYNz18m.js"
+      ],
+      "removed": [
+        "/assets/boats-BdVdFLxL.js",
+        "/assets/main-BaTIEEH9.js",
+        "/assets/outlinePass-CK876JWa.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "da4110fa8712597998bf60c65a91fd06bd45729d41c614a6dc532b30e7e9a83d",
       "at": "2026-12-22T20:58:04Z",
