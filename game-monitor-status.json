@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "checked_at": "2026-12-22T19:11:24Z",
-  "last_good_at": "2026-12-22T19:11:24Z",
+  "checked_at": "2026-12-22T20:00:12Z",
+  "last_good_at": "2026-12-22T20:00:12Z",
   "snapshot": {
-    "html_sha256": "4c81a371d4f5c86b55bc8998ea3f6b4b7391c2471f5fd64f70adc94ea7da99f5",
+    "html_sha256": "d88c6272cc1a379d8e230891307391bfcf7f727a470e2edaab46a4a76c5bac3d",
     "assets": {
-      "/assets/boats-CpxBrMv_.js": {
-        "sha256": "8dff7b4f81dd01ef0368d2d851cc8552637b7ae79a7152350ef43208c01a60b9",
-        "bytes": 763224,
+      "/assets/boats-U2mxxGRP.js": {
+        "sha256": "df5e1f47ebe9fad55f434c46f9935ad658d4e19326ca39fda79d44a83a1b3fe7",
+        "bytes": 763097,
         "kind": "js"
       },
-      "/assets/main-D4Ad-C8W.js": {
-        "sha256": "2cf7b0569ed185beffcdc1f30a62d99bbe9c951d578d85508a5c907037b54098",
-        "bytes": 2452062,
+      "/assets/main-6ezVsZFu.js": {
+        "sha256": "d653541be8bb025c2bb72e64012060b127e767ccd50fa46ed0e99a10c755981e",
+        "bytes": 2452069,
         "kind": "js"
       },
       "/assets/main-E7OwIRJ1.css": {
@@ -25,8 +25,8 @@
         "bytes": 26477,
         "kind": "js"
       },
-      "/assets/outlinePass-DI9zb7r0.js": {
-        "sha256": "888238b2999a57ddfd7aed934576734f32be4ceac9b26e9b1859f597c59b7d0d",
+      "/assets/outlinePass-_2ZfVmmn.js": {
+        "sha256": "e0b3ff99a1397808b25e09ca79085b4ddc2d13ff33f57fef461b09327c3053f3",
         "bytes": 59039,
         "kind": "js"
       },
@@ -37,7 +37,24 @@
       }
     }
   },
-  "events": [],
+  "events": [
+    {
+      "id": "c7ca204c09f0efc0671f35fb0d4cdb93e2c8b657c1479628fe3436f941b69df5",
+      "at": "2026-12-22T20:00:12Z",
+      "added": [
+        "/assets/boats-U2mxxGRP.js",
+        "/assets/main-6ezVsZFu.js",
+        "/assets/outlinePass-_2ZfVmmn.js"
+      ],
+      "removed": [
+        "/assets/boats-CpxBrMv_.js",
+        "/assets/main-D4Ad-C8W.js",
+        "/assets/outlinePass-DI9zb7r0.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    }
+  ],
   "assets_status": "ok",
   "checks": {
     "gfs": {
