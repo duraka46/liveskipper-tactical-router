@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-22T17:26:21Z",
+  "last_good_at": "2026-12-22T17:26:21Z",
+  "snapshot": {
+    "html_sha256": "4c81a371d4f5c86b55bc8998ea3f6b4b7391c2471f5fd64f70adc94ea7da99f5",
+    "assets": {
+      "/assets/boats-CpxBrMv_.js": {
+        "sha256": "8dff7b4f81dd01ef0368d2d851cc8552637b7ae79a7152350ef43208c01a60b9",
+        "bytes": 763224,
+        "kind": "js"
+      },
+      "/assets/main-D4Ad-C8W.js": {
+        "sha256": "2cf7b0569ed185beffcdc1f30a62d99bbe9c951d578d85508a5c907037b54098",
+        "bytes": 2452062,
+        "kind": "js"
+      },
+      "/assets/main-E7OwIRJ1.css": {
+        "sha256": "8e1a03ee28693b67ac5214093dbf32a51a337361fb22481dd1e455cb014529ad",
+        "bytes": 278353,
+        "kind": "css"
+      },
+      "/assets/oceanShaderLayer-De0qAiVf.js": {
+        "sha256": "e3e5d048fccfa430c16bfd7165b3b42c9f19e434d137eb2cf82bca8e2deec48a",
+        "bytes": 26477,
+        "kind": "js"
+      },
+      "/assets/outlinePass-DI9zb7r0.js": {
+        "sha256": "888238b2999a57ddfd7aed934576734f32be4ceac9b26e9b1859f597c59b7d0d",
+        "bytes": 59039,
+        "kind": "js"
+      },
+      "/assets/sim_core_bg-D6-jjV2H.wasm": {
+        "sha256": "3e0f25dbbafad18bde4cd49963f971497ca3b2c89b28c12a8ec8a03de1bf36d5",
+        "bytes": 122900,
+        "kind": "wasm"
+      }
+    }
+  },
+  "events": [],
+  "assets_status": "ok",
+  "checks": {
+    "gfs": {
+      "status": "ok",
+      "detail": "GFS grid / UV encoding / time sequence"
+    },
+    "public_race": {
+      "status": "ok",
+      "detail": "la-route-du-pere-noel-etape-2 · state / roster / LSF2 / LSD2"
+    }
+  },
+  "polar_sample": {
+    "tested_sha256": "3e0f25dbbafad18bde4cd49963f971497ca3b2c89b28c12a8ec8a03de1bf36d5",
+    "router_reference_sha256": "1298875f290aff03839e41acd77cbf8b72ee4fc1d9add96d95751fc041c513eb",
+    "samples": 346080,
+    "tested_date": "2026-12-22"
+  }
+}
