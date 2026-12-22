@@ -1,0 +1,46 @@
+name: Monitor public LiveSkipper compatibility
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-game-monitor.yml'
+      - 'scripts/sync_game_monitor.py'
+permissions:
+  contents: write
+concurrency:
+  group: public-game-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout monitor code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts/sync_game_monitor.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          path: monitor-code
+      - name: Checkout isolated monitor status branch
+        uses: actions/checkout@v4
+        with:
+          ref: game-monitor-data
+          sparse-checkout: game-monitor-status.json
+          sparse-checkout-cone-mode: false
+          path: monitor-data
+      - name: Check public asset fingerprints and data formats
+        run: python3 monitor-code/scripts/sync_game_monitor.py monitor-data/game-monitor-status.json
+      - name: Publish only monitor report
+        working-directory: monitor-data
+        run: |
+          git add -- game-monitor-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public game monitor report"
+          git push origin HEAD:game-monitor-data
