@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "checked_at": "2026-12-23T09:04:53Z",
-  "last_good_at": "2026-12-23T09:04:53Z",
+  "checked_at": "2026-12-23T10:03:44Z",
+  "last_good_at": "2026-12-23T10:03:44Z",
   "snapshot": {
-    "html_sha256": "cdc6c08a8260cdc77b80479cc5390eaefd13979adf8dd1d1184c01c5241f44c6",
+    "html_sha256": "b56dcedde5068227873918a61a29490c9c204c9e8f2d656178699f7d55450db4",
     "assets": {
-      "/assets/boats-E_LYK0nm.js": {
-        "sha256": "aaa7c5e822320beda2decc51718aedbe346a7328fc1f55e215f475f07d8f1846",
-        "bytes": 767938,
+      "/assets/boats-5pQ9L8L1.js": {
+        "sha256": "683aa444d36114ada158d493c175a13905fe43d1114a3d524b466b32ebf24196",
+        "bytes": 768860,
         "kind": "js"
       },
-      "/assets/main-C4j6ZRi1.js": {
-        "sha256": "630cead9b0e93c45440c7bf59d589ecb2af118024ee99c9e89d5af9cc14f3a5d",
-        "bytes": 2466517,
+      "/assets/main-CKYQ8mU5.js": {
+        "sha256": "13319aeec96d5fb1d3d38a84e3b8d0ff7752eca33d2462146eff8d5da4687ac4",
+        "bytes": 2469280,
         "kind": "js"
       },
       "/assets/main-UwsuTEDE.css": {
@@ -25,8 +25,8 @@
         "bytes": 26477,
         "kind": "js"
       },
-      "/assets/outlinePass-DGv3da7z.js": {
-        "sha256": "a8e03154b7c5eac330fab5385054b481856f7d94b15bb70f14ccabc602f5b94b",
+      "/assets/outlinePass-2FUMuiR0.js": {
+        "sha256": "49d98ac1440f1aa13526c6c2282f38ada134418216b32dcdb0aa8b0a4bedf83e",
         "bytes": 59039,
         "kind": "js"
       },
@@ -38,6 +38,22 @@
     }
   },
   "events": [
+    {
+      "id": "1a47354219cfcc08ae83a165f16e3d17fbd4ae6293cef4645a7322a913cd35c7",
+      "at": "2026-12-23T10:03:44Z",
+      "added": [
+        "/assets/boats-5pQ9L8L1.js",
+        "/assets/main-CKYQ8mU5.js",
+        "/assets/outlinePass-2FUMuiR0.js"
+      ],
+      "removed": [
+        "/assets/boats-E_LYK0nm.js",
+        "/assets/main-C4j6ZRi1.js",
+        "/assets/outlinePass-DGv3da7z.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "33b01fc1e5029e384b3db76fd164801728688668cf47654d6c101845dc7fee36",
       "at": "2026-12-23T09:04:53Z",
