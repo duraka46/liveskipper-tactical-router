@@ -1,32 +1,32 @@
 {
   "version": 1,
-  "checked_at": "2026-12-23T07:28:24Z",
-  "last_good_at": "2026-12-23T07:28:24Z",
+  "checked_at": "2026-12-23T09:04:53Z",
+  "last_good_at": "2026-12-23T09:04:53Z",
   "snapshot": {
-    "html_sha256": "0d282520ffde5d5ba642be68b7373dd2d77405517dc26a479b1160a340b4066c",
+    "html_sha256": "cdc6c08a8260cdc77b80479cc5390eaefd13979adf8dd1d1184c01c5241f44c6",
     "assets": {
-      "/assets/boats-B_SUYkNc.js": {
-        "sha256": "d68b4902c4342a73b85af282a801d29eef70cd77ea0c7e961446b8beb858d491",
-        "bytes": 767554,
+      "/assets/boats-E_LYK0nm.js": {
+        "sha256": "aaa7c5e822320beda2decc51718aedbe346a7328fc1f55e215f475f07d8f1846",
+        "bytes": 767938,
         "kind": "js"
       },
-      "/assets/main-BKkXtykI.css": {
-        "sha256": "084315f57ac852f14e1036ab1f4088d95aea37d0d82448ac073b634665cc3596",
-        "bytes": 280372,
+      "/assets/main-C4j6ZRi1.js": {
+        "sha256": "630cead9b0e93c45440c7bf59d589ecb2af118024ee99c9e89d5af9cc14f3a5d",
+        "bytes": 2466517,
+        "kind": "js"
+      },
+      "/assets/main-UwsuTEDE.css": {
+        "sha256": "fd6ca166a97673a5e601ee355ac1de8f7269531cded9997d3971f9bb3b910c08",
+        "bytes": 280473,
         "kind": "css"
-      },
-      "/assets/main-D2Okn7g0.js": {
-        "sha256": "2835f38d650bc31a320ecc76b3ee69e7da0d53117f28cde249b9afb348c0c3ea",
-        "bytes": 2461284,
-        "kind": "js"
       },
       "/assets/oceanShaderLayer-De0qAiVf.js": {
         "sha256": "e3e5d048fccfa430c16bfd7165b3b42c9f19e434d137eb2cf82bca8e2deec48a",
         "bytes": 26477,
         "kind": "js"
       },
-      "/assets/outlinePass-FBYNz18m.js": {
-        "sha256": "99b4d855bf1dfa2d535dfc2613ff164e55c6b0f7293418af1e83a67ba1893f86",
+      "/assets/outlinePass-DGv3da7z.js": {
+        "sha256": "a8e03154b7c5eac330fab5385054b481856f7d94b15bb70f14ccabc602f5b94b",
         "bytes": 59039,
         "kind": "js"
       },
@@ -38,6 +38,24 @@
     }
   },
   "events": [
+    {
+      "id": "33b01fc1e5029e384b3db76fd164801728688668cf47654d6c101845dc7fee36",
+      "at": "2026-12-23T09:04:53Z",
+      "added": [
+        "/assets/boats-E_LYK0nm.js",
+        "/assets/main-C4j6ZRi1.js",
+        "/assets/main-UwsuTEDE.css",
+        "/assets/outlinePass-DGv3da7z.js"
+      ],
+      "removed": [
+        "/assets/boats-B_SUYkNc.js",
+        "/assets/main-BKkXtykI.css",
+        "/assets/main-D2Okn7g0.js",
+        "/assets/outlinePass-FBYNz18m.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "20954a18922964e2bbe9b6a8ecec30d2434c0caf37dde6460381b41c489dde34",
       "at": "2026-12-22T22:51:22Z",
@@ -97,7 +115,7 @@
     },
     "public_race": {
       "status": "ok",
-      "detail": "la-route-du-pere-noel-etape-2 · state / roster / LSF2 / LSD2"
+      "detail": "la-route-du-pere-noel-etape-3 · state / roster / LSF2 / LSD2"
     }
   },
   "polar_sample": {
