@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checked_at": "2026-12-23T20:56:34Z",
-  "last_good_at": "2026-12-23T20:56:34Z",
+  "checked_at": "2026-12-23T21:54:16Z",
+  "last_good_at": "2026-12-23T21:54:16Z",
   "snapshot": {
-    "html_sha256": "632692290d598b30f6b3ce5293f9b2a3d6819f8c83d39341f03c2955f0c5e96f",
+    "html_sha256": "d272956dfe0addb57bbaef04f1238e8d2c8451ad77fd99505907fed4b9e93a5d",
     "assets": {
-      "/assets/boats-Cm7Av72R.js": {
-        "sha256": "27dd4bc7adbf0fe112c10383d27f60ebf98bcfe317574dad32485a3e2215533a",
-        "bytes": 772275,
+      "/assets/boats-CqrAj7rO.js": {
+        "sha256": "c9420e0f97eef496ad6d3cc00c074187f74243225212b7ace1d9256e97c2ae4a",
+        "bytes": 772941,
         "kind": "js"
       },
       "/assets/main-CC4wSm11.css": {
@@ -15,9 +15,9 @@
         "bytes": 282360,
         "kind": "css"
       },
-      "/assets/main-Cme8qhpe.js": {
-        "sha256": "4d42358c1cef2672062329eb1540fd9c98160dbf8884c5e888cd846b14050194",
-        "bytes": 2481318,
+      "/assets/main-D7en6Nri.js": {
+        "sha256": "6bca39936830018b7d33ff711bcefd2117ed1abe3291ad23b65ba1b4bbaca6b6",
+        "bytes": 2482678,
         "kind": "js"
       },
       "/assets/oceanShaderLayer-De0qAiVf.js": {
@@ -25,8 +25,8 @@
         "bytes": 26477,
         "kind": "js"
       },
-      "/assets/outlinePass-_-60RO77.js": {
-        "sha256": "62be66a8bab22e5851423f37b04c545574f1045eebb7fcae460957506585d411",
+      "/assets/outlinePass-ByhGEl9S.js": {
+        "sha256": "10ea571b9c579f82d70e687b3acd369f840539956a05287873924eef66efa31e",
         "bytes": 59039,
         "kind": "js"
       },
@@ -38,6 +38,22 @@
     }
   },
   "events": [
+    {
+      "id": "bec43a8dfd7ff176c1330bd3b421882e0487dcc9159e067d6fb4dbb2645e97d5",
+      "at": "2026-12-23T21:54:16Z",
+      "added": [
+        "/assets/boats-CqrAj7rO.js",
+        "/assets/main-D7en6Nri.js",
+        "/assets/outlinePass-ByhGEl9S.js"
+      ],
+      "removed": [
+        "/assets/boats-Cm7Av72R.js",
+        "/assets/main-Cme8qhpe.js",
+        "/assets/outlinePass-_-60RO77.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "522814409eb0ecfaeab97a1429911f2ba85b09e65c183d24f38180b56b9de20d",
       "at": "2026-12-23T17:57:14Z",
