@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checked_at": "2026-12-24T13:19:03Z",
-  "last_good_at": "2026-12-24T13:19:03Z",
+  "checked_at": "2026-12-24T15:01:59Z",
+  "last_good_at": "2026-12-24T15:01:59Z",
   "snapshot": {
-    "html_sha256": "e9c892d5adf3d1dca2f04803c250889748efe4df28d9b6a91168e5480c32e42c",
+    "html_sha256": "1842314007a9c8bf04252728f0ecfd824bd6b4e76abab945b2fd7e33895ebe79",
     "assets": {
       "/assets/boats-CzIlzTyi.js": {
         "sha256": "00166bab6501130c32290ebdc83447fd99419ee8fb83e1e5a9831a93c55c8ac9",
@@ -15,9 +15,9 @@
         "bytes": 283053,
         "kind": "css"
       },
-      "/assets/main-M7xG1m6I.js": {
-        "sha256": "a6496f2ca9f6f4e2be3b669a2efbefddd2800023fc08faf82c225552739a4707",
-        "bytes": 2490857,
+      "/assets/main-DXKSDyzU.js": {
+        "sha256": "c3fd6a09f50c416ccb7f049b9b32942cc427b48d76971426fd666e5a6e54bfbd",
+        "bytes": 2491345,
         "kind": "js"
       },
       "/assets/oceanShaderLayer-De0qAiVf.js": {
@@ -38,6 +38,18 @@
     }
   },
   "events": [
+    {
+      "id": "9d1dd4a44c1ff83d7e01350cbcfc1e106507dfe9b3581b159c5da4fb7df78104",
+      "at": "2026-12-24T15:01:59Z",
+      "added": [
+        "/assets/main-DXKSDyzU.js"
+      ],
+      "removed": [
+        "/assets/main-M7xG1m6I.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "52a5ceb96f35a94415b13783d895e403ce77602939d5a8296ec084ea9fb3594f",
       "at": "2026-12-24T13:19:03Z",
@@ -188,22 +200,6 @@
         "/assets/main-CKYQ8mU5.js",
         "/assets/main-UwsuTEDE.css",
         "/assets/outlinePass-2FUMuiR0.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "1a47354219cfcc08ae83a165f16e3d17fbd4ae6293cef4645a7322a913cd35c7",
-      "at": "2026-12-23T10:03:44Z",
-      "added": [
-        "/assets/boats-5pQ9L8L1.js",
-        "/assets/main-CKYQ8mU5.js",
-        "/assets/outlinePass-2FUMuiR0.js"
-      ],
-      "removed": [
-        "/assets/boats-E_LYK0nm.js",
-        "/assets/main-C4j6ZRi1.js",
-        "/assets/outlinePass-DGv3da7z.js"
       ],
       "modified": [],
       "html_changed": true
