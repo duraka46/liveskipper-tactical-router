@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-23T18:47:58.258836Z",
+  "checked_at": "2026-12-24T00:54:52.118961Z",
   "races": [
     {
       "course": {
@@ -272,6 +272,118 @@
             "b": {
               "lat": 31.56,
               "lon": 32.42
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "le-grand-choix",
+        "name": "Le Grand Choix : Norvège → Irlande",
+        "boat_id": 7,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-11T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 57.4,
+          "lon": 6.5,
+          "radius_nm": 3.0,
+          "default_heading": 241.3
+        },
+        "gates": [
+          {
+            "id": "finish",
+            "name": "Arrivée — Irlande",
+            "kind": "finish",
+            "a": {
+              "lat": 51.6,
+              "lon": -8.3
+            },
+            "b": {
+              "lat": 51.2,
+              "lon": -8.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "les-passes-des-corsaires",
+        "name": "Les Passes des Corsaires : Bermudes → Carthagène",
+        "boat_id": 5,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-25T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 32.0,
+          "lon": -65.0,
+          "radius_nm": 3.0,
+          "default_heading": 208.1
+        },
+        "gates": [
+          {
+            "id": "finish",
+            "name": "Arrivée — Carthagène",
+            "kind": "finish",
+            "a": {
+              "lat": 10.9,
+              "lon": -76.2
+            },
+            "b": {
+              "lat": 10.9,
+              "lon": -75.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "lor-des-flibustiers",
+        "name": "L'Or des Flibustiers : Petites Antilles → Nassau",
+        "boat_id": 15,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-18T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 15.2,
+          "lon": -63.0,
+          "radius_nm": 3.0,
+          "default_heading": 300.4
+        },
+        "gates": [
+          {
+            "id": "ile-de-la-tortue",
+            "name": "Porte — Île de la Tortue",
+            "kind": "gate",
+            "a": {
+              "lat": 20.15,
+              "lon": -72.8
+            },
+            "b": {
+              "lat": 20.6,
+              "lon": -72.8
+            }
+          },
+          {
+            "id": "finish",
+            "name": "Arrivée — Nassau",
+            "kind": "finish",
+            "a": {
+              "lat": 25.65,
+              "lon": -77.2
+            },
+            "b": {
+              "lat": 25.25,
+              "lon": -77.2
             }
           }
         ]
