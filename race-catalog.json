@@ -1,17 +1,161 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-19T21:01:46.342Z",
+  "checked_at": "2026-12-25T18:44:02.135899Z",
   "races": [
+    {
+      "course": {
+        "race_id": "boucle-du-cap-horn",
+        "name": "Friday Race #6 - S1",
+        "boat_id": 4,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-29T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": -51.72,
+          "lon": -57.45,
+          "radius_nm": 3,
+          "default_heading": 226.2
+        },
+        "gates": [
+          {
+            "id": "isla-de-los-estados",
+            "name": "Isla de los Estados",
+            "kind": "gate",
+            "a": {
+              "lat": -54.74,
+              "lon": -63.48
+            },
+            "b": {
+              "lat": -54.96,
+              "lon": -63.26
+            }
+          },
+          {
+            "id": "cap-horn",
+            "name": "Porte du Cap Horn",
+            "kind": "gate",
+            "a": {
+              "lat": -56.1,
+              "lon": -67.26
+            },
+            "b": {
+              "lat": -56.34,
+              "lon": -67.26
+            }
+          },
+          {
+            "id": "diego-ramirez",
+            "name": "Îles Diego Ramírez",
+            "kind": "gate",
+            "a": {
+              "lat": -56.65,
+              "lon": -68.72
+            },
+            "b": {
+              "lat": -56.88,
+              "lon": -68.72
+            }
+          },
+          {
+            "id": "arrivee-port-stanley",
+            "name": "Arrivée à Port Stanley",
+            "kind": "finish",
+            "a": {
+              "lat": -51.82,
+              "lon": -57.32
+            },
+            "b": {
+              "lat": -52,
+              "lon": -57.15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "fastnet-dhiver",
+        "name": "Friday Race #5 - S1",
+        "boat_id": 4,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-22T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 50.48,
+          "lon": -1.35,
+          "radius_nm": 2.5,
+          "default_heading": 281.4
+        },
+        "gates": [
+          {
+            "id": "fastnet-rock",
+            "name": "Rocher du Fastnet",
+            "kind": "gate",
+            "a": {
+              "lat": 51.31,
+              "lon": -9.62
+            },
+            "b": {
+              "lat": 51.16,
+              "lon": -9.76
+            }
+          },
+          {
+            "id": "bishop-rock",
+            "name": "Bishop Rock (Scilly)",
+            "kind": "gate",
+            "a": {
+              "lat": 49.84,
+              "lon": -6.54
+            },
+            "b": {
+              "lat": 49.68,
+              "lon": -6.72
+            }
+          },
+          {
+            "id": "ouessant",
+            "name": "Porte d'Ouessant",
+            "kind": "gate",
+            "a": {
+              "lat": 48.54,
+              "lon": -5.24
+            },
+            "b": {
+              "lat": 48.66,
+              "lon": -5.46
+            }
+          },
+          {
+            "id": "arrivee-cherbourg",
+            "name": "Arrivée à Cherbourg",
+            "kind": "finish",
+            "a": {
+              "lat": 49.76,
+              "lon": -1.62
+            },
+            "b": {
+              "lat": 49.88,
+              "lon": -1.52
+            }
+          }
+        ]
+      }
+    },
     {
       "course": {
         "race_id": "la-route-des-baleines",
         "name": "La Route des Baleines",
         "boat_id": 17,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2026-12-25T17:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": 20.25,
           "lon": -157.15,
@@ -63,14 +207,86 @@
     },
     {
       "course": {
+        "race_id": "la-route-des-rois-mages",
+        "name": "La Route des Rois Mages",
+        "boat_id": 2,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-06T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 43.05,
+          "lon": 5.2,
+          "radius_nm": 2.5,
+          "default_heading": 118.8
+        },
+        "gates": [
+          {
+            "id": "detroit-de-messine",
+            "name": "Détroit de Messine",
+            "kind": "gate",
+            "a": {
+              "lat": 38.08,
+              "lon": 15.56
+            },
+            "b": {
+              "lat": 38.04,
+              "lon": 15.63
+            }
+          },
+          {
+            "id": "cap-matapan",
+            "name": "Cap Matapan",
+            "kind": "gate",
+            "a": {
+              "lat": 36.28,
+              "lon": 22.46
+            },
+            "b": {
+              "lat": 36.08,
+              "lon": 22.42
+            }
+          },
+          {
+            "id": "ouest-crete",
+            "name": "Ouest de la Crète",
+            "kind": "gate",
+            "a": {
+              "lat": 35.14,
+              "lon": 23.38
+            },
+            "b": {
+              "lat": 34.96,
+              "lon": 23.24
+            }
+          },
+          {
+            "id": "arrivee-port-said",
+            "name": "Arrivée à Port-Saïd",
+            "kind": "finish",
+            "a": {
+              "lat": 31.48,
+              "lon": 32.22
+            },
+            "b": {
+              "lat": 31.56,
+              "lon": 32.42
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
         "race_id": "la-route-du-pere-noel-etape-2",
         "name": "La Route du Père Noël : Etape 2",
         "boat_id": 4,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2026-12-21T09:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": 66.35,
           "lon": 10.650000000000006,
@@ -125,11 +341,11 @@
         "race_id": "la-route-du-pere-noel-etape-3",
         "name": "La Route du Père Noël : Etape 3",
         "boat_id": 4,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2026-12-23T09:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": 70.3,
           "lon": 17.80000000000001,
@@ -181,14 +397,329 @@
     },
     {
       "course": {
+        "race_id": "le-grand-choix",
+        "name": "Le Grand Choix : Norvège → Irlande",
+        "boat_id": 7,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-11T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 57.4,
+          "lon": 6.5,
+          "radius_nm": 3,
+          "default_heading": 241.3
+        },
+        "gates": [
+          {
+            "id": "finish",
+            "name": "Arrivée — Irlande",
+            "kind": "finish",
+            "a": {
+              "lat": 51.6,
+              "lon": -8.3
+            },
+            "b": {
+              "lat": 51.2,
+              "lon": -8.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "les-passes-des-corsaires",
+        "name": "Les Passes des Corsaires : Bermudes → Carthagène",
+        "boat_id": 5,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-25T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 32,
+          "lon": -65,
+          "radius_nm": 3,
+          "default_heading": 208.1
+        },
+        "gates": [
+          {
+            "id": "finish",
+            "name": "Arrivée — Carthagène",
+            "kind": "finish",
+            "a": {
+              "lat": 10.9,
+              "lon": -76.2
+            },
+            "b": {
+              "lat": 10.9,
+              "lon": -75.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "lor-des-flibustiers",
+        "name": "L'Or des Flibustiers : Petites Antilles → Nassau",
+        "boat_id": 15,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-18T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 15.2,
+          "lon": -63,
+          "radius_nm": 3,
+          "default_heading": 300.4
+        },
+        "gates": [
+          {
+            "id": "ile-de-la-tortue",
+            "name": "Porte — Île de la Tortue",
+            "kind": "gate",
+            "a": {
+              "lat": 20.15,
+              "lon": -72.8
+            },
+            "b": {
+              "lat": 20.6,
+              "lon": -72.8
+            }
+          },
+          {
+            "id": "finish",
+            "name": "Arrivée — Nassau",
+            "kind": "finish",
+            "a": {
+              "lat": 25.65,
+              "lon": -77.2
+            },
+            "b": {
+              "lat": 25.25,
+              "lon": -77.2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "sprint-des-alizes-du-nouvel-an",
+        "name": "Friday Race #2 - S1",
+        "boat_id": 5,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-01T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 32.48,
+          "lon": -16.9,
+          "radius_nm": 3,
+          "default_heading": 159.1
+        },
+        "gates": [
+          {
+            "id": "las-palmas",
+            "name": "Porte de Las Palmas",
+            "kind": "gate",
+            "a": {
+              "lat": 28.22,
+              "lon": -15.18
+            },
+            "b": {
+              "lat": 28.05,
+              "lon": -14.88
+            }
+          },
+          {
+            "id": "la-restinga",
+            "name": "Porte de La Restinga",
+            "kind": "gate",
+            "a": {
+              "lat": 27.5,
+              "lon": -17.98
+            },
+            "b": {
+              "lat": 27.24,
+              "lon": -17.86
+            }
+          },
+          {
+            "id": "arrivee-mindelo",
+            "name": "Arrivée à Mindelo",
+            "kind": "finish",
+            "a": {
+              "lat": 17.2,
+              "lon": -24.75
+            },
+            "b": {
+              "lat": 16.95,
+              "lon": -24.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "tour-des-iles-du-vent",
+        "name": "Friday Race #4 - S1",
+        "boat_id": 4,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-15T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 17.28,
+          "lon": -61.96,
+          "radius_nm": 2.5,
+          "default_heading": 308.4
+        },
+        "gates": [
+          {
+            "id": "saint-barthelemy",
+            "name": "Porte de Saint-Barthélemy",
+            "kind": "gate",
+            "a": {
+              "lat": 17.85,
+              "lon": -62.72
+            },
+            "b": {
+              "lat": 17.72,
+              "lon": -62.54
+            }
+          },
+          {
+            "id": "sud-guadeloupe",
+            "name": "Sud de la Guadeloupe",
+            "kind": "gate",
+            "a": {
+              "lat": 15.79,
+              "lon": -61.62
+            },
+            "b": {
+              "lat": 15.72,
+              "lon": -61.36
+            }
+          },
+          {
+            "id": "barbade",
+            "name": "Porte de la Barbade",
+            "kind": "gate",
+            "a": {
+              "lat": 13.02,
+              "lon": -59.82
+            },
+            "b": {
+              "lat": 12.88,
+              "lon": -59.56
+            }
+          },
+          {
+            "id": "grenade",
+            "name": "Porte de la Grenade",
+            "kind": "gate",
+            "a": {
+              "lat": 11.92,
+              "lon": -61.82
+            },
+            "b": {
+              "lat": 11.78,
+              "lon": -62.05
+            }
+          },
+          {
+            "id": "arrivee-antigua",
+            "name": "Arrivée à Antigua",
+            "kind": "finish",
+            "a": {
+              "lat": 17.08,
+              "lon": -62.05
+            },
+            "b": {
+              "lat": 17.22,
+              "lon": -62.26
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "traversee-mer-de-tasman",
+        "name": "Friday Race #3 - S1",
+        "boat_id": 2,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-08T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": -43.28,
+          "lon": 148.1,
+          "radius_nm": 3,
+          "default_heading": 101.2
+        },
+        "gates": [
+          {
+            "id": "milford-sound",
+            "name": "Porte de Milford Sound",
+            "kind": "gate",
+            "a": {
+              "lat": -44.48,
+              "lon": 167.55
+            },
+            "b": {
+              "lat": -44.28,
+              "lon": 167.25
+            }
+          },
+          {
+            "id": "stewart-island-sud",
+            "name": "Cap sud de Stewart Island",
+            "kind": "gate",
+            "a": {
+              "lat": -47.42,
+              "lon": 167.5
+            },
+            "b": {
+              "lat": -47.66,
+              "lon": 167.72
+            }
+          },
+          {
+            "id": "arrivee-dunedin",
+            "name": "Arrivée au large de Dunedin",
+            "kind": "finish",
+            "a": {
+              "lat": -45.78,
+              "lon": 170.92
+            },
+            "b": {
+              "lat": -45.96,
+              "lon": 171.22
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
         "race_id": "world-tour-leg-2-mindelo-le-cap",
         "name": "LiveSkipper World Tour — Leg 2 : Mindelo → Le Cap",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-01-15T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": 16.5,
           "lon": -25.3,
@@ -217,11 +748,11 @@
         "race_id": "world-tour-leg-3-le-cap-fremantle",
         "name": "LiveSkipper World Tour — Leg 3 : Le Cap → Fremantle",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-02-19T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": -34.5,
           "lon": 17.95,
@@ -276,11 +807,11 @@
         "race_id": "world-tour-leg-4-fremantle-auckland",
         "name": "LiveSkipper World Tour — Leg 4 : Fremantle → Auckland",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-03-19T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": -32.05,
           "lon": 115.1,
@@ -348,11 +879,11 @@
         "race_id": "world-tour-leg-5-auckland-itajai",
         "name": "LiveSkipper World Tour — Leg 5 : Auckland → Itajaí",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-04-16T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": -36.15,
           "lon": 175.75,
@@ -394,11 +925,11 @@
         "race_id": "world-tour-leg-6-itajai-newport",
         "name": "LiveSkipper World Tour — Leg 6 : Itajaí → Newport",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-05-21T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": -26.95,
           "lon": -48.25,
@@ -440,11 +971,11 @@
         "race_id": "world-tour-leg-7-newport-lorient",
         "name": "LiveSkipper World Tour — Leg 7 : Newport → Lorient",
         "boat_id": 10,
-        "is_challenge": false,
-        "simulation_speed": 1,
         "status": "open",
         "visibility": "official",
         "start_time": "2027-06-18T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
         "start": {
           "lat": 41.08,
           "lon": -70.95,

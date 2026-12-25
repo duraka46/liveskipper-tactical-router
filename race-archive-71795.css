@@ -1,0 +1,4 @@
+.upcoming-archive-tabs{display:flex;gap:8px;align-items:center;padding:12px 24px 0;flex-shrink:0}
+.upcoming-archive-tabs button{border:1px solid var(--line);border-radius:8px;padding:8px 13px;color:var(--muted);background:var(--surface);font-size:13px;font-weight:600}
+.upcoming-archive-tabs button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:var(--accent-bg)}
+@media(max-width:760px){.upcoming-archive-tabs{padding:10px 12px 0}.upcoming-archive-tabs button{font-size:12px;padding:8px 10px}}

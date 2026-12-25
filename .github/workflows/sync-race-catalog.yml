@@ -22,7 +22,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          sparse-checkout: scripts/sync_race_catalog.py
+          sparse-checkout: |
+            scripts/sync_race_catalog.py
+            race-catalog.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
           path: sync-code
@@ -34,7 +36,7 @@ jobs:
           sparse-checkout-cone-mode: false
           path: catalog-data
       - name: Download official public catalogue
-        run: python3 sync-code/scripts/sync_race_catalog.py catalog-data/race-catalog.json
+        run: python3 sync-code/scripts/sync_race_catalog.py catalog-data/race-catalog.json sync-code/race-catalog.json
       - name: Publish catalogue only if changed
         working-directory: catalog-data
         run: |
@@ -42,5 +44,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync public upcoming race catalogue"
+          git commit -m "Sync public race catalogue and archive"
           git push origin HEAD:race-catalog-data
