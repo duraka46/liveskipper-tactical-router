@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-25T18:44:02.135899Z",
+  "checked_at": "2026-12-25T19:46:12.829777Z",
   "races": [
     {
       "course": {
@@ -148,6 +148,137 @@
     },
     {
       "course": {
+        "race_id": "friday-race-1-s1",
+        "name": "Friday Race #1 - S1",
+        "boat_id": 5,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-18T11:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": -34.0,
+          "lon": 17.80000000000001,
+          "radius_nm": 3.0,
+          "default_heading": 127.0
+        },
+        "gates": [
+          {
+            "id": "cap-agulhas",
+            "name": "Porte du Cap Agulhas",
+            "kind": "gate",
+            "a": {
+              "lat": -35.22,
+              "lon": 19.879999999999995
+            },
+            "b": {
+              "lat": -35.48,
+              "lon": 20.120000000000005
+            }
+          },
+          {
+            "id": "baie-algoa",
+            "name": "Porte de la Baie d'Algoa",
+            "kind": "gate",
+            "a": {
+              "lat": -34.45,
+              "lon": 25.75
+            },
+            "b": {
+              "lat": -34.75,
+              "lon": 25.84999999999999
+            }
+          },
+          {
+            "id": "cote-sauvage",
+            "name": "Porte de la Côte Sauvage",
+            "kind": "gate",
+            "a": {
+              "lat": -32.33,
+              "lon": 29.329999999999984
+            },
+            "b": {
+              "lat": -32.57,
+              "lon": 29.569999999999993
+            }
+          },
+          {
+            "id": "arrivee-durban",
+            "name": "Arrivée au large de Durban",
+            "kind": "finish",
+            "a": {
+              "lat": -30.0,
+              "lon": 31.379999999999995
+            },
+            "b": {
+              "lat": -30.2,
+              "lon": 31.620000000000005
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "la-route-des-baleines",
+        "name": "La Route des Baleines",
+        "boat_id": 17,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-25T17:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 20.25,
+          "lon": -157.15,
+          "radius_nm": 3.0,
+          "default_heading": 80.0
+        },
+        "gates": [
+          {
+            "id": "cabo-san-lucas",
+            "name": "Cabo San Lucas",
+            "kind": "gate",
+            "a": {
+              "lat": 22.45,
+              "lon": -109.9
+            },
+            "b": {
+              "lat": 22.1,
+              "lon": -109.9
+            }
+          },
+          {
+            "id": "galapagos",
+            "name": "Sud des Galápagos",
+            "kind": "gate",
+            "a": {
+              "lat": -1.85,
+              "lon": -90.45
+            },
+            "b": {
+              "lat": -1.65,
+              "lon": -90.15
+            }
+          },
+          {
+            "id": "detroit-de-gerlache",
+            "name": "Détroit de Gerlache",
+            "kind": "finish",
+            "a": {
+              "lat": -63.9,
+              "lon": -63.599999999999994
+            },
+            "b": {
+              "lat": -63.7,
+              "lon": -63.150000000000006
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
         "race_id": "la-route-des-rois-mages",
         "name": "La Route des Rois Mages",
         "boat_id": 2,
@@ -213,6 +344,124 @@
             "b": {
               "lat": 31.56,
               "lon": 32.42
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "la-route-du-pere-noel-etape-2",
+        "name": "La Route du Père Noël : Etape 2",
+        "boat_id": 4,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-21T09:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 66.35,
+          "lon": 10.650000000000006,
+          "radius_nm": 3.5,
+          "default_heading": 15
+        },
+        "gates": [
+          {
+            "id": "gate-rost",
+            "name": "Porte de Røst",
+            "kind": "gate",
+            "a": {
+              "lat": 67.42,
+              "lon": 10.900000000000006
+            },
+            "b": {
+              "lat": 67.42,
+              "lon": 11.849999999999994
+            }
+          },
+          {
+            "id": "gate-andenes",
+            "name": "Porte d'Andenes",
+            "kind": "gate",
+            "a": {
+              "lat": 69.42,
+              "lon": 15.5
+            },
+            "b": {
+              "lat": 69.42,
+              "lon": 16.19999999999999
+            }
+          },
+          {
+            "id": "finish-tromso",
+            "name": "Arrivée au large de Tromsø",
+            "kind": "finish",
+            "a": {
+              "lat": 69.85,
+              "lon": 18.30000000000001
+            },
+            "b": {
+              "lat": 70.05,
+              "lon": 18.30000000000001
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "la-route-du-pere-noel-etape-3",
+        "name": "La Route du Père Noël : Etape 3",
+        "boat_id": 4,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-23T09:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 70.3,
+          "lon": 17.80000000000001,
+          "radius_nm": 3.0,
+          "default_heading": 1.0
+        },
+        "gates": [
+          {
+            "id": "gate-1",
+            "name": "Porte de l'île aux Ours",
+            "kind": "gate",
+            "a": {
+              "lat": 74.45,
+              "lon": 17.5
+            },
+            "b": {
+              "lat": 74.45,
+              "lon": 18.6
+            }
+          },
+          {
+            "id": "gate-2",
+            "name": "Porte du Kongsfjorden",
+            "kind": "gate",
+            "a": {
+              "lat": 79.0,
+              "lon": 10.0
+            },
+            "b": {
+              "lat": 79.0,
+              "lon": 11.0
+            }
+          },
+          {
+            "id": "finish",
+            "name": "Arrivée 80° Nord",
+            "kind": "finish",
+            "a": {
+              "lat": 80.0,
+              "lon": 9.0
+            },
+            "b": {
+              "lat": 80.0,
+              "lon": 11.5
             }
           }
         ]
@@ -476,6 +725,78 @@
     },
     {
       "course": {
+        "race_id": "transat-bahia",
+        "name": "Route du Café — Cap Bahia",
+        "boat_id": 1,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-11-29T13:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 49.35,
+          "lon": -1.95,
+          "radius_nm": 2.5,
+          "default_heading": 255.0
+        },
+        "gates": [
+          {
+            "id": "canaries-ouest",
+            "name": "Porte Ouest-Canaries",
+            "kind": "gate",
+            "a": {
+              "lat": 28.2,
+              "lon": -18.6
+            },
+            "b": {
+              "lat": 28.2,
+              "lon": -21.0
+            }
+          },
+          {
+            "id": "cap-vert-ouest",
+            "name": "Porte Ouest Cap-Vert",
+            "kind": "gate",
+            "a": {
+              "lat": 16.5,
+              "lon": -25.8
+            },
+            "b": {
+              "lat": 16.5,
+              "lon": -28.0
+            }
+          },
+          {
+            "id": "equateur",
+            "name": "Passage de l'Équateur",
+            "kind": "gate",
+            "a": {
+              "lat": 0.0,
+              "lon": -27.5
+            },
+            "b": {
+              "lat": 0.0,
+              "lon": -31.5
+            }
+          },
+          {
+            "id": "finish-bahia",
+            "name": "Arrivée Salvador de Bahia",
+            "kind": "finish",
+            "a": {
+              "lat": -12.9,
+              "lon": -38.1
+            },
+            "b": {
+              "lat": -13.45,
+              "lon": -38.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
         "race_id": "traversee-mer-de-tasman",
         "name": "Friday Race #3 - S1",
         "boat_id": 2,
@@ -528,6 +849,52 @@
             "b": {
               "lat": -45.96,
               "lon": 171.22
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "world-tour-leg-1-lorient-mindelo",
+        "name": "LiveSkipper World Tour — Leg 1 : Lorient → Mindelo",
+        "boat_id": 10,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-18T18:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 47.48,
+          "lon": -3.72,
+          "radius_nm": 3.0,
+          "default_heading": 225.0
+        },
+        "gates": [
+          {
+            "id": "cap-finisterre",
+            "name": "Cap Finisterre",
+            "kind": "gate",
+            "a": {
+              "lat": 43.35,
+              "lon": -10.5
+            },
+            "b": {
+              "lat": 42.9,
+              "lon": -9.6
+            }
+          },
+          {
+            "id": "finish-mindelo",
+            "name": "Arrivée Mindelo (Cap-Vert)",
+            "kind": "finish",
+            "a": {
+              "lat": 17.2,
+              "lon": -24.75
+            },
+            "b": {
+              "lat": 16.95,
+              "lon": -24.5
             }
           }
         ]
