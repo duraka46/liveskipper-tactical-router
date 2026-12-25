@@ -1,0 +1,7 @@
+# 7.17.90 — Xmas Whale independent polar-peak corridors
+- Scope: only Xmas Whale with the exact reference engine. All other classes keep 7.17.88 routing workers and unchanged physics, search and settings.
+- Existing finalization is retained. The isolated challenger evaluates two independent, geographically diverse wavefronts using the narrow polar peaks and neighboring integer angles. Full integration, land mask and ordered gate tests are unchanged.
+- Complete alternatives must have strictly earlier ETA. Partial alternatives must improve verified progress to the next mark, rather than compare arbitrary last timestamps. Only verified command schedules can replace the existing result.
+- Works when the forecast ends before the destination. The result remains partial; no invented finish ETA.
+- Tests: archived real GFS replay with a previously missed >7-hour first-gate improvement; independent module and production finalization yielded identical 4664 serialized samples; candidate failing replay was rejected. Three worker variants passed synthetic full-route test. Additional tests: all 16 non-whale classes return by identity, cancellation, missing wind, land blocked and command mode/retention. Local graphical smoke test unavailable because the Chromium binary is missing; worker-entry and version/selection checks run in Node.
+- The additional deterministic search took roughly 39–42 seconds on the replay executor, separate from the existing solver. No clock-dependent cutoffs.
