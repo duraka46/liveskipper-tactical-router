@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-25T12:49:06.963712Z",
+  "checked_at": "2026-12-25T18:44:02.135899Z",
   "races": [
     {
       "course": {
@@ -141,65 +141,6 @@
             "b": {
               "lat": 49.88,
               "lon": -1.52
-            }
-          }
-        ]
-      }
-    },
-    {
-      "course": {
-        "race_id": "la-route-des-baleines",
-        "name": "La Route des Baleines",
-        "boat_id": 17,
-        "status": "open",
-        "visibility": "official",
-        "start_time": "2026-12-25T17:00:00Z",
-        "is_challenge": false,
-        "simulation_speed": 1.0,
-        "start": {
-          "lat": 20.25,
-          "lon": -157.15,
-          "radius_nm": 3.0,
-          "default_heading": 80.0
-        },
-        "gates": [
-          {
-            "id": "cabo-san-lucas",
-            "name": "Cabo San Lucas",
-            "kind": "gate",
-            "a": {
-              "lat": 22.45,
-              "lon": -109.9
-            },
-            "b": {
-              "lat": 22.1,
-              "lon": -109.9
-            }
-          },
-          {
-            "id": "galapagos",
-            "name": "Sud des Galápagos",
-            "kind": "gate",
-            "a": {
-              "lat": -1.85,
-              "lon": -90.45
-            },
-            "b": {
-              "lat": -1.65,
-              "lon": -90.15
-            }
-          },
-          {
-            "id": "detroit-de-gerlache",
-            "name": "Détroit de Gerlache",
-            "kind": "finish",
-            "a": {
-              "lat": -63.9,
-              "lon": -63.599999999999994
-            },
-            "b": {
-              "lat": -63.7,
-              "lon": -63.150000000000006
             }
           }
         ]
