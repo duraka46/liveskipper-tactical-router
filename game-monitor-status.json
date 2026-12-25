@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checked_at": "2026-12-25T16:56:26Z",
-  "last_good_at": "2026-12-25T16:56:26Z",
+  "checked_at": "2026-12-25T17:50:31Z",
+  "last_good_at": "2026-12-25T17:50:31Z",
   "snapshot": {
-    "html_sha256": "1842314007a9c8bf04252728f0ecfd824bd6b4e76abab945b2fd7e33895ebe79",
+    "html_sha256": "55ea7523310d33dd2f2df4cef00e0b13fa29b062b4c2e0eb430c60000d22dc5d",
     "assets": {
       "/assets/boats-CzIlzTyi.js": {
         "sha256": "00166bab6501130c32290ebdc83447fd99419ee8fb83e1e5a9831a93c55c8ac9",
@@ -15,9 +15,9 @@
         "bytes": 283053,
         "kind": "css"
       },
-      "/assets/main-DXKSDyzU.js": {
-        "sha256": "c3fd6a09f50c416ccb7f049b9b32942cc427b48d76971426fd666e5a6e54bfbd",
-        "bytes": 2491345,
+      "/assets/main-D78_E24Y.js": {
+        "sha256": "71d05a641122877f40d24f3d040a99bd2f03f5ad80b3683faf14ce36037619d1",
+        "bytes": 2491662,
         "kind": "js"
       },
       "/assets/oceanShaderLayer-De0qAiVf.js": {
@@ -38,6 +38,18 @@
     }
   },
   "events": [
+    {
+      "id": "f45fcd7ad236a47c2cc146c01c4813f44d02f7215c5246811beea779c3a0b2d7",
+      "at": "2026-12-25T17:50:31Z",
+      "added": [
+        "/assets/main-D78_E24Y.js"
+      ],
+      "removed": [
+        "/assets/main-DXKSDyzU.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "9d1dd4a44c1ff83d7e01350cbcfc1e106507dfe9b3581b159c5da4fb7df78104",
       "at": "2026-12-24T15:01:59Z",
@@ -185,24 +197,6 @@
       ],
       "modified": [],
       "html_changed": true
-    },
-    {
-      "id": "e63054916b7f9e231385c19de83a04ec6f421507015039c3f6b3713cbffc350f",
-      "at": "2026-12-23T10:59:42Z",
-      "added": [
-        "/assets/boats-CO3u1LYk.js",
-        "/assets/main-D7AzfM4G.css",
-        "/assets/main-H7EQEjgr.js",
-        "/assets/outlinePass-BPn55Wej.js"
-      ],
-      "removed": [
-        "/assets/boats-5pQ9L8L1.js",
-        "/assets/main-CKYQ8mU5.js",
-        "/assets/main-UwsuTEDE.css",
-        "/assets/outlinePass-2FUMuiR0.js"
-      ],
-      "modified": [],
-      "html_changed": true
     }
   ],
   "assets_status": "ok",
@@ -213,7 +207,7 @@
     },
     "public_race": {
       "status": "ok",
-      "detail": "la-route-du-pere-noel-etape-3 · state / roster / LSF2 / LSD2"
+      "detail": "la-route-des-baleines · state / roster / LSF2 / LSD2"
     }
   },
   "polar_sample": {
