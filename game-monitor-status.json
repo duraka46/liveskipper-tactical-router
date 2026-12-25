@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checked_at": "2026-12-25T17:50:31Z",
-  "last_good_at": "2026-12-25T17:50:31Z",
+  "checked_at": "2026-12-25T19:00:27Z",
+  "last_good_at": "2026-12-25T19:00:27Z",
   "snapshot": {
-    "html_sha256": "55ea7523310d33dd2f2df4cef00e0b13fa29b062b4c2e0eb430c60000d22dc5d",
+    "html_sha256": "0afe02efdbad13b3cefa3b0ba01aa621f72d6bf988ac08c20a873e5dae19ecff",
     "assets": {
       "/assets/boats-CzIlzTyi.js": {
         "sha256": "00166bab6501130c32290ebdc83447fd99419ee8fb83e1e5a9831a93c55c8ac9",
@@ -15,9 +15,9 @@
         "bytes": 283053,
         "kind": "css"
       },
-      "/assets/main-D78_E24Y.js": {
-        "sha256": "71d05a641122877f40d24f3d040a99bd2f03f5ad80b3683faf14ce36037619d1",
-        "bytes": 2491662,
+      "/assets/main-BmdWpVqT.js": {
+        "sha256": "aaa49202a84470eab94badac1083adf16290c93a483096d87a6c8fdbc769e0de",
+        "bytes": 2492598,
         "kind": "js"
       },
       "/assets/oceanShaderLayer-De0qAiVf.js": {
@@ -38,6 +38,18 @@
     }
   },
   "events": [
+    {
+      "id": "470d40e557bb9740664dddc4cd7d8260f8ba0adb7c6ab3205204f0c56ab95101",
+      "at": "2026-12-25T19:00:27Z",
+      "added": [
+        "/assets/main-BmdWpVqT.js"
+      ],
+      "removed": [
+        "/assets/main-D78_E24Y.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "f45fcd7ad236a47c2cc146c01c4813f44d02f7215c5246811beea779c3a0b2d7",
       "at": "2026-12-25T17:50:31Z",
@@ -176,24 +188,6 @@
         "/assets/main-BCAGIDmi.css",
         "/assets/main-DoDkTr8H.js",
         "/assets/outlinePass-1JS7ZXnT.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "f2038910f8e58537c6978dd85249f31b1d6db24f58bf9e2e6c58bf9e4b60944c",
-      "at": "2026-12-23T11:56:39Z",
-      "added": [
-        "/assets/boats-BVIDrE4b.js",
-        "/assets/main-BCAGIDmi.css",
-        "/assets/main-DoDkTr8H.js",
-        "/assets/outlinePass-1JS7ZXnT.js"
-      ],
-      "removed": [
-        "/assets/boats-CO3u1LYk.js",
-        "/assets/main-D7AzfM4G.css",
-        "/assets/main-H7EQEjgr.js",
-        "/assets/outlinePass-BPn55Wej.js"
       ],
       "modified": [],
       "html_changed": true
