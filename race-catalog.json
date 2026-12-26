@@ -998,6 +998,65 @@
           }
         ]
       }
+    },
+    {
+      "course": {
+        "race_id": "defi-marseille-carthage",
+        "name": "Défi : Marseille-Carthage",
+        "boat_id": 2,
+        "is_challenge": true,
+        "simulation_speed": 1,
+        "status": "open",
+        "visibility": "official",
+        "end_time": "2027-03-31T21:59:59Z",
+        "start": {
+          "lat": 42.8,
+          "lon": 5.25,
+          "radius_nm": 3,
+          "default_heading": 146
+        },
+        "gates": [
+          {
+            "id": "gate-1-sardaigne",
+            "name": "Large de la Sardaigne",
+            "kind": "gate",
+            "a": {
+              "lat": 40.2,
+              "lon": 7.3300000000000125
+            },
+            "b": {
+              "lat": 40.4,
+              "lon": 7.6699999999999875
+            }
+          },
+          {
+            "id": "gate-2-canal-sardaigne",
+            "name": "Canal de Sardaigne",
+            "kind": "gate",
+            "a": {
+              "lat": 38.35,
+              "lon": 9.180000000000009
+            },
+            "b": {
+              "lat": 38.55,
+              "lon": 9.52000000000001
+            }
+          },
+          {
+            "id": "finish-carthage",
+            "name": "Arrivée au large de Carthage",
+            "kind": "finish",
+            "a": {
+              "lat": 37.42,
+              "lon": 10.580000000000013
+            },
+            "b": {
+              "lat": 37.58,
+              "lon": 10.819999999999991
+            }
+          }
+        ]
+      }
     }
   ]
 }
