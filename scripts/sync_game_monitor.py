@@ -83,21 +83,43 @@ def diff(old,new):
 
 def num(x): return type(x) is int and x>=0
 
+def gfs_manifest_path(latest):
+    """Only the two publicly confirmed, run-relative manifest layouts."""
+    run=latest.get('run_id')
+    require(isinstance(run,str) and re.fullmatch(r'\d{10}',run),'GFS latest.json: run_id')
+    path=latest.get('manifest_url')
+    require(path in (f'runs/{run}/manifest.json',f'runs/{run}/manifest_384.json'),'GFS latest.json: manifest_url')
+    if path.endswith('/manifest_384.json'):
+        require(type(latest.get('forecast_max_hour')) is int and latest['forecast_max_hour']==384 and isinstance(latest.get('forecast_hours'),list),'GFS latest.json: 384h metadata')
+    return path
+
 def check_gfs(latest,m):
-    run=latest.get('run_id'); require(isinstance(run,str) and re.fullmatch(r'\d{10}',run) and latest.get('manifest_url')==f'runs/{run}/manifest.json','GFS latest.json')
+    path=gfs_manifest_path(latest); run=latest['run_id']
     require(m.get('run_id')==run and latest.get('schema_version')==m.get('schema_version')==1,'GFS schema/run')
     require(m.get('grid')=={'width':720,'height':361,'lat0':90,'lon0':-180,'dlat':-.5,'dlon':.5,'wrap_longitude':True},'GFS grid')
     enc=m.get('encoding',{}); exp={'format':'uint8_interleaved_uv','compression':'gzip','unit':'m/s','scale':.3,'offset':128,'raw_byte_length':519840}
     require(all(enc.get(k)==v for k,v in exp.items()),'GFS encoding')
+    extended=path.endswith('/manifest_384.json')
+    if extended:
+        for key in ('init_time','published_at'):
+            require(isinstance(latest.get(key),str) and latest[key]==m.get(key),'GFS latest/manifest '+key)
     steps=m.get('steps'); require(isinstance(steps,list) and len(steps)>=2 and len(steps)==latest.get('steps_count'),'GFS steps')
-    init=dt.datetime.fromisoformat(m['init_time'].replace('Z','+00:00')); prev=-1
+    init=dt.datetime.fromisoformat(m['init_time'].replace('Z','+00:00')); prev=-1; hours=[]
     for s in steps:
-        hour=s.get('hour'); require(num(hour) and hour>prev and dt.datetime.fromisoformat(s['valid_time'].replace('Z','+00:00'))==init+dt.timedelta(hours=hour) and s.get('path')==f'runs/{run}/f{hour:03d}.bin','GFS step format'); prev=hour
-    return 'GFS grid / UV encoding / time sequence'
+        hour=s.get('hour'); require(num(hour) and hour>prev and dt.datetime.fromisoformat(s['valid_time'].replace('Z','+00:00'))==init+dt.timedelta(hours=hour) and s.get('path')==f'runs/{run}/f{hour:03d}.bin','GFS step format'); prev=hour; hours.append(hour)
+    if extended:
+        require(isinstance(latest['forecast_hours'],list) and all(num(h) for h in latest['forecast_hours']) and latest['forecast_hours']==hours,'GFS forecast_hours')
+    if extended:
+        require(num(latest['forecast_max_hour']) and latest['forecast_max_hour']==hours[-1],'GFS forecast_max_hour')
+    if extended:
+        require(hours[0]==0 and hours[-1]==384,'GFS 384h range')
+    if extended:
+        require(all(num(s.get('compressed_bytes')) and s['compressed_bytes']>0 for s in steps) and num(latest.get('total_compressed_bytes')) and latest['total_compressed_bytes']==sum(s['compressed_bytes'] for s in steps),'GFS compressed sizes')
+    return f'GFS grid / UV encoding / time sequence · {hours[-1]} h · {len(hours)} koraka'
 
 def forecast():
-    latest=get_json(DATA+'forecast/latest.json'); run=latest.get('run_id'); require(isinstance(run,str) and re.fullmatch(r'\d{10}',run) and latest.get('manifest_url')==f'runs/{run}/manifest.json','GFS latest.json')
-    return check_gfs(latest,get_json(DATA+'forecast/'+latest['manifest_url']))
+    latest=get_json(DATA+'forecast/latest.json'); path=gfs_manifest_path(latest)
+    return check_gfs(latest,get_json(DATA+'forecast/'+path))
 
 def validate_state(s,race):
     require(s.get('race_id')==race and all(num(s.get(k)) for k in ('tick','fleet_tick','boat_count','delta_seq','roster_seq')) and s['fleet_tick']<=s['tick'] and s.get('fleet_url')==f"fleet_{s['fleet_tick']}.bin" and isinstance(s.get('recent_deltas'),list),'state.json format')
