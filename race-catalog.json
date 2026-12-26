@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-26T06:50:54.076010Z",
+  "checked_at": "2026-12-26T12:44:01.329378Z",
   "races": [
     {
       "course": {
@@ -849,6 +849,39 @@
             "b": {
               "lat": -45.96,
               "lon": 171.22
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "trophee-bangkok-jakarta",
+        "name": "Trophée Bangkok - Jakarta",
+        "boat_id": 7,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-27T13:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 12.15,
+          "lon": 101.10000000000002,
+          "radius_nm": 3.0,
+          "default_heading": 150.0
+        },
+        "gates": [
+          {
+            "id": "arrivee-jakarta",
+            "name": "Large de Jakarta",
+            "kind": "finish",
+            "a": {
+              "lat": -5.39,
+              "lon": 107.14
+            },
+            "b": {
+              "lat": -5.51,
+              "lon": 107.36
             }
           }
         ]
