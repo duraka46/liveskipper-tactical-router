@@ -1,32 +1,32 @@
 {
   "version": 1,
-  "checked_at": "2026-12-27T22:50:48Z",
-  "last_good_at": "2026-12-27T22:50:48Z",
+  "checked_at": "2026-12-27T23:47:15Z",
+  "last_good_at": "2026-12-27T23:47:15Z",
   "snapshot": {
-    "html_sha256": "918929cfe830b8d8a3fcd2aa6fa85eafb376b78b1a7097fdd0bd3709f5907ba3",
+    "html_sha256": "6021189f105d1d84f992b3a5af77758d36fc7ecbbc430f9f2b0684037b3911ca",
     "assets": {
-      "/assets/boats-CSElGri1.js": {
-        "sha256": "30a7092b65692873427bc4a9df18a9ef56c525fd912a16e0b2a1a470559bf4d6",
-        "bytes": 786571,
+      "/assets/boats-Bhi_tUqO.js": {
+        "sha256": "a78c7be207c7c0f7482dd93e2edb2c041ed5be01ae257a3e883149faa42d8a3a",
+        "bytes": 786823,
         "kind": "js"
       },
-      "/assets/main-BIG96EXu.js": {
-        "sha256": "9ecc8e66665592076274a8cefc0489f749509cebed1daff55e9cd1296b3925e3",
-        "bytes": 2547598,
-        "kind": "js"
-      },
-      "/assets/main-Bx1crDLD.css": {
-        "sha256": "8215ce3504a652a110be12536ac4d9b1fb646d262da4fb5a957cf0bc19afbdb9",
-        "bytes": 319314,
+      "/assets/main-BBrPBb4A.css": {
+        "sha256": "8e9014312df6bea5c0e614ad7d0ce7e0eb6693d65c53bb411be203bfd75282ce",
+        "bytes": 320833,
         "kind": "css"
+      },
+      "/assets/main-D8-qIyzu.js": {
+        "sha256": "3066172c326c2ff7f065fffc4837d0da2d6b79ab949b725c5d8bb0951c1874fa",
+        "bytes": 2551016,
+        "kind": "js"
       },
       "/assets/oceanShaderLayer-yGKc_G7k.js": {
         "sha256": "c18b59c82cd60184490e464185a4248b37b81113a8a06ff3852301dbe94a1d0f",
         "bytes": 27161,
         "kind": "js"
       },
-      "/assets/outlinePass-Dgkd5tJe.js": {
-        "sha256": "4e0a8267a5810bef34a26221a0d0c64e4decf8414847b143a2f7ce5b92d340f4",
+      "/assets/outlinePass-BpQHSj0I.js": {
+        "sha256": "f04eaa4e70e857a67cd1a7e907f4265937eae9b920d017d287c17bb04c82997c",
         "bytes": 68141,
         "kind": "js"
       },
@@ -38,6 +38,24 @@
     }
   },
   "events": [
+    {
+      "id": "ff7bb733c7a3e6822e575544a9811c01897ce646030fea26c83fff4dc48d31cd",
+      "at": "2026-12-27T23:47:15Z",
+      "added": [
+        "/assets/boats-Bhi_tUqO.js",
+        "/assets/main-BBrPBb4A.css",
+        "/assets/main-D8-qIyzu.js",
+        "/assets/outlinePass-BpQHSj0I.js"
+      ],
+      "removed": [
+        "/assets/boats-CSElGri1.js",
+        "/assets/main-BIG96EXu.js",
+        "/assets/main-Bx1crDLD.css",
+        "/assets/outlinePass-Dgkd5tJe.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "f4844ffb4822aa48f2c5223d317bf45b0e437cfa9029c796be50f52f2e8cc5fb",
       "at": "2026-12-27T22:50:48Z",
@@ -192,26 +210,6 @@
         "/assets/main-B4lwMVsL.js",
         "/assets/main-C6AuMl_D.css",
         "/assets/oceanShaderLayer-hCYvBW1l.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "23d60ed531d7850d9d65b7585e158544099210e3d80995587cd13e5bb1b6cb55",
-      "at": "2026-12-26T23:46:17Z",
-      "added": [
-        "/assets/boats-BZsHYeXG.js",
-        "/assets/main-B4lwMVsL.js",
-        "/assets/main-C6AuMl_D.css",
-        "/assets/oceanShaderLayer-hCYvBW1l.js",
-        "/assets/outlinePass-w80HaMag.js"
-      ],
-      "removed": [
-        "/assets/boats-goiO4avO.js",
-        "/assets/main-9yM_qBiP.js",
-        "/assets/main-DG8U0pKe.css",
-        "/assets/oceanShaderLayer-De0qAiVf.js",
-        "/assets/outlinePass-BG_66FTY.js"
       ],
       "modified": [],
       "html_changed": true
