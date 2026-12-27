@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-26T18:38:50.885371Z",
+  "checked_at": "2026-12-27T00:53:23.900163Z",
   "races": [
     {
       "course": {
@@ -410,65 +410,6 @@
     },
     {
       "course": {
-        "race_id": "la-route-du-pere-noel-etape-3",
-        "name": "La Route du Père Noël : Etape 3",
-        "boat_id": 4,
-        "status": "open",
-        "visibility": "official",
-        "start_time": "2026-12-23T09:00:00Z",
-        "is_challenge": false,
-        "simulation_speed": 1.0,
-        "start": {
-          "lat": 70.3,
-          "lon": 17.80000000000001,
-          "radius_nm": 3.0,
-          "default_heading": 1.0
-        },
-        "gates": [
-          {
-            "id": "gate-1",
-            "name": "Porte de l'île aux Ours",
-            "kind": "gate",
-            "a": {
-              "lat": 74.45,
-              "lon": 17.5
-            },
-            "b": {
-              "lat": 74.45,
-              "lon": 18.6
-            }
-          },
-          {
-            "id": "gate-2",
-            "name": "Porte du Kongsfjorden",
-            "kind": "gate",
-            "a": {
-              "lat": 79.0,
-              "lon": 10.0
-            },
-            "b": {
-              "lat": 79.0,
-              "lon": 11.0
-            }
-          },
-          {
-            "id": "finish",
-            "name": "Arrivée 80° Nord",
-            "kind": "finish",
-            "a": {
-              "lat": 80.0,
-              "lon": 9.0
-            },
-            "b": {
-              "lat": 80.0,
-              "lon": 11.5
-            }
-          }
-        ]
-      }
-    },
-    {
-      "course": {
         "race_id": "le-grand-choix",
         "name": "Le Grand Choix : Norvège → Irlande",
         "boat_id": 7,
@@ -718,78 +659,6 @@
             "b": {
               "lat": 17.22,
               "lon": -62.26
-            }
-          }
-        ]
-      }
-    },
-    {
-      "course": {
-        "race_id": "transat-bahia",
-        "name": "Route du Café — Cap Bahia",
-        "boat_id": 1,
-        "status": "open",
-        "visibility": "official",
-        "start_time": "2026-11-29T13:00:00Z",
-        "is_challenge": false,
-        "simulation_speed": 1.0,
-        "start": {
-          "lat": 49.35,
-          "lon": -1.95,
-          "radius_nm": 2.5,
-          "default_heading": 255.0
-        },
-        "gates": [
-          {
-            "id": "canaries-ouest",
-            "name": "Porte Ouest-Canaries",
-            "kind": "gate",
-            "a": {
-              "lat": 28.2,
-              "lon": -18.6
-            },
-            "b": {
-              "lat": 28.2,
-              "lon": -21.0
-            }
-          },
-          {
-            "id": "cap-vert-ouest",
-            "name": "Porte Ouest Cap-Vert",
-            "kind": "gate",
-            "a": {
-              "lat": 16.5,
-              "lon": -25.8
-            },
-            "b": {
-              "lat": 16.5,
-              "lon": -28.0
-            }
-          },
-          {
-            "id": "equateur",
-            "name": "Passage de l'Équateur",
-            "kind": "gate",
-            "a": {
-              "lat": 0.0,
-              "lon": -27.5
-            },
-            "b": {
-              "lat": 0.0,
-              "lon": -31.5
-            }
-          },
-          {
-            "id": "finish-bahia",
-            "name": "Arrivée Salvador de Bahia",
-            "kind": "finish",
-            "a": {
-              "lat": -12.9,
-              "lon": -38.1
-            },
-            "b": {
-              "lat": -13.45,
-              "lon": -38.1
             }
           }
         ]
