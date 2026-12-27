@@ -1,32 +1,32 @@
 {
   "version": 1,
-  "checked_at": "2026-12-27T11:52:13Z",
-  "last_good_at": "2026-12-27T11:52:13Z",
+  "checked_at": "2026-12-27T13:08:06Z",
+  "last_good_at": "2026-12-27T13:08:06Z",
   "snapshot": {
-    "html_sha256": "5316ae15a14f4625720f4eae06bd8b2c0cb8e175313881bbd05d71380f143ff0",
+    "html_sha256": "12b4111c7972dbc7698f232923156bd802692f712ea919b79ea6195e4d6bab31",
     "assets": {
-      "/assets/boats-DeCmUcgm.js": {
-        "sha256": "559a0b582093b3a1263630f036d737320ad7bc7d77390bac8a5f711997cab54f",
-        "bytes": 782970,
+      "/assets/boats-ditml8VE.js": {
+        "sha256": "7305fe12b450a7258739427b1d2d78d30f24b5dec3ea3c8557099d854f6b03bd",
+        "bytes": 783766,
         "kind": "js"
       },
-      "/assets/main-C_t1XKsq.css": {
-        "sha256": "ea1e35a77fbf205e4b242484373d8be69e01f0028394492314cbecdef09c7721",
-        "bytes": 314019,
+      "/assets/main-C6W8MfSo.js": {
+        "sha256": "1b8c6ad1d2ee29016a544a86cfcc605df0ecfdcf9f80cb3cff5d81e443104b5b",
+        "bytes": 2541238,
+        "kind": "js"
+      },
+      "/assets/main-D6sEbXig.css": {
+        "sha256": "ea207926be80963b07055176fa7f88d9d6403223ea4c3fede29f14eff8901572",
+        "bytes": 318286,
         "kind": "css"
-      },
-      "/assets/main-DChuaGYS.js": {
-        "sha256": "47a96102443c9eed37341d36def3e96d52f837ac56cf870ae5e0bc6c859ba1f2",
-        "bytes": 2537943,
-        "kind": "js"
       },
       "/assets/oceanShaderLayer-yGKc_G7k.js": {
         "sha256": "c18b59c82cd60184490e464185a4248b37b81113a8a06ff3852301dbe94a1d0f",
         "bytes": 27161,
         "kind": "js"
       },
-      "/assets/outlinePass-B7i1PeBA.js": {
-        "sha256": "8280dc67ada466bb7548305521cbc81af42db733589af105b597699cbbc5e39a",
+      "/assets/outlinePass-BO_PZofc.js": {
+        "sha256": "bd3fa6521ff322f345ff887b821c055940fe41d98339f5a1f65fa264737e0577",
         "bytes": 67791,
         "kind": "js"
       },
@@ -38,6 +38,24 @@
     }
   },
   "events": [
+    {
+      "id": "2b618df691a2c9a8685dcd75c9d9728c18df02f7f2ad785a8fa1560c0a5c8539",
+      "at": "2026-12-27T13:08:06Z",
+      "added": [
+        "/assets/boats-ditml8VE.js",
+        "/assets/main-C6W8MfSo.js",
+        "/assets/main-D6sEbXig.css",
+        "/assets/outlinePass-BO_PZofc.js"
+      ],
+      "removed": [
+        "/assets/boats-DeCmUcgm.js",
+        "/assets/main-C_t1XKsq.css",
+        "/assets/main-DChuaGYS.js",
+        "/assets/outlinePass-B7i1PeBA.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "3f9c062ddd956ede0aef53477627583de809a668058b11f3d2d6c63529807357",
       "at": "2026-12-27T11:52:13Z",
@@ -187,18 +205,6 @@
       ],
       "modified": [],
       "html_changed": true
-    },
-    {
-      "id": "f45fcd7ad236a47c2cc146c01c4813f44d02f7215c5246811beea779c3a0b2d7",
-      "at": "2026-12-25T17:50:31Z",
-      "added": [
-        "/assets/main-D78_E24Y.js"
-      ],
-      "removed": [
-        "/assets/main-DXKSDyzU.js"
-      ],
-      "modified": [],
-      "html_changed": true
     }
   ],
   "assets_status": "ok",
@@ -209,7 +215,7 @@
     },
     "public_race": {
       "status": "ok",
-      "detail": "la-route-des-baleines · state / roster / LSF2 / LSD2"
+      "detail": "trophee-bangkok-jakarta · state / roster / LSF2 / LSD2"
     }
   },
   "polar_sample": {
