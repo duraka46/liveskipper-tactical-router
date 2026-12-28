@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "checked_at": "2026-12-27T23:47:15Z",
-  "last_good_at": "2026-12-27T23:47:15Z",
+  "checked_at": "2026-12-28T01:29:28Z",
+  "last_good_at": "2026-12-28T01:29:28Z",
   "snapshot": {
-    "html_sha256": "6021189f105d1d84f992b3a5af77758d36fc7ecbbc430f9f2b0684037b3911ca",
+    "html_sha256": "8cd17bb675ae8a0a32d82e8bf0538e78398c0b1a4e5944776cf03552b9abe1f0",
     "assets": {
       "/assets/boats-Bhi_tUqO.js": {
         "sha256": "a78c7be207c7c0f7482dd93e2edb2c041ed5be01ae257a3e883149faa42d8a3a",
@@ -15,14 +15,14 @@
         "bytes": 320833,
         "kind": "css"
       },
-      "/assets/main-D8-qIyzu.js": {
-        "sha256": "3066172c326c2ff7f065fffc4837d0da2d6b79ab949b725c5d8bb0951c1874fa",
+      "/assets/main-CY1xTx7Q.js": {
+        "sha256": "e5c6ae1f989862a86b3c1008c618c58f9f5148baf36fc80d734a238fbab57e18",
         "bytes": 2551016,
         "kind": "js"
       },
-      "/assets/oceanShaderLayer-yGKc_G7k.js": {
-        "sha256": "c18b59c82cd60184490e464185a4248b37b81113a8a06ff3852301dbe94a1d0f",
-        "bytes": 27161,
+      "/assets/oceanShaderLayer-zTncy-5Y.js": {
+        "sha256": "d6fb973cda367ffe83ca5cdbf1deaa3a839b0d65dbeb2f0241b1d748dae20c2f",
+        "bytes": 49239,
         "kind": "js"
       },
       "/assets/outlinePass-BpQHSj0I.js": {
@@ -38,6 +38,20 @@
     }
   },
   "events": [
+    {
+      "id": "1bbcc0abaf7f0800c1ec909f6ee882020ad086f6644f7a92c72af3c12506b02e",
+      "at": "2026-12-28T01:29:28Z",
+      "added": [
+        "/assets/main-CY1xTx7Q.js",
+        "/assets/oceanShaderLayer-zTncy-5Y.js"
+      ],
+      "removed": [
+        "/assets/main-D8-qIyzu.js",
+        "/assets/oceanShaderLayer-yGKc_G7k.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "ff7bb733c7a3e6822e575544a9811c01897ce646030fea26c83fff4dc48d31cd",
       "at": "2026-12-27T23:47:15Z",
@@ -194,22 +208,6 @@
         "/assets/main-Bw6gzFkY.js",
         "/assets/main-CLeK-zBe.css",
         "/assets/outlinePass-w80HaMag.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "38d7413a39ba19601d9dbf05973a72e606259ee73735d0a13adf595cca3c7112",
-      "at": "2026-12-27T01:21:27Z",
-      "added": [
-        "/assets/main-Bw6gzFkY.js",
-        "/assets/main-CLeK-zBe.css",
-        "/assets/oceanShaderLayer-yGKc_G7k.js"
-      ],
-      "removed": [
-        "/assets/main-B4lwMVsL.js",
-        "/assets/main-C6AuMl_D.css",
-        "/assets/oceanShaderLayer-hCYvBW1l.js"
       ],
       "modified": [],
       "html_changed": true
