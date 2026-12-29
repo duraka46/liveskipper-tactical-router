@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-28T18:46:57.469760Z",
+  "checked_at": "2026-12-29T01:41:39.707783Z",
   "races": [
     {
       "course": {
@@ -141,78 +141,6 @@
             "b": {
               "lat": 49.88,
               "lon": -1.52
-            }
-          }
-        ]
-      }
-    },
-    {
-      "course": {
-        "race_id": "friday-race-1-s1",
-        "name": "Friday Race #1 - S1",
-        "boat_id": 5,
-        "status": "open",
-        "visibility": "official",
-        "start_time": "2026-12-18T11:00:00Z",
-        "is_challenge": false,
-        "simulation_speed": 1.0,
-        "start": {
-          "lat": -34.0,
-          "lon": 17.80000000000001,
-          "radius_nm": 3.0,
-          "default_heading": 127.0
-        },
-        "gates": [
-          {
-            "id": "cap-agulhas",
-            "name": "Porte du Cap Agulhas",
-            "kind": "gate",
-            "a": {
-              "lat": -35.22,
-              "lon": 19.879999999999995
-            },
-            "b": {
-              "lat": -35.48,
-              "lon": 20.120000000000005
-            }
-          },
-          {
-            "id": "baie-algoa",
-            "name": "Porte de la Baie d'Algoa",
-            "kind": "gate",
-            "a": {
-              "lat": -34.45,
-              "lon": 25.75
-            },
-            "b": {
-              "lat": -34.75,
-              "lon": 25.84999999999999
-            }
-          },
-          {
-            "id": "cote-sauvage",
-            "name": "Porte de la Côte Sauvage",
-            "kind": "gate",
-            "a": {
-              "lat": -32.33,
-              "lon": 29.329999999999984
-            },
-            "b": {
-              "lat": -32.57,
-              "lon": 29.569999999999993
-            }
-          },
-          {
-            "id": "arrivee-durban",
-            "name": "Arrivée au large de Durban",
-            "kind": "finish",
-            "a": {
-              "lat": -30.0,
-              "lon": 31.379999999999995
-            },
-            "b": {
-              "lat": -30.2,
-              "lon": 31.620000000000005
             }
           }
         ]
@@ -403,6 +331,65 @@
             "b": {
               "lat": 70.05,
               "lon": 18.30000000000001
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "la-route-du-pere-noel-etape-3",
+        "name": "La Route du Père Noël : Etape 3",
+        "boat_id": 4,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2026-12-23T09:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1,
+        "start": {
+          "lat": 70.3,
+          "lon": 17.80000000000001,
+          "radius_nm": 3,
+          "default_heading": 1
+        },
+        "gates": [
+          {
+            "id": "gate-1",
+            "name": "Porte de l'île aux Ours",
+            "kind": "gate",
+            "a": {
+              "lat": 74.45,
+              "lon": 17.5
+            },
+            "b": {
+              "lat": 74.45,
+              "lon": 18.6
+            }
+          },
+          {
+            "id": "gate-2",
+            "name": "Porte du Kongsfjorden",
+            "kind": "gate",
+            "a": {
+              "lat": 79,
+              "lon": 10
+            },
+            "b": {
+              "lat": 79,
+              "lon": 11
+            }
+          },
+          {
+            "id": "finish",
+            "name": "Arrivée 80° Nord",
+            "kind": "finish",
+            "a": {
+              "lat": 80,
+              "lon": 9
+            },
+            "b": {
+              "lat": 80,
+              "lon": 11.5
             }
           }
         ]
