@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "checked_at": "2026-12-30T21:55:56Z",
-  "last_good_at": "2026-12-30T21:55:56Z",
+  "checked_at": "2026-12-30T22:54:00Z",
+  "last_good_at": "2026-12-30T22:54:00Z",
   "snapshot": {
-    "html_sha256": "d0c16e0f74ae14245647a75d40cdce4a80a1587825eb1ba15973115c5807404f",
+    "html_sha256": "bd501478bdd266ab5ee305a3aff9b057e2b1a5c01a38263e8e97bbd84cb773a4",
     "assets": {
       "/assets/liveEnvironment-CbCoqTLv.js": {
         "sha256": "95adc6f31661503a8b2ae7095141b054e5c32ddd9b9c1df8985fbb70466ae0f8",
         "bytes": 835572,
         "kind": "js"
       },
-      "/assets/main-CSskraP0.js": {
-        "sha256": "118f7942793e502b3a1fb0e5c28c996ae17fac749604447b593fbfbff64a56e0",
-        "bytes": 2637425,
-        "kind": "js"
-      },
       "/assets/main-v9_7mBaJ.css": {
         "sha256": "eeeb873637adf6fe43313eb85a21b255a4257feb694e0b979e75e3a765854444",
         "bytes": 333761,
         "kind": "css"
+      },
+      "/assets/main-yVFPKzzc.js": {
+        "sha256": "7920b3b1ed6d446196ab6ee6fbfa2075c496a1515fd1278f00bd32233a81ad62",
+        "bytes": 2637420,
+        "kind": "js"
       },
       "/assets/oceanShaderLayer-DfdIVG0o.js": {
         "sha256": "6d3a9b1cf375ada626e8190998ea8298956595408d8e673c68e250a3b750decc",
@@ -38,6 +38,18 @@
     }
   },
   "events": [
+    {
+      "id": "f26e7727912deb525bb01346563a3a3012208f5510778c50cbf5f412ae50f078",
+      "at": "2026-12-30T22:54:00Z",
+      "added": [
+        "/assets/main-yVFPKzzc.js"
+      ],
+      "removed": [
+        "/assets/main-CSskraP0.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "547d88cb20689ebfeb2ddcd3993e52fd48963a53d274052f038e5ebbe66ba206",
       "at": "2026-12-30T21:55:56Z",
@@ -172,24 +184,6 @@
         "/assets/liveEnvironment-CzFakclx.js",
         "/assets/main-Jp2pC3A3.js",
         "/assets/outlinePass-B1WtU2E0.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "fe73c0bba76f07dee55869739a5c82b40099beb160a70883f7100f358fffb9d5",
-      "at": "2026-12-29T04:20:35Z",
-      "added": [
-        "/assets/liveEnvironment-CzFakclx.js",
-        "/assets/main-DTsMga1J.css",
-        "/assets/main-Jp2pC3A3.js",
-        "/assets/outlinePass-B1WtU2E0.js"
-      ],
-      "removed": [
-        "/assets/main-CLHoAkfh.js",
-        "/assets/main-CSRAxdMC.css",
-        "/assets/outlinePass-CPZYCVaf.js",
-        "/assets/showroomOcean-B1g1pNi1.js"
       ],
       "modified": [],
       "html_changed": true
