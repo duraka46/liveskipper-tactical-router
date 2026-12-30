@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-29T18:48:31.271730Z",
+  "checked_at": "2026-12-30T00:54:29.441599Z",
   "races": [
     {
       "course": {
@@ -797,52 +797,6 @@
             "b": {
               "lat": -5.51,
               "lon": 107.36
-            }
-          }
-        ]
-      }
-    },
-    {
-      "course": {
-        "race_id": "world-tour-leg-1-lorient-mindelo",
-        "name": "LiveSkipper World Tour — Leg 1 : Lorient → Mindelo",
-        "boat_id": 10,
-        "status": "open",
-        "visibility": "official",
-        "start_time": "2026-12-18T18:00:00Z",
-        "is_challenge": false,
-        "simulation_speed": 1.0,
-        "start": {
-          "lat": 47.48,
-          "lon": -3.72,
-          "radius_nm": 3.0,
-          "default_heading": 225.0
-        },
-        "gates": [
-          {
-            "id": "cap-finisterre",
-            "name": "Cap Finisterre",
-            "kind": "gate",
-            "a": {
-              "lat": 43.35,
-              "lon": -10.5
-            },
-            "b": {
-              "lat": 42.9,
-              "lon": -9.6
-            }
-          },
-          {
-            "id": "finish-mindelo",
-            "name": "Arrivée Mindelo (Cap-Vert)",
-            "kind": "finish",
-            "a": {
-              "lat": 17.2,
-              "lon": -24.75
-            },
-            "b": {
-              "lat": 16.95,
-              "lon": -24.5
             }
           }
         ]
