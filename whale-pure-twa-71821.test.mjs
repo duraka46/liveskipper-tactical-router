@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {pureWhale,onlyTwa,solvePureWhaleRoute} from './whale-pure-twa-71821.js';
+import {evaluateOpportunity} from './route-alert-71821.js';
+const boat={name:'Xmas Whale',referenceOnly:true},options={boat,steeringMode:'heading',whaleNextGate:true,targets:[{type:'gate',a:{lat:0,lon:0},b:{lat:1,lon:1}}]};
+const route={path:[{lat:0,lon:1,time:0},{mode:'TWA',signed:35,hdg:80,lat:.1,lon:1,time:60000}],partial:false,completedLegs:1,commandAudit:{checked:true}};
+test('Whale policy applies even with legacy heading preference',()=>{assert(pureWhale(options));assert(!pureWhale({boat:{name:'Class40',referenceOnly:true}}));assert(onlyTwa(route));assert(!onlyTwa({...route,path:[route.path[0],{...route.path[1],mode:'HDG'}]}));assert(!onlyTwa({...route,path:[route.path[0],{...route.path[1],signed:35.5}]}));});
+test('non-Whale cannot enter special solver',async()=>{await assert.rejects(solvePureWhaleRoute({boat:{name:'Class40'}}));});
+test('background calculation uses only strict Whale solver',async()=>{let calls=[];const request=async m=>{calls.push(m.type);if(m.type==='setup')return {};if(m.type==='monitor-replay')return {ok:true};if(m.type==='whale-pure')return route;if(m.type==='monitor-compare')return {ok:true,deltaMs:1000};throw Error(m.type);};const result=await evaluateOpportunity(request,{reference:{},options});assert(result.ok);assert(onlyTwa(result.candidate));assert.deepEqual(calls,['setup','monitor-replay','whale-pure','monitor-compare']);});
+test('mixed candidate cannot enter background ETA comparison',async()=>{const result=await evaluateOpportunity(async m=>{if(m.type==='setup')return {};if(m.type==='monitor-replay')return {ok:true};if(m.type==='whale-pure')return {...route,path:[route.path[0],{...route.path[1],mode:'HDG'}]};throw Error('Unexpected '+m.type);},{reference:{},options});assert(!result.ok);});
