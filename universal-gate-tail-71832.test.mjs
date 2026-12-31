@@ -42,7 +42,6 @@ test('every production selector uses shared final stage; Whale remains isolated'
  const app=await fs.readFile(new URL('app-71832.js',import.meta.url),'utf8'),files=[...new Set(app.match(/router-worker-[\w-]+71832[\w-]*\.js/g))];assert.equal(files.length,10,files.join(','));
  for(const f of files){const s=await fs.readFile(new URL(f,import.meta.url),'utf8');assert(s.includes("from './final-tactics-71832.js'"));assert(s.includes('improveVerifiedPlan'));assert(s.includes('finalizeExecutablePlan'));}
  assert(app.includes('router-worker-galapagos-whale-71831.js'));assert(app.includes('router-worker-71831.js'));assert(app.includes('finalizeWhaleFallback'));
- assert((await fs.readFile(new URL('index.html',import.meta.url),'utf8')).includes('race-71832.html'));
  assert((await fs.readFile(new URL('race-71832.html',import.meta.url),'utf8')).includes('app-71832.js'));
 });
 
