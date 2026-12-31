@@ -73,7 +73,7 @@ test('new release is wired for Whale only',async()=>{
  for(const name of files)assert((await readFile(new URL(name,import.meta.url),'utf8')).includes("from './whale-pure-twa-71829.js'"));
  const app=await readFile(new URL('app-71829.js',import.meta.url),'utf8'),old=await readFile(new URL('app-71828.js',import.meta.url),'utf8');
  const selector=s=>s.split('\n').find(l=>l.startsWith('const workerFile='));assert.equal(selector(app).replaceAll('71829','71828'),selector(old));
- assert((await readFile(new URL('index.html',import.meta.url),'utf8')).includes('race-71829.html'));
+ assert((await readFile(new URL('race-71829.html',import.meta.url),'utf8')).includes('app-71829.js'));
 });
 
 test('lost visible route: persist both best and latest, restore command boundaries, never fake cache hit',()=>{

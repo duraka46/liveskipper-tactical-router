@@ -41,7 +41,7 @@ test('all Galapagos worker classes load same mask; other regions unchanged; cach
  for(const c of ['whale','new','coastal']){const code=await fs.readFile(new URL('router-worker-galapagos-'+c+'-71830.js',import.meta.url),'utf8');assert(code.includes('loadGalapagosContextLand(fetch,next.options,false)'));}
  assert(app.includes("coast:'galapagos-71830'"));
  assert(app.includes('data.galapagos'));assert(app.includes("land.galapagos)||!polarCoastPainter.paint"));
- assert((await fs.readFile(new URL('index.html',import.meta.url),'utf8')).includes('race-71830.html'));
+ assert((await fs.readFile(new URL('race-71830.html',import.meta.url),'utf8')).includes('app-71830.js'));
 });
 test('short deterministic segment benchmark outside region and mostly open water',()=>{
  let n=100000,checks=0;const roads=[];
