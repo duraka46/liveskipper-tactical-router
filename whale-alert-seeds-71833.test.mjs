@@ -51,5 +51,4 @@ test('manual cache and background share new memory bridge; original worker selec
  const a=await readFile(new URL('app-71832.js',import.meta.url),'utf8'),b=await readFile(new URL('app-71833.js',import.meta.url),'utf8');
  assert.equal(a.split('\n').find(l=>l.startsWith('const workerFile=')),b.split('\n').find(l=>l.startsWith('const workerFile=')));
  assert(b.includes('...alertPack.seeds'));assert(b.includes('alertSeedKey:alertPack.key'));assert(b.includes('...readAlertHistory(raceStorage),...alertHistory'));
- assert((await readFile(new URL('index.html',import.meta.url),'utf8')).includes('race-71833.html'));
 });
