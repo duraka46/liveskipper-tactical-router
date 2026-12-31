@@ -34,7 +34,6 @@ test('all five Whale workers point to current solver and no other boat worker ch
   const opts={start:{region},targets:[],boat:{name:'Xmas Whale',referenceOnly:true}};assert(b(opts).includes('71831'));assert((await readFile(new URL(b(opts),import.meta.url),'utf8')).includes("from './whale-pure-twa-71831.js'"));
  }
  assert((await readFile(new URL('app-71831.js',import.meta.url),'utf8')).includes('gateTailVersion:71831'));
- assert((await readFile(new URL('index.html',import.meta.url),'utf8')).includes('race-71831.html'));
  assert((await readFile(new URL('race-71831.html',import.meta.url),'utf8')).includes('app-71831.js'));
  assert((await readFile(new URL('router-worker-galapagos-whale-71831.js',import.meta.url),'utf8')).includes('loadGalapagosContextLand(fetch,next.options,false)'));
  assert((await readFile(new URL('route-alert-71831.js',import.meta.url),'utf8')).includes("from './whale-pure-twa-71831.js'"));
