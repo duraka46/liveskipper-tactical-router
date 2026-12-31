@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2026-12-31T12:50:53.619857Z",
+  "checked_at": "2026-12-31T18:43:36.068584Z",
   "races": [
     {
       "course": {
@@ -561,65 +561,6 @@
             "b": {
               "lat": 16.95,
               "lon": -24.5
-            }
-          }
-        ]
-      }
-    },
-    {
-      "course": {
-        "race_id": "super-heros-en-cire-jaune-2",
-        "name": "Super-Héros En Ciré Jaune 2",
-        "boat_id": 1,
-        "status": "open",
-        "visibility": "official",
-        "start_time": "2026-12-30T11:00:00Z",
-        "is_challenge": false,
-        "simulation_speed": 50.0,
-        "start": {
-          "lat": 40.15,
-          "lon": -73.3,
-          "radius_nm": 3.0,
-          "default_heading": 94.0
-        },
-        "gates": [
-          {
-            "id": "porte-gulf-stream",
-            "name": "Porte du Gulf Stream",
-            "kind": "gate",
-            "a": {
-              "lat": 39.65,
-              "lon": -60.0
-            },
-            "b": {
-              "lat": 39.35,
-              "lon": -60.0
-            }
-          },
-          {
-            "id": "porte-nord-acores",
-            "name": "Porte Nord-Açores",
-            "kind": "gate",
-            "a": {
-              "lat": 42.68,
-              "lon": -28.02000000000001
-            },
-            "b": {
-              "lat": 42.32,
-              "lon": -27.97999999999999
-            }
-          },
-          {
-            "id": "arrivee-saint-jean-de-luz",
-            "name": "Arrivée Saint-Jean-de-Luz",
-            "kind": "finish",
-            "a": {
-              "lat": 43.88,
-              "lon": -2.259999999999991
-            },
-            "b": {
-              "lat": 43.6,
-              "lon": -2.240000000000009
             }
           }
         ]
