@@ -1,0 +1,7 @@
+# 7.18.50 — Short backward-command cleanup
+
+- Keep the 7.18.49 solver and micro-tactical stage unchanged. Independently challenge only audited, eligible complete plans with a short command that measurably increases distance to the active target. No global pruning, new forecast assumptions, or changes to navigation physics, polars, coasts or routing mode.
+- Require a non-increasing finish ETA (zero tolerance), no later intermediate gate, unchanged conservative gate clearance, correct steering modes, audited land avoidance and fewer command groups and backward segments. Preserve protected Whale courses and the existing prior-forecast guards. Fail closed on cancellation or invalid candidates.
+- Test at most 360 unique schedules across up to two suspect turns, with no alternate search on clean routes. Keep saved routes and existing archive behavior. Integrated in the 15 worker entrypoints and main-thread fallback.
+- Validated 39 new exact-reference tests, actual worker parity for all ten classes and three saved Whale plans: 16.30, 23.78 and 60.08 seconds faster, each with one fewer maneuver; the latest plan matched the Galapagos Whale worker exactly. The additional stage ran in about 1.2–3.3 seconds on those real scenarios on the test machine. This is not a guarantee of future forecast accuracy or global optimality.
+- The previous release is unchanged and remains available. Full browser UI and Cloudflare propagation are not covered by the Node/worker tests.
