@@ -1,6 +1,6 @@
 {
   "source": "LiveSkipper API",
-  "checked_at": "2027-01-01T12:50:05.708814Z",
+  "checked_at": "2027-01-01T18:43:31.028011Z",
   "races": [
     {
       "course": {
@@ -502,6 +502,91 @@
             "b": {
               "lat": 25.25,
               "lon": -77.2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "course": {
+        "race_id": "oko-jadrana",
+        "name": "Oko Jadrana",
+        "boat_id": 4,
+        "status": "open",
+        "visibility": "official",
+        "start_time": "2027-01-04T13:00:00Z",
+        "is_challenge": false,
+        "simulation_speed": 1.0,
+        "start": {
+          "lat": 43.465,
+          "lon": 16.425,
+          "radius_nm": 1.0,
+          "default_heading": 186.9
+        },
+        "gates": [
+          {
+            "id": "palagruza",
+            "name": "Palagruža",
+            "kind": "gate",
+            "a": {
+              "lat": 42.345,
+              "lon": 16.16
+            },
+            "b": {
+              "lat": 42.33,
+              "lon": 16.32
+            }
+          },
+          {
+            "id": "bari",
+            "name": "Bari",
+            "kind": "gate",
+            "a": {
+              "lat": 41.175,
+              "lon": 16.96
+            },
+            "b": {
+              "lat": 41.235,
+              "lon": 17.065
+            }
+          },
+          {
+            "id": "krf-corfu",
+            "name": "Krf / Corfu",
+            "kind": "gate",
+            "a": {
+              "lat": 39.68,
+              "lon": 19.47
+            },
+            "b": {
+              "lat": 39.72,
+              "lon": 19.61
+            }
+          },
+          {
+            "id": "lastovo",
+            "name": "Lastovo",
+            "kind": "gate",
+            "a": {
+              "lat": 42.825,
+              "lon": 16.88
+            },
+            "b": {
+              "lat": 42.885,
+              "lon": 16.91
+            }
+          },
+          {
+            "id": "cavtat",
+            "name": "Cavtat",
+            "kind": "finish",
+            "a": {
+              "lat": 42.593,
+              "lon": 18.188
+            },
+            "b": {
+              "lat": 42.583,
+              "lon": 18.198
             }
           }
         ]
