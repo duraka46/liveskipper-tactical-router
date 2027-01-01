@@ -1,13 +1,18 @@
 {
   "version": 1,
-  "checked_at": "2027-01-01T10:59:17Z",
-  "last_good_at": "2027-01-01T10:59:17Z",
+  "checked_at": "2027-01-01T11:54:51Z",
+  "last_good_at": "2027-01-01T11:54:51Z",
   "snapshot": {
-    "html_sha256": "8eb0746f00e0c8d79a2c0c029954e0de40c507f27441c0f7e148e76638af7d21",
+    "html_sha256": "49d771ef406098257fa5b87ec0c4108d2ba6bb00b316cf63acd2e2fe01ada82b",
     "assets": {
-      "/assets/liveEnvironment-CbCoqTLv.js": {
-        "sha256": "95adc6f31661503a8b2ae7095141b054e5c32ddd9b9c1df8985fbb70466ae0f8",
+      "/assets/liveEnvironment-D12qujfo.js": {
+        "sha256": "8f10904b2533901cdf33ee782b3cd5697964de9f4a3c6e367516b9c9de1eeea1",
         "bytes": 835572,
+        "kind": "js"
+      },
+      "/assets/main-CQPZimR_.js": {
+        "sha256": "2a41dcd758b0ee6bcbf6ea9d29d060b5130f5ddfb7e93276f7957a6474b6aaae",
+        "bytes": 2655613,
         "kind": "js"
       },
       "/assets/main-D8e0t4av.css": {
@@ -15,18 +20,13 @@
         "bytes": 334156,
         "kind": "css"
       },
-      "/assets/main-DVy0Km2Q.js": {
-        "sha256": "bfe241d7fa76986cf00854dfba704532b6373acb647752dec29a5709e93e0ba9",
-        "bytes": 2648396,
-        "kind": "js"
-      },
       "/assets/oceanShaderLayer-DfdIVG0o.js": {
         "sha256": "6d3a9b1cf375ada626e8190998ea8298956595408d8e673c68e250a3b750decc",
         "bytes": 52859,
         "kind": "js"
       },
-      "/assets/outlinePass-DBbEqciy.js": {
-        "sha256": "4fc7ac8f70f37d5f39742ceb65fce8fc35441e617f59bf129eb66be49b5c66e6",
+      "/assets/outlinePass-k9Ku-KGz.js": {
+        "sha256": "a8ce2333c23b0cecf7da604d29944458cf986ab2091ac1bc3caa656835e79ec0",
         "bytes": 76702,
         "kind": "js"
       },
@@ -38,6 +38,22 @@
     }
   },
   "events": [
+    {
+      "id": "e34ae567700fe7cec3e4b4261312925cdf6f9b11a04f2130963c6481bfbbe636",
+      "at": "2027-01-01T11:54:51Z",
+      "added": [
+        "/assets/liveEnvironment-D12qujfo.js",
+        "/assets/main-CQPZimR_.js",
+        "/assets/outlinePass-k9Ku-KGz.js"
+      ],
+      "removed": [
+        "/assets/liveEnvironment-CbCoqTLv.js",
+        "/assets/main-DVy0Km2Q.js",
+        "/assets/outlinePass-DBbEqciy.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "ff4d69bc7aa8607c7cc83a10f7ba136a0ad5ea96eec9fd2a0e130549509004f3",
       "at": "2027-01-01T10:59:17Z",
@@ -149,20 +165,6 @@
       ],
       "modified": [],
       "html_changed": true
-    },
-    {
-      "id": "547d88cb20689ebfeb2ddcd3993e52fd48963a53d274052f038e5ebbe66ba206",
-      "at": "2026-12-30T21:55:56Z",
-      "added": [
-        "/assets/main-CSskraP0.js",
-        "/assets/main-v9_7mBaJ.css"
-      ],
-      "removed": [
-        "/assets/main-8pMoRJWN.js",
-        "/assets/main-BDjoHWgI.css"
-      ],
-      "modified": [],
-      "html_changed": true
     }
   ],
   "assets_status": "ok",
@@ -173,7 +175,7 @@
     },
     "public_race": {
       "status": "ok",
-      "detail": "super-heros-en-cire-jaune-2 · state / roster / LSF2 / LSD2"
+      "detail": "sprint-des-alizes-du-nouvel-an · state / roster / LSF2 / LSD2"
     }
   },
   "polar_sample": {
