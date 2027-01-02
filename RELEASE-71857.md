@@ -1,5 +1,0 @@
-# 7.18.57 — Rejoin the night challenger with the live continuation
-
-The strict, forecast/course/class-specific 7.18.56 candidate logic additionally grafts the freshly calculated incumbent finish leg onto a faster, physically simulated night prefix. The final candidate is independently audited and has to improve both the next gate and overall ETA. Three nearby planned command references are included; the simulation begins from the actual current fix, never a fabricated position. All other classes, forecasts, modes, and route search stages are unchanged.
-
-Real after-gate diagnostic (00:36:35 CET, 2027010118 GFS): selected candidate 21.291 s faster to gate 2 and 0.418 s faster to finish; full independent audit passed. Earlier pre-gate diagnostic: gate 2 gain 100.361 s, finish gain 47.791 s. Separate projected 00:44 test: full audit, 9.088 s gate and 11.063 s finish gain over its reference. Scope guards passed, additional stage ~1.4 seconds on archived test. The 00:44 reference is projected, not an actual live fix; no candidate is forced. No raw diagnostics/account data included.
