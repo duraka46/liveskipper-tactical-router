@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "checked_at": "2027-01-01T23:48:28Z",
-  "last_good_at": "2027-01-01T23:48:28Z",
+  "checked_at": "2027-01-02T00:05:47Z",
+  "last_good_at": "2027-01-02T00:05:47Z",
   "snapshot": {
-    "html_sha256": "ed4735c30bd3c0cd0b5bea09dbc371f164f7ff91581750cfba612c6e2c2f5cc0",
+    "html_sha256": "0b9820eb4d6ba9f7d6b81ce45986531413e2f0f50189473ec2935ee7c6386c29",
     "assets": {
       "/assets/liveEnvironment-DK2UxL_5.js": {
         "sha256": "a3fd7d866acb60304673d51497a3d3dd9805d58d994cf9922f734ee68657f163",
         "bytes": 836894,
         "kind": "js"
       },
-      "/assets/main-CdIjVHT3.js": {
-        "sha256": "0b64cd4a67e22f156cc97cbf0903209cb23cbb47af4e498acfd19043272261a1",
-        "bytes": 2670783,
+      "/assets/main-C8r6q6_G.js": {
+        "sha256": "da861f4109416e60db64d98969be1c1422d2165b4de46d62c4aea84bc49a3faa",
+        "bytes": 2672139,
         "kind": "js"
       },
-      "/assets/main-p0R_U-F4.css": {
-        "sha256": "22c659b1cde4f858fb035dfc8f2cd2600f8fbb53d88240674a804a953bcdb8da",
-        "bytes": 340862,
+      "/assets/main-wYNk6Lo8.css": {
+        "sha256": "40f018777c2c72c3662b02b6414e8f2104f8a25589fa50bf16356f273a1c7cb5",
+        "bytes": 341366,
         "kind": "css"
       },
       "/assets/oceanShaderLayer-DfdIVG0o.js": {
@@ -38,6 +38,20 @@
     }
   },
   "events": [
+    {
+      "id": "d52f3946f911f9b1052f7ea8498f5b2754f507ffb56ecd8096acf047fb8d356a",
+      "at": "2027-01-02T00:05:47Z",
+      "added": [
+        "/assets/main-C8r6q6_G.js",
+        "/assets/main-wYNk6Lo8.css"
+      ],
+      "removed": [
+        "/assets/main-CdIjVHT3.js",
+        "/assets/main-p0R_U-F4.css"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "875d186c47b07db1bc380a9bec54073ca8448b71f8ab3d9cc1e07b0ca1d84e4b",
       "at": "2027-01-01T23:48:28Z",
@@ -158,18 +172,6 @@
       ],
       "removed": [
         "/assets/main-B6CF6tCl.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "7b75ef5467e6898eda88263bacaffd8999fbe63cb21d3563035de94059cb1f7f",
-      "at": "2026-12-31T05:12:14Z",
-      "added": [
-        "/assets/main-B6CF6tCl.js"
-      ],
-      "removed": [
-        "/assets/main-C4FjXY0t.js"
       ],
       "modified": [],
       "html_changed": true
