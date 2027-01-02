@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "checked_at": "2027-01-02T09:53:59Z",
-  "last_good_at": "2027-01-02T09:53:59Z",
+  "checked_at": "2027-01-02T10:50:07Z",
+  "last_good_at": "2027-01-02T10:50:07Z",
   "snapshot": {
-    "html_sha256": "7cc28919066a86af77d7b4efe4e5f1cdd467e821d2176e3bbdd5383f22398716",
+    "html_sha256": "225f45d8b8ef49d405817bc86f9d3e8e65af285cd066e95e13db3dd0c325dabc",
     "assets": {
       "/assets/liveEnvironment-DK2UxL_5.js": {
         "sha256": "a3fd7d866acb60304673d51497a3d3dd9805d58d994cf9922f734ee68657f163",
         "bytes": 836894,
         "kind": "js"
       },
-      "/assets/main-B8jy_bTj.css": {
-        "sha256": "c950f2188a8861a6852e220d649b128228602ae2dcb711d3c9be92c0f4a9cf72",
-        "bytes": 340553,
-        "kind": "css"
-      },
-      "/assets/main-BSN9apJ8.js": {
-        "sha256": "55fce83707ed455e3962d2143560a7ffee373926d87ee2033dcee4da42b3bc91",
-        "bytes": 2671235,
+      "/assets/main-BR3Ak6Ww.js": {
+        "sha256": "c1dc1ba0b31f034d16293e88d9f5d57c90306c55ac242ff6e6b40000604e534b",
+        "bytes": 2671822,
         "kind": "js"
+      },
+      "/assets/main-CxHnOUHt.css": {
+        "sha256": "aef6dc7a097599fc9f1cb263d6624e435a4fe97cb7313a772fe8e4d4c5e3c85c",
+        "bytes": 341124,
+        "kind": "css"
       },
       "/assets/oceanShaderLayer-DfdIVG0o.js": {
         "sha256": "6d3a9b1cf375ada626e8190998ea8298956595408d8e673c68e250a3b750decc",
@@ -38,6 +38,20 @@
     }
   },
   "events": [
+    {
+      "id": "b4289998a8759b53d1d076327b7b846de8976b32e1b9e3ccfa5d5604cc3eea81",
+      "at": "2027-01-02T10:50:07Z",
+      "added": [
+        "/assets/main-BR3Ak6Ww.js",
+        "/assets/main-CxHnOUHt.css"
+      ],
+      "removed": [
+        "/assets/main-B8jy_bTj.css",
+        "/assets/main-BSN9apJ8.js"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "35fd8732a94c9a433de005d44ab1b374d5e23d40ccc0606b0e5a963ce723be57",
       "at": "2027-01-02T01:20:12Z",
@@ -162,18 +176,6 @@
       ],
       "removed": [
         "/assets/main-DkPOAsmK.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "030cce79e019ba05dcf6fd8ae0144733208a5e6873277dee75ca9c4f8383f342",
-      "at": "2026-12-31T13:14:25Z",
-      "added": [
-        "/assets/main-DkPOAsmK.js"
-      ],
-      "removed": [
-        "/assets/main-BAiA3qgu.js"
       ],
       "modified": [],
       "html_changed": true
