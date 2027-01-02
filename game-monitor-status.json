@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "checked_at": "2027-01-02T00:05:47Z",
-  "last_good_at": "2027-01-02T00:05:47Z",
+  "checked_at": "2027-01-02T01:20:12Z",
+  "last_good_at": "2027-01-02T01:20:12Z",
   "snapshot": {
-    "html_sha256": "0b9820eb4d6ba9f7d6b81ce45986531413e2f0f50189473ec2935ee7c6386c29",
+    "html_sha256": "7cc28919066a86af77d7b4efe4e5f1cdd467e821d2176e3bbdd5383f22398716",
     "assets": {
       "/assets/liveEnvironment-DK2UxL_5.js": {
         "sha256": "a3fd7d866acb60304673d51497a3d3dd9805d58d994cf9922f734ee68657f163",
         "bytes": 836894,
         "kind": "js"
       },
-      "/assets/main-C8r6q6_G.js": {
-        "sha256": "da861f4109416e60db64d98969be1c1422d2165b4de46d62c4aea84bc49a3faa",
-        "bytes": 2672139,
-        "kind": "js"
-      },
-      "/assets/main-wYNk6Lo8.css": {
-        "sha256": "40f018777c2c72c3662b02b6414e8f2104f8a25589fa50bf16356f273a1c7cb5",
-        "bytes": 341366,
+      "/assets/main-B8jy_bTj.css": {
+        "sha256": "c950f2188a8861a6852e220d649b128228602ae2dcb711d3c9be92c0f4a9cf72",
+        "bytes": 340553,
         "kind": "css"
+      },
+      "/assets/main-BSN9apJ8.js": {
+        "sha256": "55fce83707ed455e3962d2143560a7ffee373926d87ee2033dcee4da42b3bc91",
+        "bytes": 2671235,
+        "kind": "js"
       },
       "/assets/oceanShaderLayer-DfdIVG0o.js": {
         "sha256": "6d3a9b1cf375ada626e8190998ea8298956595408d8e673c68e250a3b750decc",
@@ -38,6 +38,20 @@
     }
   },
   "events": [
+    {
+      "id": "35fd8732a94c9a433de005d44ab1b374d5e23d40ccc0606b0e5a963ce723be57",
+      "at": "2027-01-02T01:20:12Z",
+      "added": [
+        "/assets/main-B8jy_bTj.css",
+        "/assets/main-BSN9apJ8.js"
+      ],
+      "removed": [
+        "/assets/main-C8r6q6_G.js",
+        "/assets/main-wYNk6Lo8.css"
+      ],
+      "modified": [],
+      "html_changed": true
+    },
     {
       "id": "d52f3946f911f9b1052f7ea8498f5b2754f507ffb56ecd8096acf047fb8d356a",
       "at": "2027-01-02T00:05:47Z",
@@ -160,18 +174,6 @@
       ],
       "removed": [
         "/assets/main-BAiA3qgu.js"
-      ],
-      "modified": [],
-      "html_changed": true
-    },
-    {
-      "id": "34ed91ff2d828b43d8bb05cb1d73d60ca1c64f261996f83a8966779c351cbe9e",
-      "at": "2026-12-31T09:03:28Z",
-      "added": [
-        "/assets/main-BAiA3qgu.js"
-      ],
-      "removed": [
-        "/assets/main-B6CF6tCl.js"
       ],
       "modified": [],
       "html_changed": true
