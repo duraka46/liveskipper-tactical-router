@@ -1,0 +1,12 @@
+# 7.17.37 — MOD70 independent long-cadence search and final refinement
+
+Adds an independent long-cadence challenger to the complete, verified 7.17.36 MOD70 route on voyages of at least 24 hours. Open-water layers are 55 minutes, the beam retains 144 candidates, and up to three distinct gate arrivals can continue to the finish. Near-gate layers remain 10/20/30 minutes. This is the exact experimental search that improved the active World Tour archive. After comparing the complete routes, apply up to two existing extended tactical optimization passes to the winner. Every accepted schedule is independently replayed with integer orders, gate crossings, endpoint clearance, no land intersections on the router mask, and a strictly better ETA plus existing maneuver-quality margins. Adaptive retains its previous-cycle guard; Endurance continues prioritizing the current GFS. If any challenge fails or finds a slower plan, retain the previous verified plan. No hardcoded course, position or weather is added.
+
+No changes to WASM, polar values, interpolation, map, mark geometry or other classes. All old searches remain available and no new calculation cutoff is imposed. Because the extra independent search and optimization are additive, long MOD70 calculation time increases; older machines may take longer. Short voyages, unsupported special course geometry, locked-TWA-only mode, disabled tactics and other classes use the existing path unchanged.
+
+## Tests
+- Seven boat classes: Class40, MOD70, Imoca 2018, LSK Mono, VOR65, Naish Windsurf, Foil MAX. Short constant-wind two-gate route tests produce identical paths and audit status with the 7.17.36 and 7.17.37 workers.
+- 55-minute solver integer command and gate-clearance tests passed; inactive cases and failed challenges retain the exact prior path. 7.17.36 macro regression passed.
+- Active World Tour archived GFS 2026121818, departure 19 Dec 00:38:54 CET, 47.23 N 5.90 W. Original finish 23 Dec 07:06:47 CET. Experimental long-cadence challenger and two final optimization passes: 23 Dec 04:31:23 CET; gate 19 Dec 20:04:45 CET; 58 rather than 102 commands. Both marks and router coast mask passed replay checks. This is a forecast replay, not a guarantee of live finish time or global optimality.
+
+The integrated release module reproduced the exact archived ETA above (155.4015 min faster), with 0.002286 NM maximum commanded replay drift, 0.386 s maximum gate replay time error, and 88.3 s additional local compute. Both existing and new unit suites and seven-class worker comparison passed.

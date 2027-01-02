@@ -1,0 +1,7 @@
+# 7.17.16 — Instantaneous route readout
+- Display users' actual whole-degree HDG orders (or predicted integer HDG under locked TWA), sample the planning forecast at the hovered chart position/time, and evaluate the supplied WASM polar at that wind and angle. The tooltip also shows wind-axis VMG and separate integrated segment-average BSP.
+- Initial tactical readout uses exactly the departure position/time. Fixed-sail tooltip shows the selected sail; Auto shows the best reference sail. No substitution of another GFS cycle when the original route forecast is unavailable; show unavailable point values and retain recorded segment average.
+- Route labels, colors, maneuver rows and profile continue to represent integrated segment values, explicitly marked as such. CSV and diagnostic path schema unchanged.
+- Replay against two local user exports and screenshots: MOD70 270°, 20.9 kn, 38° TWA, Staysail, 12.5 kn (original integrated 13.04); VOR65 197°, 22.1 kn, 47° TWA, J2, 11.6 kn (original integrated 11.54). 74 class/sail/steering point tests and unchanged 74 command validation cases pass. Forecast mismatch and missing data covered.
+- No changes to routing worker, physics, WASM, search strategy, gate logic, ETA, or smoothing. Point readouts are forecast estimates, not live telemetry; locked TWA heading is a forecast estimate from the route segment and its 1° deadband.
+- Rollback: restore index-71715-release.html as index.html.

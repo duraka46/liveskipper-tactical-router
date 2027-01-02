@@ -1,0 +1,7 @@
+# 7.17.99 — LiveSkipper GFS 384-hour manifest compatibility
+- The supplied 2026-12-26 06Z official feed uses `runs/2026122606/manifest_384.json`, with 32 unequal time steps through hour 384; the 720×361 grid, 0.5° spacing, gzip uint8 UV encoding, scale/offset and frame paths are unchanged.
+- Monitor accepts the original and new verified filenames, validates the extended metadata, time ordering, frame paths and compressed-size totals, and reports the horizon. Unrecognized or inconsistent files still trigger a warning.
+- The current forecast still follows latest.manifest_url. The previous-cycle display supports both filenames, falling back only on a missing file. The full forecast option reflects the actual loaded horizon. Existing horizon selections and default remain unchanged.
+- No changes to the routing solver, worker files, boat polars, land, alert policy, stored race plans or forecasts.
+- Tests: user-supplied manifest metadata and 32 step descriptors, legacy 168h format, 16 malformed variants rejected, three original monitor regressions, simulated UI warning and horizon display, 155 synthetic UV interpolation checks across the actual time sequence, two complete worker routes after hour 168 (SolOceans and Tall Ship) with command audits and repeated runs/monitor comparisons.
+- Limitation: real binary wind files were not re-downloaded in this environment; the supplied manifest and simulated wind data were validated. The server monitor will check the live metadata on its next workflow run.

@@ -1,0 +1,12 @@
+import {mayReplaceLegacy} from './endurance-select-7176.js';
+import assert from 'node:assert/strict';
+const p=(a,b,current,adaptive=true)=>({ok:true,result:{path:[{time:0},{time:current}]},metadata:{selectedId:'a',adaptiveConfirmed:adaptive,rows:[{id:'a',scenarios:[{id:'prev',eta:a},{id:'curr',eta:b}]}]}});
+const H=3600000;
+const old=p(100*H,90*H,90*H);
+assert.equal(mayReplaceLegacy(old,p(99*H,89*H,89*H)),true);
+assert.equal(mayReplaceLegacy(old,p(99*H,91*H,91*H)),false);
+assert.equal(mayReplaceLegacy(old,p(101*H,89*H,89*H)),false);
+assert.equal(mayReplaceLegacy(old,p(99*H,89*H,89*H,false)),false);
+assert.equal(mayReplaceLegacy(old,{ok:false}),false);
+assert.equal(mayReplaceLegacy({ok:false},p(99*H,89*H,89*H)),true);
+console.log('PASS guard: current ETA, prior forecast ETA, adaptive confirmation, failure fallback');

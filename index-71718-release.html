@@ -1,0 +1,63 @@
+<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LiveSkipper 7.17.18 – Multi Race</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#08111c;color:#eaf3fb;font:13px/1.4 system-ui,-apple-system,sans-serif;height:100dvh;display:flex;flex-direction:column}
+nav{display:flex;gap:9px;align-items:center;padding:6px 10px;background:#0b1724;border-bottom:1px solid #283c4f;min-height:45px;flex-shrink:0}
+#tabs{display:flex;gap:5px;align-items:center;flex:1;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#405e73 transparent;padding:1px}
+button{font:inherit;font-weight:600;color:#c2d3e2;background:#142536;border:1px solid #2d4559;border-radius:6px;padding:7px 11px;cursor:pointer;white-space:nowrap;flex-shrink:0;line-height:1.35}button:hover:not(:disabled){background:#233e51;border-color:#648da2}
+button.active{background:#193744;border-color:#5cb6c6;color:#aeedf3;box-shadow:inset 0 -2px #5fe0e7}button:focus-visible{outline:2px solid #65dcea;outline-offset:1px}button:disabled{opacity:.42;cursor:not-allowed}
+#tabs button{max-width:245px;overflow:hidden;text-overflow:ellipsis}#add{background:#163847;color:#8ae3ea;border-color:#316271}.nav-actions{display:flex;gap:5px;flex-shrink:0}
+#work{flex:1;position:relative;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}iframe.active{visibility:visible}
+#status{color:#e9b86c;white-space:nowrap;font-size:11px}#status:empty{display:none}
+@media(max-width:600px){nav{gap:5px;padding:5px}.nav-actions{gap:4px}button{padding:7px;font-size:11px}#tabs button{max-width:130px}#add{max-width:93px;overflow:hidden;text-overflow:ellipsis}}
+
+/* compact, shared top header for the active race */
+nav{min-height:61px;padding:8px 14px;gap:12px;background:#0e1b27;flex-wrap:nowrap}
+.top-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;white-space:nowrap;flex:none}
+.top-brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#56dcdb;color:#093035;font-size:20px;font-style:normal}
+.top-brand span{color:#56dcdb}
+#tabs{justify-content:flex-start;gap:6px}
+#tabs button{border-radius:8px}
+.nav-actions{align-items:center}
+.race-menu{position:relative;flex:none}
+.race-menu summary{cursor:pointer;border:1px solid #344b5c;border-radius:8px;padding:7px 10px;color:#d7e5ef;background:#142536;white-space:nowrap;list-style:none}
+.race-menu summary::-webkit-details-marker{display:none}
+.race-menu div{position:absolute;top:calc(100% + 6px);right:0;display:grid;gap:5px;width:145px;background:#111f2c;border:1px solid #344b5c;border-radius:8px;padding:8px;z-index:5;box-shadow:0 8px 20px #0004}
+.top-weather{min-width:0;max-width:255px;flex:none}
+.top-weather b,.top-weather small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#91a7b9;font-weight:550}
+.top-weather b.ok{color:#80e1aa}
+.top-weather b.error{color:#f3be7e}
+.top-tools{display:flex;gap:5px;align-items:center;flex:none}
+.top-tools button{border-radius:8px}
+#status{position:absolute;left:8px;top:62px;z-index:2;background:#142536;border-radius:6px;padding:4px}
+#topWide{display:none}
+@media(min-width:1180px) and (min-height:661px){#topWide{display:block}}
+@media(max-width:1100px){.top-weather{max-width:175px}.top-brand{font-size:13px}nav{gap:7px;padding:8px}.top-tools button{padding:7px 8px}}
+@media(max-width:760px){nav{flex-wrap:wrap;gap:5px;min-height:unset}.top-brand{flex:1}.top-weather{display:none}#tabs{order:2;flex:1 1 50%;max-width:80%}.nav-actions{order:3}#tabs button{max-width:125px}.top-tools button{font-size:11px}.top-brand i{width:28px;height:28px}#add{max-width:none}}
+</style></head><body><nav><div class="top-brand"><i>◈</i><div>LiveSkipper <span>Router</span></div></div><div id="tabs"></div><div class="nav-actions"><button id="add">＋ Regata</button><details class="race-menu" id="raceMenu"><summary aria-label="Upravljanje regatom">···</summary><div><button id="rename">Preimenuj</button><button id="remove">Obriši</button></div></details></div><div class="top-weather"><b id="topWeatherStatus">Učitavanje prognoze…</b><small id="topRefreshInfo">V7.17.18 · Adaptive beta · GFS</small></div><div class="top-tools"><button id="topWide" aria-label="Šira karta" title="Šira karta" disabled>⛶</button><button id="topRefresh" aria-label="Osvježi GFS" title="Osvježi GFS" disabled>↻</button><button id="topSettings" disabled>⚙ Postavke</button></div><small id="status"></small></nav><div id="work"></div><script>
+const key='ls-multi-race-51',tabs=document.getElementById('tabs'),work=document.getElementById('work'),status=document.getElementById('status');let races=[{id:'default',name:'Regata 1'}],active='default';try{let s=JSON.parse(localStorage.getItem(key));if(s?.races?.length){races=s.races;active=races.some(r=>r.id===s.active)?s.active:races[0].id}}catch{}const frames=new Map(),routeAlerts=new Map(),manualRaces=new Set();function save(){try{localStorage.setItem(key,JSON.stringify({races,active}))}catch{status.textContent='Spremanje nije dostupno'}}function select(id){frames.get(active)?.contentWindow.postMessage('ls-save-race',location.origin);active=id;if(!frames.has(id)){let f=document.createElement('iframe');f.title=races.find(r=>r.id===id).name;f.src='race-71718-main.html?race='+encodeURIComponent(id)+'&v=71718';f.addEventListener('load',()=>{syncHeader();syncMonitorPause()});work.append(f);frames.set(id,f)}for(const [k,f] of frames)f.classList.toggle('active',k===id);render();save();syncHeader()}function render(){tabs.replaceChildren();for(const r of races){let b=document.createElement('button');b.textContent=(routeAlerts.has(r.id)?'🔔 ':'')+r.name;b.classList.toggle('active',r.id===active);b.setAttribute('aria-pressed',String(r.id===active));b.title=routeAlerts.has(r.id)?r.name+' · '+routeAlerts.get(r.id):r.name;b.onclick=()=>select(r.id);tabs.append(b)}document.getElementById('remove').disabled=races.length===1}document.getElementById('add').onclick=()=>{let name=prompt('Naziv nove regate','Regata '+(races.length+1));if(!name?.trim())return;let id=crypto.randomUUID();races.push({id,name:name.trim()});select(id)};document.getElementById('rename').onclick=()=>{let r=races.find(r=>r.id===active),name=prompt('Naziv regate',r.name);if(name?.trim()){r.name=name.trim();render();save()}};document.getElementById('remove').onclick=()=>{if(races.length===1||!confirm('Obrisati ovu regatu?'))return;let id=active;frames.get(id)?.remove();frames.delete(id);routeAlerts.delete(id);manualRaces.delete(id);syncMonitorPause();races=races.filter(r=>r.id!==id);try{let prefix=id==='default'?'':'lsrace:'+id+':';for(const k of Object.keys(localStorage)){if(prefix?k.startsWith(prefix):['lsrouter','ls-calibration','ls-opponents','ls-snapshot-51','lsrouter-precision-v6','lsrouter-adaptive-v10','ls-route-reference-7168','ls-route-alert-model-7170'].includes(k))localStorage.removeItem(k)}}catch{}select(races[0].id)};
+function activeDoc(){try{return frames.get(active)?.contentDocument||null}catch{return null}}
+function syncHeader(){
+ const doc=activeDoc(),weather=doc?.getElementById('weatherStatus'),info=doc?.getElementById('refreshInfo');
+ const status=document.getElementById('topWeatherStatus'),sub=document.getElementById('topRefreshInfo');
+ const refresh=doc?.getElementById('refresh'),settings=doc?.getElementById('openSettings'),wide=doc?.getElementById('wideMap');
+ status.textContent=weather?.textContent||'Učitavanje prognoze…';status.className=weather?.classList.contains('error')?'error':weather?.classList.contains('ok')?'ok':'';status.title=status.textContent;
+ sub.textContent=info?.textContent||'V7.17.18 · Adaptive beta · GFS';sub.title=sub.textContent;
+ document.getElementById('topRefresh').disabled=!refresh||refresh.disabled;document.getElementById('topSettings').disabled=!settings;document.getElementById('topWide').disabled=!wide;
+ document.getElementById('topWide').setAttribute('aria-pressed',String(wide?.getAttribute('aria-pressed')==='true'));
+}
+for(const [outer,inner] of [['topRefresh','refresh'],['topSettings','openSettings'],['topWide','wideMap']]){
+ document.getElementById(outer).addEventListener('click',()=>{activeDoc()?.getElementById(inner)?.click();syncHeader()});
+}
+document.addEventListener('pointerdown',e=>{const menu=document.getElementById('raceMenu');if(menu.open&&!menu.contains(e.target))menu.open=false});
+for(const id of ['rename','remove'])document.getElementById(id).addEventListener('click',()=>document.getElementById('raceMenu').open=false);
+function syncMonitorPause(){for(const [id,f] of frames)f.contentWindow?.postMessage({type:'ls-monitor-pause',active:[...manualRaces].some(r=>r!==id)},location.origin)}
+window.addEventListener('message',e=>{
+ const m=e.data;if(e.origin!==location.origin||!m||frames.get(m.race)?.contentWindow!==e.source)return;
+ if(m.type==='ls-manual-routing'){if(m.active)manualRaces.add(m.race);else manualRaces.delete(m.race);syncMonitorPause();return}
+ if(m.type!=='ls-route-alert')return;
+ if(m.active)routeAlerts.set(m.race,String(m.gain||'Moguća brža ruta'));else routeAlerts.delete(m.race);
+ render();
+});
+setInterval(syncHeader,500);
+select(active);
+</script></body></html>
+

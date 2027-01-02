@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {firstSustainedStall,rescueStall} from './stall-rescue-7179.js';
+const mk=(seq)=>({path:[{time:0,total:0},...seq.map(([speed,leg,finished],i)=>({time:600000*(i+1),bsp:speed,leg,finished}))]});
+assert.equal(firstSustainedStall(mk([[1,0],[0,0],[0,0],[1,0]])),null);
+assert.deepEqual(firstSustainedStall(mk([[1,0],[0,0],[0,0],[0,0],[2,0]])),{index:1,leg:0,minutes:30});
+assert.deepEqual(firstSustainedStall(mk([[2,0,true],[0,1],[0,1],[0,1],[0,1],[2,1]])),{index:1,leg:1,minutes:40});
+assert.equal(firstSustainedStall(mk([[0,0],[0,0],[0,1],[0,1]])),null);
+assert.equal(firstSustainedStall(mk([[0,0],[0,0],[0,0,true]])),null);
+assert.equal(firstSustainedStall(mk([[.05,0],[.05,0],[.05,0]])),null);
+const val=mk([[0,0],[0,0],[0,0]]);assert.equal(await rescueStall({...val,partial:true},{steeringMode:'auto'}).then(x=>x.partial),true);
+assert.equal(await rescueStall(val,{steeringMode:'heading'}),val);
+console.log('PASS stall thresholds, later legs, explicit heading and partial-route safeguards');

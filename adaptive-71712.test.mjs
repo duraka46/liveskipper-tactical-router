@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {protectAdaptiveFinish,adaptiveRank,adaptiveFallbackRank,routeSections,checkpointTimes} from './adaptive-rank-71712.js';
+import {adaptiveRank as original} from './adaptive-rank-7172.js';
+const M=60000,H=60*M,d=Date.UTC(2026,11,18);
+const row=(id,etas,score)=>({id,score,scenarios:etas.map((eta,i)=>({id:String(i),eta:d+eta*M,nextEta:d+eta*M/2}))});
+const ranking=(rows)=>({ok:true,ranked:rows,selectedId:rows[0].id});
+let r=protectAdaptiveFinish(ranking([row('fastGate',[103,104],0),row('fastFinish',[100,100],10)]),'fastGate');
+assert.equal(r.selectedId,'fastFinish');assert.equal(r.ranked[0].finishEligible,false);
+r=protectAdaptiveFinish(ranking([row('extreme',[92,125],0),row('balanced',[101,104],10),row('other',[120,96],20)]),'extreme');
+assert.equal(r.selectedId,'balanced');assert.equal(r.ranked[0].finishEligible,false);
+r=protectAdaptiveFinish(ranking([row('tactical',[100.8,100],0),row('fasterOther',[100,100.8],10)]),'tactical');
+assert.equal(r.selectedId,'tactical');
+let seed=712;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+for(let i=0;i<10000;i++){
+ const rows=Array.from({length:2+Math.floor(rand()*20)},(_,k)=>row('r'+k,[100+rand()*120,100+rand()*120,100+rand()*120].slice(0,2+i%2),k*10000));
+ const out=protectAdaptiveFinish(ranking(rows),'r0');assert.ok(out.ok);
+ const selected=out.ranked.find(q=>q.id===out.selectedId);assert.ok(selected.finishEligible);
+ const minima=selected.scenarios.map((s,j)=>Math.min(...rows.map(q=>q.scenarios[j].eta)));
+ const regret=q=>Math.max(...q.scenarios.map((s,j)=>s.eta-minima[j]));
+ assert.ok(regret(selected)<=Math.min(...rows.map(regret))+60000);
+ assert.ok(!rows.some(q=>q.id!==selected.id&&q.scenarios.every((s,j)=>s.eta<=selected.scenarios[j].eta)&&q.scenarios.some((s,j)=>s.eta<selected.scenarios[j].eta-5000)));
+}
+const path=[{lat:0,lon:0,time:d},{lat:0,lon:25,time:d+120*H}],opts={start:path[0],targets:[{lat:0,lon:25}],departure:d},sections=routeSections(opts),times=checkpointTimes({track:path,gateTimes:[path.at(-1).time]},sections,d);
+const scenes=['a','b'].map(id=>({id,initTime:d,sourceAt:()=>[id],wind:()=>({tws:20,twd:0})}));
+const choices=[{id:'race',result:{path}},{id:'alt',result:{path}}];
+const rows=[{id:'race',scenarios:scenes.map(s=>({id:s.id,eta:times.at(-1),nextEta:times.at(-1),checkpoints:times}))},{id:'alt',scenarios:scenes.map(s=>({id:s.id,eta:times.at(-1)-5*M,nextEta:times.at(-1)-5*M,checkpoints:times.map((t,i)=>i===times.length-1?t-5*M:t+30*M)}))}];
+assert.equal(original(rows,choices,opts,scenes,sections,'race').selectedId,'race');
+assert.equal(adaptiveRank(rows,choices,opts,scenes,sections,'race').selectedId,'alt');
+assert.equal(adaptiveRank(rows,choices,opts,scenes.map(s=>({...s,sourceAt:()=>['a']})),sections,'race'),null);
+assert.equal(adaptiveFallbackRank(rows,{gateWeight:0,referenceId:'race'}).selectedId,'alt');
+console.log('PASS 10,000 seeded matrices, dominated finish, minimax cap, preserved tradeoff, checkpoint example, carried-over forecast and fallback');

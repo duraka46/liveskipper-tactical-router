@@ -1,0 +1,32 @@
+/* Seasonal display layer only. No map overlays, animation or calculation hooks. */
+:root[data-holiday=true]{--festive-red:#b83b4b;--festive-green:#276554;--festive-gold:#e5c27b;--festive-fir:#102c27}
+/* A static, multicoloured string of lights below the multi-race header. */
+:root[data-holiday=true] nav,:root[data-holiday=true] .app-header{position:relative;background:linear-gradient(110deg,#14392f 0%,#102921 38%,#152630 76%,#38232a 100%);border-top:2px solid var(--festive-gold);padding-bottom:13px}
+:root[data-holiday=true] nav::after,:root[data-holiday=true] .app-header::after{content:'';position:absolute;pointer-events:none;left:8px;right:8px;bottom:2px;height:7px;background:radial-gradient(ellipse at 9px 3px,#f98b93 0 2px,#bc3d4c 2.5px 3.5px,transparent 4px) 0 0/76px 7px,radial-gradient(ellipse at 28px 4px,#ffe7a4 0 2px,#b18a43 2.5px 3.5px,transparent 4px) 0 0/76px 7px,radial-gradient(ellipse at 47px 3px,#8eeec5 0 2px,#368b6b 2.5px 3.5px,transparent 4px) 0 0/76px 7px,radial-gradient(ellipse at 66px 4px,#d2e8ff 0 2px,#728fab 2.5px 3.5px,transparent 4px) 0 0/76px 7px,linear-gradient(transparent 2px,#82958a66 2px 3px,transparent 3px);opacity:.97}
+:root[data-holiday=true] .top-brand i,:root[data-holiday=true] .brand .logo{position:relative;background:linear-gradient(155deg,#2c8066,#184c3d);color:#fff1c8;border:1px solid #c7a86f;box-shadow:inset 0 0 0 2px #071a1666}
+/* A little red Santa hat over the brand mark. */
+:root[data-holiday=true] .top-brand i::before,:root[data-holiday=true] .brand .logo::before{content:'';position:absolute;z-index:1;left:-3px;top:-7px;width:19px;height:12px;background:#d84d5a;border-bottom:3px solid #fff3e0;border-radius:70% 70% 14% 12%;transform:rotate(-25deg);pointer-events:none}
+:root[data-holiday=true] .top-brand i::after,:root[data-holiday=true] .brand .logo::after{content:'';position:absolute;z-index:2;left:12px;top:-8px;width:6px;height:6px;border-radius:50%;background:#fff3e0;pointer-events:none}
+:root[data-holiday=true] .top-brand .winter-mark,:root[data-holiday=true] .brand .winter-mark{font-size:17px;margin-left:4px;vertical-align:middle}
+.christmas-greeting{display:none}
+:root[data-holiday=true] .christmas-greeting{display:block;color:#f0d496;font-size:10px;font-weight:650;letter-spacing:.035em;line-height:1.15;margin-top:3px}
+:root[data-holiday=true] #tabs button.active{color:#fff1c8;background:linear-gradient(120deg,#285f4c,#1b3c34);border-color:#b9a16e;box-shadow:inset 0 -2px #dcbd80}
+:root[data-holiday=true] #add{border-color:#8e7351}
+/* Festive edging stays on the panels, never over the chart or tooltips. */
+:root[data-holiday=true] .plan-sidebar .plan-card,:root[data-holiday=true] .race-sidebar .result-card{border-color:#54694d;box-shadow:inset 0 2px #b4995c}
+:root[data-holiday=true] .plan-sidebar .panel-header,:root[data-holiday=true] .race-sidebar .panel-header{background:linear-gradient(100deg,#203f32,#172c2b 75%,#3b292d);border-bottom-color:#87754e;border-radius:11px 11px 0 0}
+:root[data-holiday=true] .plan-sidebar .panel-header h2::before,:root[data-holiday=true] .race-sidebar .panel-header h2::before{content:'✦';color:#f3d288;margin-right:6px;font-size:12px}
+:root[data-holiday=true] .map-toolbar{background:linear-gradient(100deg,#183329,#14252d 68%,#30232a);border-top:1px solid #a68b56}
+:root[data-holiday=true] .summary>div:first-child{border-color:#947d4e;background:linear-gradient(125deg,#244737,#102822 62%,#24212a)}
+:root[data-holiday=true] .summary>div:first-child small{color:#e6c982}
+:root[data-holiday=true] .summary>div:first-child b{color:#f1ddaf}
+:root[data-holiday=true] .plan-actions .primary{background:linear-gradient(105deg,#93ddb6,#b5e3bf);border-color:#b7dcae;color:#092b20;box-shadow:inset 0 0 0 1px #ffffff28}
+:root[data-holiday=true] .plan-actions .primary:hover:not(:disabled){background:#c9ebd0}
+:root[data-holiday=true] .drawer-body .appearance{border-color:#8e7750;background:linear-gradient(125deg,#193a2b,var(--surface))}
+:root[data-holiday=true] .drawer-body .appearance h3::before{content:'❄';color:#f0d496;margin-right:7px}
+/* Keep the night palette muted; the decorative bulbs are static. */
+:root[data-holiday=true][data-night=true] nav,:root[data-holiday=true][data-night=true] .app-header{background:linear-gradient(110deg,#10271f,#0e181c 70%,#251b20);border-top-color:#90774e}
+:root[data-holiday=true][data-night=true] nav::after,:root[data-holiday=true][data-night=true] .app-header::after{opacity:.6}
+:root[data-holiday=true][data-night=true] .plan-sidebar .panel-header,:root[data-holiday=true][data-night=true] .race-sidebar .panel-header,:root[data-holiday=true][data-night=true] .map-toolbar{background:linear-gradient(100deg,#152b22,#101d24 75%,#251b20)}
+:root[data-holiday=true][data-night=true] .summary>div:first-child{background:linear-gradient(125deg,#173026,#101a1c);border-color:#776540}
+@media(max-width:760px){:root[data-holiday=true] nav,:root[data-holiday=true] .app-header{padding-bottom:11px}.christmas-greeting{font-size:9px!important}:root[data-holiday=true] .top-brand .winter-mark{font-size:15px}}

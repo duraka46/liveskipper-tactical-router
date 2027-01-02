@@ -1,0 +1,6 @@
+# 7.17.48 — Turbo performance, unchanged candidate search
+- Hidden gate corridor searches no longer allocate display-only isochrone geometry. The main visible routing search continues to record and display its isochrones.
+- Reuse the exact existing VMG lookup results across corridor jobs on the same boat and worker. Wind sampling, sail polars, integration steps, beam size, candidates, and final audit are unchanged.
+- For machines with at least four logical cores and sufficient reported memory, run corridor search in two lanes; keep the existing higher-core scheduling policy. No new nested workers inside corridor jobs. Low-core/low-memory devices run the full search serially. Worker failure repeats the missing task locally.
+- Tested all seven supported classes with Turbo, comparing 7.17.47 serial, 7.17.48 serial, 7.17.48 four-core and simulated worker failure. All four produced identical full executable paths and candidate counts for each class. The display-disabled raw route and collected candidates also matched exactly.
+- Single archived Class40 first-gate corridor benchmark: 23.808 s old serial, 21.971 s new serial, 13.834 s new two lanes including setup; 12 identical stitched candidates. This is a stage benchmark, not an end-to-end guarantee; timings depend on CPU, memory, race, and concurrent workloads. 

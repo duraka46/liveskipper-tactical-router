@@ -1,0 +1,130 @@
+import {integrateCommand,sailingBearing,targetPosition,distance,diff,R,sameCommand,gateCrossing,bestVMG,norm,lonNorm,compareRoutes} from './core-73.js';
+
+// Only use the small ETA margin when the actual, re-simulated route has fewer
+// commands. No artificial loss of sail speed or maneuver time.
+export function stabilityAllowance(duration){return Math.min(90000,Math.max(0,duration*.003))}
+export function commandCount(path){let n=0,last=null;for(const p of path.slice(1)){if(!sameCommand(last,p))n++;last=p;}return n}
+export function chooseStableRoute(results){
+ const finished=results.filter(r=>!r.partial);
+ if(!finished.length)return results.slice().sort(compareRoutes)[0];
+ const fastest=finished.reduce((a,b)=>a.path.at(-1).time<=b.path.at(-1).time?a:b),end=fastest.path.at(-1).time;
+ const budget=stabilityAllowance(end-fastest.path[0].time);
+ const best=finished.filter(r=>r.path.at(-1).time<=end+budget+.001).sort((a,b)=>commandCount(a.path)-commandCount(b.path)||a.path.at(-1).time-b.path.at(-1).time)[0];
+ return {...best,stability:{commands:commandCount(best.path),fastestCommands:commandCount(fastest.path),extraMs:Math.max(0,best.path.at(-1).time-end),marginMs:budget}};
+}
+
+// Try direct travel and a single tactical turn across a leg. This removes
+// repeated tacks/gybes when a two-course solution sails the same leg as quickly.
+// The planar construction is only a candidate generator; actual integrations
+// decide whether it reaches the target safely and on time.
+function simpleLeg(p,original,i,end,goal,{wind,boat,land,maxTime,limit}){
+ const aim=original[end],duration=aim.time-original[i].time;
+ const deadline=Math.min(maxTime,aim.time+limit,p.time+duration+Math.min(limit,duration*.003));
+ if(deadline<=p.time||distance(p,aim)<1e-6)return null;
+ const bearing=sailingBearing(p,aim),c=Math.max(.02,Math.cos((p.lat+aim.lat)*R/2)),x=lonNorm(aim.lon-p.lon)*c,y=aim.lat-p.lat;
+ const hdgs=[],add=h=>{h=norm(h);if(hdgs.every(a=>diff(a,h)>1.5))hdgs.push(h)};
+ const counts=new Map();
+ for(let j=i+1;j<=end;j++){const h=Math.round((original[j].actualHdg??original[j].hdg)/3)*3;counts.set(h,(counts.get(h)||0)+original[j].time-original[j-1].time)}
+ for(let [h] of [...counts].sort((a,b)=>b[1]-a[1]).slice(0,6))add(h);
+ for(const q of [p,original[Math.floor((i+end)/2)]]){
+   const w=wind(q.lat,q.lon,q.time);if(!w)continue;
+   const opt=bestVMG(w.tws,boat);for(const a of [opt.up.a,opt.down.a]){add(w.twd+a);add(w.twd-a)}
+ }
+ const candidates=[];
+ function sail(from,cmd,target){const minutes=(deadline-from.time)/60000;if(minutes<=0)return null;const z=integrateCommand(from,cmd,minutes,wind,boat,land,target,true);return z?.finish&&z.samples.length?z:null}
+ const direct={mode:'HDG',h:bearing},d=sail(p,direct,goal);
+ if(d)candidates.push([{z:d,cmd:direct,finish:true}]);
+ // Avoid expensive/poor planar intersection on ocean-scale or polar legs.
+ if(distance(p,aim)<=180&&Math.abs(p.lat)<75){
+ for(const h1 of hdgs)for(const h2 of hdgs){
+   if(diff(h1,h2)<8||diff(h1,h2)>172)continue;
+   const ux=Math.sin(h1*R),uy=Math.cos(h1*R),vx=Math.sin(h2*R),vy=Math.cos(h2*R),det=ux*vy-uy*vx;
+   if(Math.abs(det)<.01)continue;
+   const d1=(x*vy-y*vx)/det,d2=(ux*y-uy*x)/det;
+   if(d1<=.001||d2<=.001||d1+d2>Math.hypot(x,y)*3.2)continue;
+   const turn={lat:p.lat+d1*uy,lon:lonNorm(p.lon+d1*ux/c)};
+   const cmd1={mode:'HDG',h:sailingBearing(p,turn)},z1=sail(p,cmd1,turn);
+   if(!z1)continue;
+   if(goal.type==='gate'&&z1.samples.some((s,k)=>gateCrossing(k?z1.samples[k-1]:p,s,goal)))continue;
+   const cmd2={mode:'HDG',h:sailingBearing(z1,aim)},z2=sail(z1,cmd2,goal);
+   if(z2)candidates.push([{z:z1,cmd:cmd1,finish:false},{z:z2,cmd:cmd2,finish:true}]);
+ }
+ }
+ if(!candidates.length)return null;
+ const fastest=Math.min(...candidates.map(x=>x.at(-1).z.time)),budget=Math.min(limit,stabilityAllowance(fastest-p.time));
+ return candidates.filter(x=>x.at(-1).z.time<=fastest+budget).sort((a,b)=>a.length-b.length||a.at(-1).z.time-b.at(-1).z.time)[0];
+}
+
+// Greedy, geographically anchored shortcut test. Every proposed shortcut is
+// actually sailed with the original forecast, polars, land mask and time horizon.
+// All marked gates and point targets are still mandatory; nothing is drawn by
+// simply deleting points or interpolating a straight display line.
+export async function stabilizeRoute(result,{targets,wind,boat,land=null,maxTime,cancel=()=>false}){
+ if(result.partial||result.path.length<3)return result;
+ const original=result.path,limit=stabilityAllowance(original.at(-1).time-original[0].time);
+ const output=[{...original[0]}];
+ let i=0,work=0,changed=false;
+ const endFor=(start)=>{let j=start+1;while(j<original.length-1&&!original[j].finished&&original[j+1].leg===original[j].leg)j++;return j};
+ function append(z,cmd,leg,goal,finish){
+   const start=output.at(-1);
+   for(let k=0;k<z.samples.length;k++){
+     const v=z.samples[k],prev=output.at(-1),last=k===z.samples.length-1,done=finish&&last;
+     const c={mode:cmd.mode,signed:cmd.signed,hdg:cmd.h},same=sameCommand(prev,c);
+     output.push({...v,...c,actualHdg:v.hdg,total:start.total+v.nm,commands:(prev.commands??0)+(same?0:1),lastTurn:same?prev.lastTurn:prev.time,
+      vmg:v.bsp*Math.cos(diff(v.hdg,sailingBearing(prev,targetPosition(prev,goal)))*R),leg,
+      gateCrossed:done&&(goal.type==='gate'||!!goal.buoy),buoy:done&&!!goal.buoy,finished:done});
+   }
+ }
+ while(i<original.length-1){
+   if(cancel())throw Error('Izračun zaustavljen.');
+   if(++work%24===0){await new Promise(r=>setTimeout(r,0));if(cancel())throw Error('Izračun zaustavljen.')}
+   const p=output.at(-1),leg=original[i+1].leg,goal=targets[leg],end=endFor(i);
+   if(!goal)return result;
+   if((i===0||original[i].finished)&&original[end].finished&&commandCount(original.slice(i,end+1))>1){
+     const simple=simpleLeg(p,original,i,end,goal,{wind,boat,land,maxTime,limit});
+     if(simple){for(const x of simple)append(x.z,x.cmd,leg,goal,x.finish);changed=true;i=end;continue}
+   }
+   // Include the farthest feasible anchor, then sample intermediate possible
+   // turn points about every 15 minutes. Keep a wide enough window to remove
+   // repeated +/- small course corrections in open water.
+   let far=end;
+   while(far>i+1&&original[far].time-original[i].time>6*3600000)far--;
+   let candidates=[far],last=original[far].time;
+   for(let j=far-1;j>i+1;j--)if(last-original[j].time>=900000){candidates.push(j);last=original[j].time}
+   let chosen=null;
+   for(const j of candidates){
+     if(j<=i+1)continue;
+     // Only consider a chord that removes at least one command boundary.
+     if(commandCount(original.slice(i,j+1))<2)continue;
+     const a=original[j],finish=j===end&&!!a.finished,target=finish?goal:{lat:a.lat,lon:a.lon},cmd={mode:'HDG',h:sailingBearing(p,a)};
+     const duration=a.time-original[i].time,deadline=Math.min(maxTime,a.time+limit,p.time+duration+Math.min(limit,Math.max(1500,duration*.003)));
+     if(deadline<=p.time||distance(p,a)<1e-7)continue;
+     const z=integrateCommand(p,cmd,(deadline-p.time)/60000,wind,boat,land,target,true);
+     if(!z?.finish||!z.samples.length||z.time>deadline+.01)continue;
+     // A shortcut to an intermediate anchor must not cross the active gate
+     // before its planned crossing. Coast checks were made in integration.
+     if(!finish&&goal.type==='gate'&&z.samples.some((s,k)=>gateCrossing(k?z.samples[k-1]:p,s,goal)))continue;
+     // A point arrival is checked directly by the integrator. Also guard against
+     // the tiny numerical endpoint correction becoming large.
+     if(!finish&&distance(z,a)>1e-6)continue;
+     chosen={j,z,cmd,finish};break;
+   }
+   if(chosen){append(chosen.z,chosen.cmd,leg,goal,chosen.finish);i=chosen.j;changed=true;continue}
+   // No useful shortcut: replay the original control at the new time/location.
+   // Preserve legitimate TWA arcs and meaningful tacks, including coast checks.
+   const a=original[i+1],finish=!!a.finished,cmd={mode:a.mode||'HDG',h:a.mode==='TWA'?(p.mode==='TWA'&&p.signed===a.signed?p.actualHdg:a.actualHdg??a.hdg):a.hdg,signed:a.signed};
+   let dt=(a.time-original[i].time)/60000,deadline=Math.min(maxTime,a.time+limit);
+   if(finish&&cmd.mode==='HDG'&&goal.type!=='gate')cmd.h=sailingBearing(p,goal);
+   if(finish)dt=Math.min((deadline-p.time)/60000,dt+Math.max(0,(deadline-a.time)/60000)+2);
+   else dt=Math.min(dt,(maxTime-p.time)/60000);
+   if(dt<=0)return result;
+   const z=integrateCommand(p,cmd,dt,wind,boat,land,goal,true);
+   if(!z?.samples?.length||z.finish!==finish)return result;
+   append(z,cmd,leg,goal,finish);i++;
+ }
+ if(!changed||output.at(-1).time>original.at(-1).time+limit+.001||output.at(-1).time>maxTime)return result;
+ if(output.filter(p=>p.finished).length!==targets.length)return result;
+ const after=commandCount(output),before=commandCount(original);
+ if(after>=before&&output.at(-1).time>=original.at(-1).time)return result;
+ return {...result,path:output,originalCommands:before,stabilized:true,originalETA:original.at(-1).time};
+}

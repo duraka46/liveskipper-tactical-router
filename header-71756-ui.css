@@ -1,0 +1,21 @@
+:root{--bg:#08121b;--panel:#101d29;--line:#263c49;--text:#eaf3f6;--muted:#a0b7c5;--cyan:#62dbd6;--surface:#0c1923;--accent-bg:#123738;--gold:#e5c27b}
+:root[data-holiday=true]{--cyan:#78e1d1;--accent-bg:#163b35}
+:root[data-night=true]{--bg:#050a10;--panel:#0a131c;--line:#20323d;--text:#c7dce3;--muted:#8da5b3;--cyan:#71bfb7;--surface:#080f16;--accent-bg:#102724;--gold:#c7a86f}
+body{background:var(--bg);color:var(--text)}
+nav{min-height:62px;padding:8px 12px;gap:10px;background:var(--panel);border-bottom-color:var(--line)}
+:root[data-holiday=true] nav{border-top:2px solid #bda575}
+.top-brand{gap:8px;font-size:15px;letter-spacing:-.3px}.top-brand i{background:var(--cyan);color:#0a2b2c;width:34px;height:34px;border-radius:11px}.top-brand span{color:var(--cyan)}
+.top-brand .winter-mark{display:none;color:var(--gold);margin-left:3px;font-size:14px;font-weight:400}
+:root[data-holiday=true] .top-brand .winter-mark{display:inline}
+button,.race-menu summary{background:var(--surface);color:var(--text);border-color:var(--line);border-radius:8px}
+button:hover:not(:disabled),.race-menu summary:hover{border-color:var(--cyan)}
+#tabs{padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:10px;gap:4px;max-height:44px}
+#tabs button{background:transparent;border:1px solid transparent;color:var(--muted);padding:6px 11px}
+#tabs button.active{background:var(--accent-bg);color:var(--cyan);border-color:#355e57;box-shadow:none}
+#add{background:var(--accent-bg);color:var(--cyan);border-color:#355e57}
+.top-weather{max-width:225px;padding-left:9px;border-left:1px solid var(--line)}
+#topNight{font-size:19px;line-height:1;padding:7px 9px;min-width:35px}
+#topNight[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.race-menu div{background:var(--panel);border-color:var(--line)}
+@media(max-width:1100px){nav{gap:6px;padding:7px}.top-weather{max-width:145px}.top-brand{font-size:13px}.top-brand i{width:29px;height:29px}.top-tools{gap:4px}}
+@media(max-width:760px){nav{min-height:unset;flex-wrap:wrap}.top-brand{flex:1}.top-weather{display:none}#tabs{order:2;max-width:none;flex:1 1 50%}.nav-actions{order:3}#tabs button{max-width:125px}.top-tools button{font-size:11px}#topNight{font-size:17px}}
